@@ -133,6 +133,15 @@ Format baris topik: `- slug — Judul — Dasar hukum utama`. `durasiUSKP` = dur
 - `pmk55-larangan-sanksi` — Enam larangan Ps. 30, peringatan, pembekuan ≤ 2 tahun, pencabutan permanen — PMK 55/2026 Ps. 24, 30
 - `kuasa-wp-pmk44` — Tiga kategori kuasa, SKT, surat kuasa khusus bermasa berlaku, berakhirnya kuasa — PMK 44/2026; Ps. 32 UU KUP
 - `standar-praktik-spm-dewan-kehormatan` — Standar profesi, sistem pengendalian mutu, Dewan Kehormatan, transisi 31 Des 2026 — Standar Profesi IKPI 2024; PMK 55/2026 Ps. 60–61
+- `kode-etik-larangan-pelaksanaan-pengaduan` — Larangan, pelaksanaan Kode Etik, dan pengaduan — Kode Etik IKPI Ps. 10 sampai 12
+- `kode-etik-pemeriksaan-putusan-sanksi` — Pemeriksaan, putusan Majelis Kehormatan, sanksi, dan penyampaian salinan — Kode Etik IKPI Ps. 13 sampai 21
+- `standar-profesi-dana-klien-bentuk-praktik-dokumen` — Dana klien, PPL, bentuk praktik, publikasi, pengamanan dokumen — Standar Profesi IKPI Bab 4 sampai 7
+- `standar-profesi-penugasan-sit-serah-terima` — Kompetensi penugasan, saran, Surat Ikatan Tugas, penghentian dan serah terima — Standar Profesi IKPI Bab 8 sampai 11
+- `standar-profesi-staf-ppl-imbalan` — Pengawasan staf, kualifikasi dan pelatihan, imbalan jasa — Standar Profesi IKPI Bab 12 sampai 14
+- `standar-profesi-benturan-kepentingan-karyawan` — Benturan kepentingan dan anggota yang bekerja sebagai karyawan — Standar Profesi IKPI Bab 15 dan 16
+- `standar-profesi-pengaduan-sanksi-dokumen-bukper` — Keluhan, pengaduan, sanksi, kepemilikan dokumen, pemeriksaan bukti permulaan dan penyidikan — Standar Profesi IKPI Bab 17 sampai 22
+- `pmk55-kewajiban-asosiasi-pengawasan` — Kewajiban konsultan dan kantor, asosiasi terdaftar, pembinaan dan pengawasan — PMK 55/2026 Ps. 24 sampai 29, 31 sampai 38
+- `pmk55-henti-sementara-pihak-lain-peralihan` — Penghentian sementara, pengunduran diri, pihak lain sebagai kuasa, panitia, peralihan — PMK 55/2026 Ps. 45 sampai 62
 
 ## 4. Cakupan materi resmi (dokumen KLC/BPPK) dan rekonsiliasi
 

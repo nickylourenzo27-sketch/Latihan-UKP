@@ -29,7 +29,11 @@ const sha = t => crypto.createHash('sha256').update(t).digest('hex');
 // A2-343 sampai A2-360, A3-449 sampai A3-451, A4-478 sampai A4-482, A5-228, A5-229, B6-354 sampai B6-361, B7-388 sampai B7-409,
 // B8-271 sampai B8-273, C9-253 sampai C9-257, C10-271 sampai C10-275), dan 22 soal Paket 1 yang muncul lagi di Paket 3 diberi
 // sumber.juga. Selain sumber.juga itu tidak ada field soal lama yang berubah (dicocokkan satu per satu dengan pohon v10.3.0).
-const SIDIK_LAMA = { n: 2991, sidik: 'a896e14d792101357acc8ee8' };
+// v10.4.0: bukan lagi sidik v10.3.1 (n 2991, a896e14d792101357acc8ee8). Ditambah 361 soal baru modul E (E-101 sampai E-474) dari naskah Kode Etik,
+// Standar Profesi, dan PMK 55 Tahun 2026. Soal lama modul E (E-001 sampai E-089) dicocokkan dengan naskah yang sama: stem atau opsi berubah di
+// E-001, E-009, E-010, E-011, E-017, E-028, E-033, E-034, E-050, E-051, E-052, E-054, E-055, E-056, E-059, E-067, E-070, E-071, E-073, E-078,
+// dan pembahasan serta dasar hukum banyak soal lain diberi pasal persis. Huruf kunci soal lama tetap. Modul lain tidak berubah.
+const SIDIK_LAMA = { n: 3352, sidik: 'c7c479e156bacb1bcabe652b' };
 // Sidik penjelasan mudah soal lama: baris "id:mudah" semua soal di luar paket LM, urut id, digabung dengan baris baru, sha256 24 huruf pertama.
 // Nilainya dihitung dari pohon v9.7.0 yang terbukti sama persis dengan mudah-bank.json (2.791 soal). Perbarui bila penjelasan mudah soal lama diubah.
 // Sebelum rilis, tiga teks (A3-029, A4-086, E-044) diubah supaya tidak mengulang nama tokoh soal; berkas isi di luar repo ikut diubah.
@@ -44,7 +48,9 @@ const SIDIK_LAMA = { n: 2991, sidik: 'a896e14d792101357acc8ee8' };
 // penjelasan mudah C9-057 dirapikan.
 // v10.3.1: bukan lagi sidik v10.3.0 (n 2913, e6da560d26747fd7ebee127e). Ditambah penjelasan mudah 78 soal baru Try Out UKP C Paket 3.
 // Penjelasan mudah soal lama tidak ada yang berubah.
-const SIDIK_MUDAH = { n: 2991, sidik: '0cbaaf361950b22569a7afa2' };
+// v10.4.0: bukan lagi sidik v10.3.1 (n 2991, 0cbaaf361950b22569a7afa2). Ditambah penjelasan mudah 361 soal baru modul E, dan penjelasan mudah
+// soal lama modul E diselaraskan dengan naskah.
+const SIDIK_MUDAH = { n: 3352, sidik: 'b288748d38a29fa161a8751e' };
 // sha256 (16 huruf pertama) token dan pasangan token nama yang tidak boleh ditulis di berkas proyek. Namanya sengaja tidak ditulis.
 const SIDIK_NAMA = ['b3a8951420e0a46e', 'f5a180e8092bfd8a', '45528769b64cd18b', '423a2d91b863827b'];
 
