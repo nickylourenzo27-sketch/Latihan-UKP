@@ -97,10 +97,10 @@ describe('v10.4.0 jalur profesi di UKP.belajar.fokus', () => {
   const { UKP } = muat({ modul: modulE(BANK), simpanan: { [KEY]: JSON.stringify({ profil }) } });
   const FK = UKP.belajar.fokus, K = UKP.konten;
   it('daftar per kelompok, gabungan, kelompok, dan label', () => {
-    assert.deepEqual(FK.daftar('profesi').map(j => j.id), ['kode-etik', 'standar-profesi', 'pmk-55']);
-    assert.deepEqual(FK.daftar('c').map(j => j.id), ['but', 'intl']);
-    assert.deepEqual(FK.daftar('lain'), []);
-    assert.deepEqual(FK.semua().map(j => j.id), ['but', 'intl', 'kode-etik', 'standar-profesi', 'pmk-55']);
+    assert.deepEqual(polos(FK.daftar('profesi').map(j => j.id)), ['kode-etik', 'standar-profesi', 'pmk-55']);
+    assert.deepEqual(polos(FK.daftar('c').map(j => j.id)), ['but', 'intl']);
+    assert.deepEqual(polos(FK.daftar('lain')), []);
+    assert.deepEqual(polos(FK.semua().map(j => j.id)), ['but', 'intl', 'kode-etik', 'standar-profesi', 'pmk-55']);
     assert.equal(FK.kelompok('pmk-55'), 'profesi'); assert.equal(FK.kelompok('but'), 'c'); assert.equal(FK.kelompok('x'), null); assert.equal(FK.kelompok(null), null);
     assert.equal(FK.label('kode-etik'), 'Fokus: Kode Etik'); assert.equal(FK.label('pmk-55'), 'Fokus: PMK 55 Tahun 2026');
   });
@@ -135,11 +135,11 @@ describe('v10.4.0 jalur profesi di UKP.belajar.fokus', () => {
     const u = FK.ujian();
     assert.deepEqual(polos(u), { id: 'UPKP', nama: 'Ujian Profesi Konsultan Pajak', n: 100, menit: 120, komposisi: [{ jalur: 'kode-etik', judul: 'Kode Etik', n: 40 }, { jalur: 'standar-profesi', judul: 'Standar Profesi', n: 40 }, { jalur: 'pmk-55', judul: 'PMK 55 Tahun 2026', n: 20 }] });
     const p = FK.rencanaUjian();
-    assert.deepEqual(p.bagian.map(b => [b.jalur, b.butuh, b.ada, b.n]), [['kode-etik', 40, 50, 40], ['standar-profesi', 40, 12, 12], ['pmk-55', 20, 30, 20]]);
+    assert.deepEqual(polos(p.bagian.map(b => [b.jalur, b.butuh, b.ada, b.n])), [['kode-etik', 40, 50, 40], ['standar-profesi', 40, 12, 12], ['pmk-55', 20, 30, 20]]);
     assert.equal(p.total, 72); assert.equal(p.butuhTotal, 100); assert.equal(p.kurang, true); assert.equal(p.penuh, true);
     assert.equal(p.menitPenuh, 120); assert.equal(p.menit, 86, '72 soal kali 1,2 menit');
     const h = FK.rencanaUjian(50);
-    assert.deepEqual(h.bagian.map(b => [b.butuh, b.n]), [[20, 20], [20, 12], [10, 10]]);
+    assert.deepEqual(polos(h.bagian.map(b => [b.butuh, b.n])), [[20, 20], [20, 12], [10, 10]]);
     assert.equal(h.ukuran, 50); assert.equal(h.total, 42); assert.equal(h.menitPenuh, 60); assert.equal(h.penuh, false);
   });
   it('bank cukup: 100 soal 120 menit dan 50 soal 60 menit', () => {
@@ -152,8 +152,8 @@ describe('v10.4.0 jalur profesi di UKP.belajar.fokus', () => {
     const a = muat({ simpanan: { [KEY]: JSON.stringify({ profil }) } }).UKP.belajar.fokus;
     assert.equal(a.soal('kode-etik').length, 0); assert.equal(a.rencanaUjian().total, 0); assert.equal(a.ringkas('pmk-55', []).nSoal, 0);
     const b = muat({ data: ['fokus-c.js'] }).UKP.belajar.fokus;
-    assert.equal(b.ujian(), null); assert.equal(b.rencanaUjian(), null); assert.deepEqual(b.daftar('profesi'), []); assert.equal(b.jalur('kode-etik'), null);
-    assert.deepEqual(b.semua().map(j => j.id), ['but', 'intl']);
+    assert.equal(b.ujian(), null); assert.equal(b.rencanaUjian(), null); assert.deepEqual(polos(b.daftar('profesi')), []); assert.equal(b.jalur('kode-etik'), null);
+    assert.deepEqual(polos(b.semua().map(j => j.id)), ['but', 'intl']);
   });
 });
 
@@ -176,9 +176,9 @@ describe('v10.4.0 Simulasi format UPKP', () => {
   it('setengah: 20, 20, 10 dan 60 menit bila bank cukup; menit pilihan sendiri dan tanpa waktu dihormati', () => {
     const UKP = buat({ 'E.1': 25, 'E.8': 25, 'E.6': 20, 'E.10': 30, 'E.3': 12, 'E.15': 12 }); const M = UKP.simulasiTim._murni;
     const h = M.susunAttempt({ format: 'UPKP', ukuran: 50 });
-    assert.deepEqual(h.upkp.bagian.map(b => b.n), [20, 20, 10]); assert.equal(h.soalIds.length, 50); assert.equal(h.menit, 60); assert.equal(M.labelSim(h), 'UPKP setengah');
+    assert.deepEqual(polos(h.upkp.bagian.map(b => b.n)), [20, 20, 10]); assert.equal(h.soalIds.length, 50); assert.equal(h.menit, 60); assert.equal(M.labelSim(h), 'UPKP setengah');
     const p = M.susunAttempt({ format: 'UPKP', ukuran: 100 });
-    assert.deepEqual(p.upkp.bagian.map(b => b.n), [40, 40, 20]); assert.equal(p.menit, 120); assert.equal(p.tanpaWaktu, false);
+    assert.deepEqual(polos(p.upkp.bagian.map(b => b.n)), [40, 40, 20]); assert.equal(p.menit, 120); assert.equal(p.tanpaWaktu, false);
     const w = M.susunAttempt({ format: 'UPKP', menit: 90, tanpaWaktu: true });
     assert.equal(w.menit, 90); assert.equal(w.tanpaWaktu, true);
   });
@@ -258,11 +258,11 @@ describe('v10.4.0 setelan Fokus belajar saya (pengaturan.fokusUtama)', () => {
     UKP.fokusUtama.atur('profesi'); assert.equal(H.profesiUtama(), true);
     for (const t of ['A', 'B', 'C']) { const a = UKP.c.ajakFokus(t); assert.equal(a.view, 'fokus'); assert.match(a.teks, /Fokus Ujian Profesi/); assert.doesNotMatch(a.teks, /UKP C/); }
     assert.match(UKP.c.ajakProfesi().teks, /Simulasi UPKP dan latihan per bagian/);
-    assert.deepEqual(H.paramsSimulasi(false), { format: 'UPKP' });
-    assert.deepEqual(H.paramsSimulasi(true), { format: 'UPKP', ukuran: 'setengah' });
-    assert.deepEqual(H.paramsSimulasi(true, true), { format: 'UPKP', ukuran: 'setengah', tim: 1 });
-    assert.deepEqual(H.paramsIntens('kode-etik', 40), { fokus: 'kode-etik', n: 40, mulai: true });
-    assert.deepEqual(H.paramsMabar('pmk-55', 10), { atur: 1, bersama: 1, fokus: 'pmk-55', n: 10 });
+    assert.deepEqual(polos(H.paramsSimulasi(false)), { format: 'UPKP' });
+    assert.deepEqual(polos(H.paramsSimulasi(true)), { format: 'UPKP', ukuran: 'setengah' });
+    assert.deepEqual(polos(H.paramsSimulasi(true, true)), { format: 'UPKP', ukuran: 'setengah', tim: 1 });
+    assert.deepEqual(polos(H.paramsIntens('kode-etik', 40)), { fokus: 'kode-etik', n: 40, mulai: true });
+    assert.deepEqual(polos(H.paramsMabar('pmk-55', 10)), { atur: 1, bersama: 1, fokus: 'pmk-55', n: 10 });
   });
   it('Pengaturan, Beranda, dan halaman Etika memakai setelan dan tautan itu', () => {
     const va = baca('js/views-alat.js'), vh = baca('js/views-home.js'), core = baca('js/core.js');
