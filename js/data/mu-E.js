@@ -21,7 +21,7 @@ UKP.register({
       { sebelum: "Pencabutan izin praktik tanpa penegasan sifat permanen", sesudah: "Pencabutan izin bersifat permanen: tidak dapat mengajukan izin baru dan SKK ikut tidak berlaku", dasar: "PMK 55/2026 Pasal 42 ayat (1)–(2)", berlakuSejak: "2026-08-24" },
       { sebelum: "Laporan tahunan konsultan memuat ringkasan jasa", sesudah: "Laporan tahunan paling lambat 30 April tahun berikutnya paling sedikit memuat nama dan profil konsultan, tempat bekerja, bukti penyampaian SPT, dan daftar rincian jasa per klien; realisasi PPL dilaporkan terpisah paling lambat 31 Januari tahun berikutnya", dasar: "PMK 55/2026 Pasal 26 ayat (4) dan Pasal 28 ayat (2) dan (3)", berlakuSejak: "2026-08-24" },
       { sebelum: "Kuasa WP hanya konsultan pajak atau karyawan WP; surat kuasa khusus tanpa kewajiban mencantumkan masa berlaku (PMK 229/PMK.03/2014)", sesudah: "Tiga kategori kuasa: konsultan pajak, pihak lain ber-SKT (termasuk karyawan), keluarga sampai derajat kedua; surat kuasa khusus wajib memuat masa berlaku dan tidak dapat disubstitusikan", dasar: "PMK 44/2026 Pasal 2–3, Pasal 7 ayat (3) huruf a angka 5, dan Pasal 8 ayat (3)", berlakuSejak: "2026-07-06" },
-      { sebelum: "Kode Etik IKPI hasil Kongres XI Malang 2019", sesudah: "Kode Etik dan Standar Profesi hasil Kongres XII Bali 2024 (SK 07/KONGRES XII/IKPI/2024) dan pembentukan Dewan Kehormatan sebagai penegak kode etik", dasar: "SK 07/KONGRES XII/IKPI/2024; ART IKPI Pasal 35 ayat (1)", berlakuSejak: "2024-08-20" }
+      { sebelum: "Kode Etik IKPI hasil Kongres XI Malang 2019", sesudah: "Kode Etik dan Standar Profesi hasil Kongres XII Bali 2024 (SK 07/KONGRES XII/IKPI/2024) dan pembentukan Dewan Kehormatan sebagai penegak kode etik", dasar: "SK 07/KONGRES XII/IKPI/2024; ART IKPI Pasal 35 ayat (1)", berlakuSejak: "2024-08-19" }
     ],
     lembarRingkas: [
       { label: "Berlaku PMK 55/2026 (konsultan pajak)", nilai: "24 Agustus 2026; mencabut PMK 111/2014 jo. PMK 175/2022", dasar: "PMK 55/2026", berlakuSejak: "2026-08-24" },
@@ -67,11 +67,11 @@ UKP.register({
         "Integritas berdimensi hukum: kuasa yang turut serta atau membantu tindak pidana perpajakan dapat dipidana (Pasal 43 ayat (1) jo. Pasal 39 UU KUP), di samping sanksi profesi menurut PMK 55/2026."
       ],
       poinKunci: [
-        { label: "Kode Etik berlaku", nilai: "SK 07/KONGRES XII/IKPI/2024 (Kongres XII Bali)", dasar: "SK 07/KONGRES XII/IKPI/2024", berlakuSejak: "2024-08-20" },
-        { label: "Prinsip inti", nilai: "integritas, objektivitas, kompetensi & kehati-hatian, kerahasiaan, perilaku profesional", dasar: "Kode Etik IKPI Bab II", berlakuSejak: "2024-08-20" },
+        { label: "Kode Etik berlaku", nilai: "SK 07/KONGRES XII/IKPI/2024 (Kongres XII Bali)", dasar: "SK 07/KONGRES XII/IKPI/2024", berlakuSejak: "2024-08-19" },
+        { label: "Prinsip inti", nilai: "integritas, objektivitas, kompetensi & kehati-hatian, kerahasiaan, perilaku profesional", dasar: "Kode Etik IKPI Bab II", berlakuSejak: "2024-08-19" },
         { label: "Pembuka rahasia klien", nilai: "kewajiban UU, mis. permintaan tertulis DJP (Pasal 35 UU KUP)", dasar: "Pasal 35 ayat (1)–(2) UU KUP", berlakuSejak: "2008-01-01" },
         { label: "Kuasa yang membantu tindak pidana", nilai: "dapat dipidana seperti pelaku (Pasal 39/39A)", dasar: "Pasal 43 ayat (1) UU KUP", berlakuSejak: "2008-01-01" },
-        { label: "Menjanjikan hasil/kepastian menang", nilai: "dilarang", dasar: "Kode Etik IKPI (larangan dalam hubungan dengan klien)", berlakuSejak: "2024-08-20" }
+        { label: "Menjanjikan hasil/kepastian menang", nilai: "dilarang", dasar: "Kode Etik IKPI (larangan dalam hubungan dengan klien)", berlakuSejak: "2024-08-19" }
       ],
       dasarHukum: [
         { pasal: "Kode Etik IKPI Bab II (Kepribadian)", catatan: "prinsip integritas, objektivitas, kompetensi, kerahasiaan, perilaku profesional" },
@@ -103,10 +103,10 @@ UKP.register({
         "Kesalahan rekan terdahulu disampaikan secara objektif kepada klien beserta jalan perbaikannya (mis. pembetulan SPT), bukan dipublikasikan atau dijadikan bahan celaan."
       ],
       poinKunci: [
-        { label: "Iklan menonjolkan diri / klaim pasti menang", nilai: "dilarang, termasuk di media sosial", dasar: "Kode Etik IKPI Bab V (Publikasi)", berlakuSejak: "2024-08-20" },
-        { label: "Menerima klien yang pindah dari rekan", nilai: "boleh, dengan pemberitahuan kepada rekan sebelumnya", dasar: "Kode Etik IKPI Bab IV", berlakuSejak: "2024-08-20" },
-        { label: "Mencela rekan seprofesi", nilai: "dilarang", dasar: "Kode Etik IKPI Bab IV", berlakuSejak: "2024-08-20" },
-        { label: "Benturan kepentingan", nilai: "ungkapkan; bila tak terkendali, tolak/lepas penugasan", dasar: "Kode Etik IKPI — objektivitas", berlakuSejak: "2024-08-20" },
+        { label: "Iklan menonjolkan diri / klaim pasti menang", nilai: "dilarang, termasuk di media sosial", dasar: "Kode Etik IKPI Bab V (Publikasi)", berlakuSejak: "2024-08-19" },
+        { label: "Menerima klien yang pindah dari rekan", nilai: "boleh, dengan pemberitahuan kepada rekan sebelumnya", dasar: "Kode Etik IKPI Bab IV", berlakuSejak: "2024-08-19" },
+        { label: "Mencela rekan seprofesi", nilai: "dilarang", dasar: "Kode Etik IKPI Bab IV", berlakuSejak: "2024-08-19" },
+        { label: "Benturan kepentingan", nilai: "ungkapkan; bila tak terkendali, tolak/lepas penugasan", dasar: "Kode Etik IKPI — objektivitas", berlakuSejak: "2024-08-19" },
         { label: "Bebas dari benturan kepentingan (termasuk kekerabatan atau hubungan lain dengan pegawai unit di bidang pajak)", nilai: "wajib; pelanggaran → pembekuan izin paling lama 2 tahun", dasar: "Pasal 24 ayat (1) huruf d, ayat (3), dan ayat (7) PMK 55/2026", berlakuSejak: "2026-08-24" },
         { label: "Klien minta rekayasa", nilai: "tolak; boleh mengundurkan diri", dasar: "Pasal 30 ayat (1) PMK 55/2026; Kode Etik IKPI Bab III", berlakuSejak: "2026-08-24" }
       ],
@@ -255,8 +255,8 @@ UKP.register({
         { label: "Ujian profesi asosiasi", nilai: "paling lambat 31 Desember 2026", dasar: "Pasal 61 PMK 55/2026", berlakuSejak: "2026-08-24" },
         { label: "Materi ujian profesi", nilai: "standar etik, standar praktik, SPM", dasar: "PMK 55/2026; Standar Profesi IKPI", berlakuSejak: "2026-08-24" },
         { label: "Izin praktik lama", nilai: "tetap berlaku, tidak perlu UKP", dasar: "Pasal 60 huruf a PMK 55/2026", berlakuSejak: "2026-08-24" },
-        { label: "Penegak Kode Etik IKPI", nilai: "Dewan Kehormatan", dasar: "ART IKPI Pasal 35 ayat (1)", berlakuSejak: "2024-08-20" },
-        { label: "Dokumen awal penugasan", nilai: "surat perikatan", dasar: "Standar Profesi IKPI — standar pelaksanaan penugasan", berlakuSejak: "2024-08-20" }
+        { label: "Penegak Kode Etik IKPI", nilai: "Dewan Kehormatan", dasar: "ART IKPI Pasal 35 ayat (1)", berlakuSejak: "2024-08-19" },
+        { label: "Dokumen awal penugasan", nilai: "surat perikatan", dasar: "Standar Profesi IKPI — standar pelaksanaan penugasan", berlakuSejak: "2024-08-19" }
       ],
       dasarHukum: [
         { pasal: "Standar Profesi IKPI (SK 07/KONGRES XII/IKPI/2024)", catatan: "standar umum, pelaksanaan, pelaporan" },
@@ -286,24 +286,23 @@ UKP.register({
       kesulitan: 2,
       stem: "Konsultan Pajak Bagus Wiratama (izin tingkat B, anggota IKPI) menerima penugasan keberatan atas SKPKB PPh Badan Tahun Pajak 2024 milik PT Sungai Jernih sebesar Rp1.240.000.000. Sebelum menandatangani surat perikatan, direktur meminta jaminan tertulis. Bagus lalu mencantumkan klausul 'Kami menjamin keberatan dikabulkan seluruhnya; bila ditolak, imbalan jasa dikembalikan 100%' dalam proposal dan surat perikatan, yang kemudian disetujui kedua pihak. Menurut Kode Etik IKPI, penilaian yang paling tepat atas tindakan Bagus adalah ...",
       kataKualifikasi: [],
-      opsi: { A: "Tidak melanggar, karena klausul tersebut dituangkan dalam surat perikatan yang disetujui klien secara sukarela", B: "Melanggar, karena konsultan dilarang menjanjikan hasil atau kepastian keberhasilan penanganan perkara kepada klien", C: "Melanggar larangan pemerasan dalam Pasal 30 PMK 55/2026 sehingga izin Bagus dicabut permanen", D: "Tidak melanggar selama imbalan jasa benar-benar dikembalikan apabila keberatan ditolak" },
+      opsi: { A: "Tidak melanggar, karena klausul tersebut dituangkan dalam surat perikatan yang disetujui klien secara sukarela", B: "Melanggar, karena konsultan dilarang memberikan jaminan kepastian kepada klien atas hasil pekerjaan yang ditanganinya", C: "Melanggar larangan pemerasan dalam Pasal 30 PMK 55/2026 sehingga izin Bagus dicabut permanen", D: "Tidak melanggar selama imbalan jasa benar-benar dikembalikan apabila keberatan ditolak" },
       kunci: "B",
       jebakanOpsi: { A: "salah-baca", C: "salah-klasifikasi", D: "salah-klasifikasi" },
       pembahasan: {
-        mudah: "Kuncinya ada di siapa yang memutus keberatan: bukan konsultan, melainkan Direktur Jenderal Pajak. Karena itu konsultan dilarang menjanjikan hasil pasti kepada klien. Larangan etika ini tidak hilang walau klien setuju atau imbalan dijanjikan kembali, dan ini juga bukan pemerasan karena tidak ada paksaan atau ancaman. Rumusan persisnya di Kode Etik IKPI 2024 belum dibaca langsung, jadi pegang prinsipnya. Cara ingat: konsultan menjanjikan usaha terbaik, bukan hasil.",
-        inti: "Kode Etik IKPI melarang konsultan menjanjikan hasil atau kepastian keberhasilan. Keputusan keberatan adalah wewenang Direktur Jenderal Pajak (Pasal 26 UU KUP), sehingga jaminan 'dikabulkan seluruhnya' menyesatkan klien, apa pun isi kesepakatan imbalannya.",
+        mudah: "Kuncinya ada di siapa yang memutus keberatan: bukan konsultan, melainkan Direktur Jenderal Pajak. Karena itu Kode Etik IKPI melarang konsultan memberi jaminan kepastian kepada klien. Larangan ini tidak hilang walau klien setuju atau imbalan dijanjikan kembali, dan ini juga bukan pemerasan karena tidak ada paksaan atau ancaman. Cara ingat: konsultan menjanjikan usaha terbaik, bukan hasil.",
+        inti: "Kode Etik IKPI Pasal 5 angka 4 melarang anggota memberikan jaminan kepastian kepada klien atas penyelesaian pekerjaan. Standar Profesi IKPI Pasal 31 ayat (3) menegaskan anggota tidak diperkenankan menjamin atau memberikan janji bahwa penugasan atau kasus yang ditanganinya akan berhasil atau menang. Keputusan keberatan adalah wewenang Direktur Jenderal Pajak (Pasal 26 UU KUP), sehingga klausul 'dikabulkan seluruhnya' tetap melanggar, apa pun isi kesepakatan imbalannya.",
         jejakHitung: [],
         mengapaSalah: {
           A: "Persetujuan klien tidak menghapus larangan etika; larangan itu mengikat konsultan dan tidak dapat dikesampingkan dengan perjanjian.",
           C: "Pemerasan mensyaratkan paksaan atau ancaman untuk memperoleh keuntungan; di sini tidak ada paksaan. Tindakan ini pelanggaran kode etik, bukan pemerasan.",
-          D: "Janji pengembalian imbalan tidak mengubah sifat janji hasil; yang dilarang adalah menjanjikan kepastian keputusan."
+          D: "Yang dilarang adalah jaminan kepastian hasilnya. Standar Profesi IKPI Pasal 43 ayat (1) memang membolehkan surat ikatan tugas memuat keadaan yang menyebabkan pengembalian uang klien, tetapi itu tidak membenarkan janji keberatan pasti dikabulkan."
         },
         jebakan: "Persetujuan tertulis klien sering dijadikan pembenar, padahal larangan etika tidak dapat diperjanjikan lain."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI (SK 07/KONGRES XII/IKPI/2024) Bab III — larangan menjanjikan hasil", berlakuSejak: "2024-08-20" }, { pasal: "Pasal 26 ayat (1) UU KUP — keputusan keberatan oleh Direktur Jenderal Pajak", berlakuSejak: "2008-01-01" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 5 angka 4", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 31 ayat (3)", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 26 ayat (1) UU KUP: keputusan keberatan oleh Direktur Jenderal Pajak", berlakuSejak: "2008-01-01" }],
       anggaranDetik: 120,
-      verifikasi: "◐",
-      peringatan: "Sudah dicocokkan: pemerasan (opsi C) adalah Pasal 30 ayat (1) huruf e PMK 55/2026 dengan sanksi pencabutan (ayat (4)); kepatuhan pada Kode Etik diwajibkan Pasal 24 ayat (1) huruf b; Pasal 26 UU KUP sesuai. Belum pasti: rumusan larangan menjanjikan hasil dan nomor babnya dalam Kode Etik IKPI 2024 (SK 07/KONGRES XII/IKPI/2024), karena naskahnya belum ada di pustaka; rumusan masih mengikuti versi 2019 dan ringkasan sekunder."
+      verifikasi: "✅"
     },
     {
       id: "E-002", topik: "E.1", tingkat: ["A", "B", "C"], jenis: "etika", kesulitan: 2,
@@ -319,7 +318,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-baca", B: "salah-klasifikasi", C: "lupa-pasal" },
       pembahasan: {
         mudah: "Yang ditanya di sini: bolehkah menerima pekerjaan yang belum kita kuasai? Izin C hanya menentukan klien siapa saja yang boleh ditangani, bukan bukti ahli di semua bidang. Hendra belum pernah menangani transfer pricing (harga transaksi antarperusahaan satu grup), jadi ia boleh menerima hanya bila kompetensinya terjamin, misalnya menggandeng rekan yang ahli dan memberi tahu klien. Bila tidak bisa, ia menolak; tidak ada izin khusus transfer pricing. Cara ingat: izin berarti boleh, kompetensi berarti mampu.",
-        inti: "Prinsip kompetensi dan kehati-hatian profesional menuntut konsultan hanya menerima pekerjaan yang dapat ditangani secara kompeten. Izin C menentukan batas kewenangan (seluruh WP), bukan bukti keahlian pada setiap bidang.",
+        inti: "Kode Etik IKPI Pasal 4 angka 1 mewajibkan anggota menolak memberi nasihat dan bantuan yang tidak sesuai dengan keahliannya. Standar Profesi IKPI Pasal 4 melarang anggota memberikan jasa yang tidak sesuai dengan kompetensi yang diperlukan, kecuali ada arahan dan bimbingan yang cukup dari anggota lain atau rekan profesional lain dalam tim penugasan yang kompeten. Izin C menentukan batas kewenangan (seluruh orang pribadi dan badan, Pasal 4 ayat (4) PMK 55/2026), bukan bukti keahlian pada setiap bidang.",
         jejakHitung: [],
         mengapaSalah: {
           A: "Pasal 4 PMK 55/2026 mengatur kewenangan per tingkat izin, bukan jaminan kompetensi untuk tiap bidang.",
@@ -328,10 +327,7 @@ UKP.register({
         },
         jebakan: "Mencampuradukkan kewenangan menurut izin dengan kompetensi nyata."
       },
-      dasarHukum: [
-        { pasal: "Kode Etik IKPI Bab II — kompetensi dan kehati-hatian profesional", berlakuSejak: "2024-08-20" },
-        { pasal: "Pasal 4 PMK 55/2026 — cakupan izin tingkat C", berlakuSejak: "2026-08-24" }
-      ],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 4 angka 1 dan angka 6", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 4 dan Pasal 27 ayat (1)", berlakuSejak: "2024-08-19" }, { pasal: "PMK 55 Tahun 2026 Pasal 4 ayat (4)", berlakuSejak: "2026-08-24" }],
       anggaranDetik: 120, verifikasi: "✅"
     },
     {
@@ -349,7 +345,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-baca", B: "lupa-pasal", D: "salah-klasifikasi" },
       pembahasan: {
         mudah: "Ada dua permintaan, dan jawabannya berbeda. Rahasia klien tetap dijaga walau kontraknya sudah selesai, jadi data CV Bara Sakti tidak boleh diberikan kepada pesaingnya. Rahasia baru boleh dibuka bila undang-undang mewajibkan, misalnya untuk pemeriksaan, dengan syarat ada permintaan tertulis dari Direktur Jenderal Pajak. Telepon pemeriksa belum cukup, jadi Maya meminta surat tertulis lalu memberi keterangan sebatas yang diminta. Cara ingat: pemeriksa boleh asal tertulis, pesaing tidak pernah.",
-        inti: "Kerahasiaan klien tetap melekat walau perikatan selesai, sehingga permintaan pesaing ditolak. Pengecualiannya adalah kewajiban undang-undang: Pasal 35 UU KUP mewajibkan konsultan memberi keterangan untuk pemeriksaan, tetapi hanya atas permintaan tertulis Direktur Jenderal Pajak.",
+        inti: "Kode Etik IKPI Pasal 4 angka 8 dan 9 mewajibkan anggota menjaga kerahasiaan informasi klien dan tidak mengungkapkan atau menggunakannya tanpa persetujuan, kecuali atas perintah undang-undang atau perintah pengadilan. Standar Profesi IKPI Pasal 5 ayat (1) menegaskan kewajiban itu tanpa batas waktu, selama atau setelah penugasan, sehingga permintaan pesaing ditolak. Pengecualiannya di sini adalah Pasal 35 UU KUP: konsultan wajib memberi keterangan untuk pemeriksaan, tetapi hanya atas permintaan tertulis Direktur Jenderal Pajak.",
         jejakHitung: [
           ["Permintaan (1): pemeriksa", "Keperluan pemeriksaan → masuk Pasal 35, tetapi wajib tertulis"],
           ["Permintaan (2): pesaing", "Bukan kewajiban UU → tetap rahasia"],
@@ -365,7 +361,7 @@ UKP.register({
       },
       dasarHukum: [
         { pasal: "Pasal 35 ayat (1) dan (2) UU KUP", berlakuSejak: "2008-01-01" },
-        { pasal: "Kode Etik IKPI Bab II — kerahasiaan informasi klien", berlakuSejak: "2024-08-20" }
+        { pasal: "Kode Etik IKPI Pasal 4 angka 8 dan angka 9; Standar Profesi IKPI Pasal 5 ayat (1) dan ayat (2)", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 180, verifikasi: "✅"
     },
@@ -414,7 +410,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-klasifikasi", B: "salah-klasifikasi", C: "salah-klasifikasi" },
       pembahasan: {
         mudah: "Hati-hati, soal ini mencari tindakan yang BUKAN penerapan Kode Etik. Tiga tindakan Sinta justru benar: zakat ke tetangga memang tidak boleh dikurangkan karena harus lewat lembaga amil zakat resmi, data klien tidak dikirim ke bank tanpa izin, dan belajar Coretax dulu adalah wujud kompetensi. Yang salah adalah saran tidak melaporkan sewa ruko. Walau penyewanya tidak memotong pajak, Ny. Dewi tetap wajib menyetor sendiri PPh final 10% x Rp60 juta = Rp6 juta dan melaporkannya. Cara ingat: menyenangkan klien tidak boleh mengalahkan kepatuhan.",
-        inti: "Sewa ruko dari penyewa orang pribadi yang bukan pemotong tetap terutang PPh final 10% dari jumlah bruto nilai sewa, yang wajib disetor sendiri oleh Ny. Dewi dan dilaporkan dalam SPT Tahunan. Menyarankan agar penghasilan itu tidak dilaporkan demi menyenangkan klien melanggar integritas dan kepatuhan pada peraturan; tiga tindakan lain justru menerapkan integritas, kerahasiaan, dan kompetensi.",
+        inti: "Sewa ruko dari penyewa orang pribadi yang bukan pemotong tetap terutang PPh final 10% dari jumlah bruto nilai sewa, yang wajib disetor sendiri oleh Ny. Dewi dan dilaporkan dalam SPT Tahunan. Menyarankan agar penghasilan itu tidak dilaporkan demi menyenangkan klien bertentangan dengan kewajiban mematuhi setiap peraturan (Kode Etik IKPI Pasal 2 angka 3) dan dengan integritas (Standar Profesi IKPI Pasal 7 ayat (1): jujur, tidak menyiasati, tidak membuat pernyataan yang tidak benar). Tiga tindakan lain justru menerapkan kejujuran (Pasal 4 angka 3), kerahasiaan (Pasal 4 angka 8 dan 9), dan kewajiban mengutamakan pengetahuan dan keterampilan (Pasal 4 angka 6).",
         jejakHitung: [
           ["(1) Zakat langsung ke tetangga", "Bukan melalui badan/lembaga amil zakat yang dibentuk atau disahkan pemerintah → tidak dapat dikurangkan; menolak = integritas"],
           ["(2) Permintaan bank lewat surel", "Bukan kewajiban undang-undang dan tanpa persetujuan klien → menolak = kerahasiaan"],
@@ -428,7 +424,7 @@ UKP.register({
         },
         jebakan: "Kata 'BUKAN' membalik pertanyaan; 'loyalitas kepada klien' yang mengorbankan kepatuhan bukan prinsip Kode Etik."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab II — integritas, kerahasiaan, kompetensi dan kehati-hatian", berlakuSejak: "2024-08-20" }, { pasal: "Pasal 4 ayat (2) UU PPh — PPh final atas penghasilan tertentu", berlakuSejak: "2009-01-01" }, { pasal: "PP 34/2017 — PPh final 10% atas persewaan tanah dan/atau bangunan", berlakuSejak: "2018-01-02" }, { pasal: "Pasal 9 ayat (1) huruf g UU PPh — zakat yang diterima badan/lembaga amil zakat yang dibentuk atau disahkan pemerintah sebagai pengurang penghasilan bruto", berlakuSejak: "2009-01-01" }, { pasal: "PMK 114/2025 — zakat atau sumbangan keagamaan wajib yang dapat dikurangkan dari penghasilan bruto", berlakuSejak: "2025-12-31" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 2 angka 3, Pasal 4 angka 3, angka 6, angka 8, dan angka 9; Standar Profesi IKPI Pasal 7 ayat (1)", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 4 ayat (2) UU PPh — PPh final atas penghasilan tertentu", berlakuSejak: "2009-01-01" }, { pasal: "PP 34/2017 — PPh final 10% atas persewaan tanah dan/atau bangunan", berlakuSejak: "2018-01-02" }, { pasal: "Pasal 9 ayat (1) huruf g UU PPh — zakat yang diterima badan/lembaga amil zakat yang dibentuk atau disahkan pemerintah sebagai pengurang penghasilan bruto", berlakuSejak: "2009-01-01" }, { pasal: "PMK 114/2025 — zakat atau sumbangan keagamaan wajib yang dapat dikurangkan dari penghasilan bruto", berlakuSejak: "2025-12-31" }],
       anggaranDetik: 150,
       verifikasi: "✅"
     },
@@ -478,27 +474,18 @@ UKP.register({
       kunci: "C",
       jebakanOpsi: { A: "salah-klasifikasi", B: "salah-klasifikasi", D: "salah-baca" },
       pembahasan: {
-        mudah: "Kita pilah keempat peristiwa satu per satu. Sari membuka SKPKB klien dengan nama perusahaan terlihat dan merendahkan pemeriksa di depan umum, jadi melanggar. Citra beriklan 'Nomor 1, pasti menang banding', yang menonjolkan diri dan menjanjikan hasil, jadi juga melanggar. Artikel edukasi Bimo yang faktual dan sikap Dodi menolak berkomentar soal perkara klien justru sesuai etika, sehingga yang melanggar peristiwa I dan III. Batas publikasi ini masih mengikuti Kode Etik versi lama karena teks 2024 belum dibaca langsung.",
-        inti: "(I) melanggar kerahasiaan klien sekaligus perilaku profesional karena merendahkan petugas di ruang publik; (III) melanggar larangan publikasi yang menonjolkan diri dan menjanjikan hasil. Artikel edukatif yang faktual (II) dan menolak berkomentar tentang perkara klien (IV) justru sejalan dengan Kode Etik.",
-        jejakHitung: [
-          ["(I)", "Data klien terbuka + merendahkan petugas → melanggar"],
-          ["(II)", "Edukasi faktual, tanpa klaim hasil → tidak melanggar"],
-          ["(III)", "Iklan menonjolkan diri + janji hasil → melanggar"],
-          ["(IV)", "Menjaga rahasia klien → tidak melanggar"]
-        ],
+        mudah: "Kita pilah keempat peristiwa satu per satu. Sari membuka SKPKB klien dengan nama perusahaan terlihat dan menjelekkan kantor pajak di media sosial, jadi melanggar. Citra memasang iklan 'pasti menang banding', yaitu iklan untuk menjaring pelanggan sekaligus jaminan hasil, jadi juga melanggar. Artikel edukasi Bimo dan sikap Dodi yang menolak mengomentari perkara klien justru sesuai etika.",
+        inti: "(I) melanggar Kode Etik IKPI Pasal 4 angka 8 dan 9 (kerahasiaan informasi klien), Pasal 8 angka 3 (menghormati lembaga pemerintah, tidak menjelekkan atau mendiskreditkan), dan Pasal 10 angka 7 (pernyataan di media sosial yang menurunkan martabat profesi dan mendiskreditkan pihak lain termasuk pemerintah). (III) melanggar Pasal 10 angka 5 (memasang iklan semata-mata untuk mendapatkan pelanggan) dan Pasal 5 angka 4 (jaminan kepastian). (II) tidak dilarang: menulis artikel bahkan disebut sebagai pendidikan tak terstruktur dalam Standar Profesi IKPI Pasal 40 ayat (5). (IV) sejalan dengan kewajiban menjaga rahasia klien.",
+        jejakHitung: [["(I)", "Data klien terbuka dan kantor pajak didiskreditkan: melanggar Pasal 4 angka 8 dan 9, Pasal 8 angka 3, Pasal 10 angka 7"], ["(II)", "Edukasi faktual, tanpa jaminan hasil: tidak melanggar"], ["(III)", "Iklan penjaring pelanggan dengan jaminan menang: melanggar Pasal 10 angka 5 dan Pasal 5 angka 4"], ["(IV)", "Menjaga rahasia klien: tidak melanggar"]],
         mengapaSalah: {
-          A: "Artikel edukasi (II) bukan promosi yang menonjolkan diri.",
+          A: "Artikel edukasi (II) bukan iklan untuk mendapatkan pelanggan dan tidak mendiskreditkan siapa pun.",
           B: "II dan IV justru dua perilaku yang sesuai Kode Etik.",
           D: "Menolak berkomentar tentang perkara klien (IV) adalah wujud kerahasiaan, bukan pelanggaran."
         },
-        jebakan: "Menyamakan semua aktivitas di media dengan iklan; yang dilarang adalah promosi yang menonjolkan diri atau membuka rahasia."
+        jebakan: "Menyamakan semua aktivitas di media dengan iklan. Yang dilarang Pasal 10 adalah iklan semata-mata untuk mendapatkan pelanggan dan pernyataan yang menurunkan martabat profesi atau mendiskreditkan pihak lain."
       },
-      dasarHukum: [
-        { pasal: "Kode Etik IKPI Bab V — Publikasi", berlakuSejak: "2024-08-20" },
-        { pasal: "Kode Etik IKPI Bab II — kerahasiaan dan perilaku profesional", berlakuSejak: "2024-08-20" }
-      ],
-      anggaranDetik: 120, verifikasi: "◐",
-      peringatan: "Batas publikasi yang diperbolehkan mengikuti Kode Etik versi 2019 dan pernyataan pengurus IKPI 2023 tentang promosi di media sosial; teks versi 2024 belum dibaca langsung."
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 10 angka 5 dan angka 7", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 4 angka 8 dan angka 9, Pasal 5 angka 4, dan Pasal 8 angka 3", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 40 ayat (5)", berlakuSejak: "2024-08-19" }],
+      anggaranDetik: 120, verifikasi: "✅"
     },
     {
       id: "E-008", topik: "E.1", tingkat: ["A", "B", "C"], jenis: "etika", kesulitan: 1,
@@ -514,7 +501,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-baca", C: "salah-klasifikasi", D: "salah-klasifikasi" },
       pembahasan: {
         mudah: "Masalahnya bukan niat jahat, melainkan pengetahuan yang ketinggalan. Sejak 1 Januari 2024 pemotongan PPh 21 bulanan memakai tarif efektif rata-rata (TER), yaitu tarif bulanan dari tabel yang sudah disiapkan. Wulan masih memakai cara lama sehingga potongan tiap bulan kurang, dan ini pelanggaran kompetensi serta kehati-hatian. Ia harus memberi tahu klien, menghitung ulang dengan TER, dan membantu pembetulan SPT Masa, sebab hitungan Desember tidak menghapus kurang potong bulan sebelumnya. Cara ingat: aturan berubah, konsultan wajib ikut belajar.",
-        inti: "Memakai metode yang sudah tidak berlaku menunjukkan kegagalan memutakhirkan pengetahuan, yaitu pelanggaran kompetensi dan kehati-hatian (alasan utama kewajiban PPL). Tindak lanjut profesional: ungkapkan kepada klien dan bantu perbaikan melalui pembetulan SPT Masa.",
+        inti: "Memakai metode yang sudah tidak berlaku menunjukkan kegagalan memutakhirkan pengetahuan. Kode Etik IKPI Pasal 4 angka 6 mewajibkan anggota mengutamakan pengetahuan dan keterampilan dengan penuh kehati-hatian; Standar Profesi IKPI Pasal 3 menuntut kerja yang cermat dan teliti, dan Pasal 40 ayat (1) mewajibkan anggota mengikuti perkembangan peraturan. Tindak lanjut profesional: jujur dan berterus terang kepada klien (Kode Etik Pasal 4 angka 3) dan membantu perbaikan melalui pembetulan SPT Masa.",
         jejakHitung: [],
         mengapaSalah: {
           A: "Kewajiban pemotongan berlaku per Masa Pajak dengan TER; kekurangan Januari–November tetap kurang potong walau ada penghitungan ulang Desember.",
@@ -524,7 +511,7 @@ UKP.register({
         jebakan: "Mengira penghitungan Desember menghapus kewajiban memotong dengan benar setiap bulan."
       },
       dasarHukum: [
-        { pasal: "Kode Etik IKPI Bab II — kompetensi dan kehati-hatian profesional", berlakuSejak: "2024-08-20" },
+        { pasal: "Kode Etik IKPI Pasal 4 angka 6; Standar Profesi IKPI Pasal 3, Pasal 4, dan Pasal 40 ayat (1)", berlakuSejak: "2024-08-19" },
         { pasal: "PP 58/2023 dan PMK 168/2023 — tarif efektif PPh Pasal 21", berlakuSejak: "2024-01-01" },
         { pasal: "Pasal 8 ayat (1) UU KUP — pembetulan SPT", berlakuSejak: "2008-01-01" }
       ],
@@ -557,7 +544,7 @@ UKP.register({
         },
         jebakan: "Permintaan klien untuk merahasiakan perpindahan tidak membenarkan pelanggaran kewajiban antarrekan."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — Hubungan dengan Rekan Seprofesi", berlakuSejak: "2024-08-20" }, { pasal: "Pasal 15A ayat (2) UU PPN jo. PMK 81/2024 — SPT Masa PPN akhir bulan berikutnya", berlakuSejak: "2010-04-01" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — Hubungan dengan Rekan Seprofesi", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 15A ayat (2) UU PPN jo. PMK 81/2024 — SPT Masa PPN akhir bulan berikutnya", berlakuSejak: "2010-04-01" }],
       anggaranDetik: 120,
       verifikasi: "◐",
       peringatan: "Sudah dicocokkan: tenggat SPT Masa PPN akhir bulan berikutnya sesuai Pasal 15A ayat (2) UU PPN. Belum pasti: kewajiban memberi tahu rekan sebelumnya dan nomor babnya dalam Kode Etik IKPI 2024, karena naskahnya belum ada di pustaka; rumusan masih mengikuti versi 2019 dan ringkasan sekunder."
@@ -584,7 +571,7 @@ UKP.register({
         },
         jebakan: "Argumen 'bukan iklan berbayar' sering dipakai untuk membenarkan promosi yang menonjolkan diri."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab V — Publikasi", berlakuSejak: "2024-08-20" }, { pasal: "Kode Etik IKPI Bab II — kerahasiaan", berlakuSejak: "2024-08-20" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Bab V — Publikasi", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Bab II — kerahasiaan", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 120,
       verifikasi: "◐",
       peringatan: "Sudah dicocokkan: cakupan larangan rangkap jabatan (opsi C) sesuai Pasal 30 ayat (1) huruf f PMK 55/2026; PMK itu tidak mengatur publikasi. Belum pasti: rincian larangan publikasi dan nomor babnya dalam Kode Etik IKPI 2024, karena naskahnya belum ada di pustaka; rumusan masih mengikuti versi 2019 dan pernyataan pengurus IKPI 2023."
@@ -615,7 +602,7 @@ UKP.register({
         },
         jebakan: "Soal 'paling tepat' menuntut opsi yang menangkap seluruh pelanggaran, bukan hanya salah satunya."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — Hubungan dengan Rekan Seprofesi", berlakuSejak: "2024-08-20" }, { pasal: "Kode Etik IKPI Bab III — larangan menjanjikan hasil", berlakuSejak: "2024-08-20" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — Hubungan dengan Rekan Seprofesi", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Bab III — larangan menjanjikan hasil", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 150,
       verifikasi: "◐",
       peringatan: "Sudah dicocokkan: pemerasan (opsi D) adalah Pasal 30 ayat (1) huruf e PMK 55/2026 dengan sanksi pencabutan (ayat (4)). Belum pasti: larangan mencela rekan, merebut klien, dan menjanjikan hasil serta nomor babnya dalam Kode Etik IKPI 2024, karena naskahnya belum ada di pustaka; rumusan masih mengikuti versi 2019 dan ringkasan sekunder."
@@ -650,7 +637,7 @@ UKP.register({
       dasarHukum: [
         { pasal: "Pasal 30 ayat (1) PMK 55/2026 — larangan menerima permintaan rekayasa", berlakuSejak: "2026-08-24" },
         { pasal: "Pasal 3 ayat (3) huruf c UU KUP — SPT Tahunan PPh Badan 4 bulan", berlakuSejak: "2008-01-01" },
-        { pasal: "Kode Etik IKPI Bab III — Hubungan dengan Klien", berlakuSejak: "2024-08-20" }
+        { pasal: "Kode Etik IKPI Bab III — Hubungan dengan Klien", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 120, verifikasi: "✅"
     },
@@ -676,7 +663,7 @@ UKP.register({
         },
         jebakan: "Mengira benturan kepentingan cukup diatasi dengan merahasiakannya."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab II–III — objektivitas dan kerahasiaan", berlakuSejak: "2024-08-20" }, { pasal: "Pasal 32 ayat (2) UU KUP — tanggung jawab wakil", berlakuSejak: "2008-01-01" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Bab II–III — objektivitas dan kerahasiaan", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 32 ayat (2) UU KUP — tanggung jawab wakil", berlakuSejak: "2008-01-01" }],
       anggaranDetik: 150,
       verifikasi: "◐",
       peringatan: "Sudah dicocokkan: Pasal 32 ayat (2) UU KUP dan Pasal 24 ayat (1) PMK 55/2026 (wajib mematuhi Kode Etik). Benturan kepentingan dalam Pasal 24 ayat (3) PMK 55/2026 dirumuskan sebagai hubungan kekerabatan atau hubungan lain dengan pegawai unit yang menyelenggarakan perumusan dan pelaksanaan kebijakan di bidang pajak, tidak sebagai benturan antarklien, jadi kewajiban menolak klien yang kepentingannya berlawanan bersandar pada Kode Etik IKPI 2024, yang teksnya belum dibaca langsung."
@@ -703,7 +690,7 @@ UKP.register({
         },
         jebakan: "Menganggap yang dilarang hanya imbalan yang melibatkan petugas pajak."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab II–III — objektivitas, larangan imbalan tidak wajar dari pihak lain", berlakuSejak: "2024-08-20" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Bab II–III — objektivitas, larangan imbalan tidak wajar dari pihak lain", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 120,
       verifikasi: "◐",
       peringatan: "Sudah dicocokkan ke PMK 55/2026: Pasal 24 ayat (1) huruf b (wajib mematuhi Kode Etik) dan Pasal 30 ayat (1) huruf c dan d (huruf d melarang menerima hadiah tidak wajar atau gratifikasi tanpa membatasi asalnya). Larangan komisi tersembunyi dari pihak lain dan kewajiban mengungkapkan kepentingan pribadi mengikuti ringkasan Kode Etik IKPI; teks versi 2024 belum dibaca langsung."
@@ -735,7 +722,7 @@ UKP.register({
         },
         jebakan: "Menyamakan menyampaikan fakta secara objektif kepada klien dengan mencela rekan."
       },
-      dasarHukum: [{ pasal: "Pasal 8 ayat (1) UU KUP — pembetulan SPT Masa", berlakuSejak: "2008-01-01" }, { pasal: "Pasal 8 ayat (2a) UU KUP (diubah UU 11/2020) — bunga pembetulan SPT Masa", berlakuSejak: "2020-11-02" }, { pasal: "Kode Etik IKPI Bab III–IV — kewajiban kepada klien dan rekan", berlakuSejak: "2024-08-20" }],
+      dasarHukum: [{ pasal: "Pasal 8 ayat (1) UU KUP — pembetulan SPT Masa", berlakuSejak: "2008-01-01" }, { pasal: "Pasal 8 ayat (2a) UU KUP (diubah UU 11/2020) — bunga pembetulan SPT Masa", berlakuSejak: "2020-11-02" }, { pasal: "Kode Etik IKPI Bab III–IV — kewajiban kepada klien dan rekan", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 180,
       verifikasi: "✅"
     },
@@ -802,8 +789,8 @@ UKP.register({
         jebakan: "Mengira kode etik hanya mengikat perbuatan pribadi pemegang izin, bukan publikasi kantornya."
       },
       dasarHukum: [
-        { pasal: "Kode Etik IKPI Bab II, IV, dan V — kerahasiaan, rekan seprofesi, publikasi", berlakuSejak: "2024-08-20" },
-        { pasal: "Standar Profesi IKPI — sistem pengendalian mutu KKP", berlakuSejak: "2024-08-20" }
+        { pasal: "Kode Etik IKPI Bab II, IV, dan V — kerahasiaan, rekan seprofesi, publikasi", berlakuSejak: "2024-08-19" },
+        { pasal: "Standar Profesi IKPI — sistem pengendalian mutu KKP", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 150, verifikasi: "◐",
       peringatan: "Tanggung jawab KKP atas publikasi staf diturunkan dari Kode Etik dan Standar Profesi IKPI versi 2019; teks versi 2024 belum dibaca langsung."
@@ -1224,7 +1211,7 @@ UKP.register({
       },
       dasarHukum: [
         { pasal: "Pasal 30 ayat (1) huruf e dan ayat (4) PMK 55/2026", berlakuSejak: "2026-08-24" },
-        { pasal: "Kode Etik IKPI Bab II — kerahasiaan", berlakuSejak: "2024-08-20" }
+        { pasal: "Kode Etik IKPI Bab II — kerahasiaan", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 150, verifikasi: "✅"
     },
@@ -1319,7 +1306,7 @@ UKP.register({
       },
       dasarHukum: [
         { pasal: "Pasal 24 ayat (5) PMK 55/2026", berlakuSejak: "2026-08-24" },
-        { pasal: "ART IKPI Pasal 35 ayat (1) — Dewan Kehormatan", berlakuSejak: "2024-08-20" }
+        { pasal: "ART IKPI Pasal 35 ayat (1) — Dewan Kehormatan", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 150, verifikasi: "✅"
     },
@@ -1863,7 +1850,7 @@ UKP.register({
         jebakan: "Menyamakan surat perikatan dengan surat kuasa khusus."
       },
       dasarHukum: [
-        { pasal: "Standar Profesi IKPI — standar pelaksanaan penugasan (surat perikatan)", berlakuSejak: "2024-08-20" },
+        { pasal: "Standar Profesi IKPI — standar pelaksanaan penugasan (surat perikatan)", berlakuSejak: "2024-08-19" },
         { pasal: "PMK 44/2026 Pasal 8 — surat kuasa khusus", berlakuSejak: "2026-07-06" }
       ],
       anggaranDetik: 120, verifikasi: "◐",
@@ -1896,7 +1883,7 @@ UKP.register({
         },
         jebakan: "Memilih unsur SPM yang umum tanpa mencocokkan dengan titik kegagalan nyata."
       },
-      dasarHukum: [{ pasal: "Standar Profesi IKPI — sistem pengendalian mutu (supervisi dan reviu)", berlakuSejak: "2024-08-20" }, { pasal: "Pasal 6 ayat (2) UU PPh — kompensasi kerugian 5 tahun", berlakuSejak: "2009-01-01" }],
+      dasarHukum: [{ pasal: "Standar Profesi IKPI — sistem pengendalian mutu (supervisi dan reviu)", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 6 ayat (2) UU PPh — kompensasi kerugian 5 tahun", berlakuSejak: "2009-01-01" }],
       anggaranDetik: 150,
       verifikasi: "◐",
       peringatan: "Sudah dicocokkan: Pasal 6 ayat (2) UU PPh (kompensasi kerugian sampai 5 tahun) dan PMK 55/2026, yang hanya mewajibkan KKP memiliki sistem pengendalian mutu dan melaporkan perubahannya (Pasal 18 ayat (2) huruf d, Pasal 20 ayat (1) huruf c) tanpa merinci unsurnya. Belum pasti: rincian unsur SPM (supervisi dan reviu) menurut Standar Profesi IKPI 2024, yang belum tersedia di pustaka naskah."
@@ -1923,7 +1910,7 @@ UKP.register({
         },
         jebakan: "Mencampur forum sengketa pajak dengan forum etika profesi."
       },
-      dasarHukum: [{ pasal: "ART IKPI Pasal 35 ayat (1) — Dewan Kehormatan", berlakuSejak: "2024-08-20" }, { pasal: "Pasal 24 ayat (5) PMK 55/2026", berlakuSejak: "2026-08-24" }, { pasal: "Pasal 37 ayat (3) huruf b dan Pasal 38 ayat (1) PMK 55/2026 (pemeriksaan khusus atas informasi dugaan pelanggaran)", berlakuSejak: "2026-08-24" }],
+      dasarHukum: [{ pasal: "ART IKPI Pasal 35 ayat (1) — Dewan Kehormatan", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 24 ayat (5) PMK 55/2026", berlakuSejak: "2026-08-24" }, { pasal: "Pasal 37 ayat (3) huruf b dan Pasal 38 ayat (1) PMK 55/2026 (pemeriksaan khusus atas informasi dugaan pelanggaran)", berlakuSejak: "2026-08-24" }],
       anggaranDetik: 120,
       verifikasi: "◐",
       peringatan: "Sudah dicocokkan ke PMK 55/2026: pelanggaran Kode Etik dikenai pembekuan izin paling lama 2 tahun (Pasal 24 ayat (1) huruf b dan ayat (5)); asosiasi melaporkan daftar aduan pelanggaran Kode Etik beserta tindak lanjutnya (Pasal 33 ayat (2) huruf d). Direktur Jenderal juga memeriksa kepatuhan Kode Etik, termasuk pemeriksaan khusus atas informasi dugaan pelanggaran (Pasal 36 ayat (2), Pasal 37 ayat (3)). Belum pasti: Dewan Kehormatan dan prosedur pengaduannya menurut ART IKPI, yang belum ada di pustaka."
@@ -2009,7 +1996,7 @@ UKP.register({
         },
         jebakan: "Menilai benar-salahnya substansi pajak, padahal yang ditanya standar praktiknya."
       },
-      dasarHukum: [{ pasal: "Standar Profesi IKPI — standar pelaksanaan penugasan (dokumentasi/kertas kerja)", berlakuSejak: "2024-08-20" }, { pasal: "Pasal 4 ayat (2) UU PPh — PPh final sewa tanah/bangunan", berlakuSejak: "2009-01-01" }],
+      dasarHukum: [{ pasal: "Standar Profesi IKPI — standar pelaksanaan penugasan (dokumentasi/kertas kerja)", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 4 ayat (2) UU PPh — PPh final sewa tanah/bangunan", berlakuSejak: "2009-01-01" }],
       anggaranDetik: 120,
       verifikasi: "◐",
       peringatan: "Sudah dicocokkan ke PMK 55/2026: Konsultan Pajak wajib mematuhi Standar Praktik yang ditetapkan asosiasi (Pasal 1 angka 13, Pasal 24 ayat (1) huruf c), dan larangan rangkap jabatan menyangkut lembaga pemerintahan, lembaga negara, BUMN/BUMD (Pasal 30 ayat (1) huruf f). Belum pasti: rincian standar pelaksanaan penugasan (dokumentasi saran dan kertas kerja) dalam Standar Profesi IKPI 2024, yang belum tersedia di pustaka naskah."
@@ -2274,24 +2261,18 @@ UKP.register({
       jebakanOpsi: { B: "salah-klasifikasi", C: "salah-baca", D: "salah-klasifikasi" },
       pembahasan: {
         mudah: "Pertanyaannya: apakah mengunggah data klien ke layanan AI publik sama dengan membocorkan rahasia. Jawabannya ya, karena penyedia layanan itu pihak ketiga yang boleh memakai datanya, dan klien tidak pernah memberi izin. Diperiksa ulang oleh konsultan tidak menghapus kebocorannya. Maka KKP perlu menghentikan praktik itu, menilai dampaknya, dan memberi tahu klien. Aturan rinci etika soal AI publik memang belum tegas, jadi ini penerapan prinsip kerahasiaan secara umum.",
-        inti: "Prinsip kerahasiaan melarang konsultan dan stafnya mengungkapkan informasi klien kepada pihak lain tanpa persetujuan klien, kecuali diwajibkan undang-undang. Mengunggah data teridentifikasi ke layanan publik yang berhak memakai data pengguna sama dengan menyerahkannya kepada pihak ketiga; KKP bertanggung jawab atas stafnya, sehingga perbaikannya mencakup penghentian, penilaian dampak, pemberitahuan kepada klien, dan kebijakan pengendalian mutu.",
-        jejakHitung: [
-          ["Informasi yang diunggah", "NPWP, nama direksi, transaksi afiliasi → teridentifikasi dan rahasia"],
-          ["Penerima", "Penyedia layanan publik yang dapat memakai data → pihak ketiga"],
-          ["Dasar pembukaan yang sah", "Persetujuan klien atau kewajiban undang-undang → tidak ada"],
-          ["Langkah perbaikan", "Hentikan, nilai dampak, beri tahu klien, kebijakan SPM (mis. anonimisasi, alat yang disetujui)"]
-        ],
+        inti: "Kode Etik IKPI Pasal 4 angka 8 dan 9 mewajibkan anggota menjaga kerahasiaan informasi klien dan tidak mengungkapkannya tanpa persetujuan, kecuali atas perintah undang-undang atau pengadilan; angka 10 mewajibkan anggota menjaga prinsip kerahasiaan itu bagi staf atau karyawannya. Standar Profesi IKPI Pasal 5 ayat (1) dan (2) memberlakukan kewajiban rahasia kepada karyawan yang terlibat dan melarang penyebarluasan informasi dalam bentuk apa pun di luar lingkup penugasan tanpa izin khusus klien. Mengunggah data teridentifikasi ke layanan publik yang berhak memakai data pengguna sama dengan menyerahkannya kepada pihak ketiga. Naskah Kode Etik dan Standar Profesi tidak mengatur AI secara khusus; kuncinya adalah penerapan ketentuan kerahasiaan itu, ditambah kewajiban bersikap jujur dan berterus terang kepada klien (Pasal 4 angka 3).",
+        jejakHitung: [["Informasi yang diunggah", "NPWP, nama direksi, transaksi afiliasi: teridentifikasi dan rahasia"], ["Penerima", "Penyedia layanan publik yang dapat memakai data: pihak ketiga"], ["Dasar pembukaan yang sah", "Persetujuan klien, perintah undang-undang, atau perintah pengadilan: tidak ada"], ["Tanggung jawab atas staf", "Kode Etik Pasal 4 angka 10; Standar Profesi Pasal 5 ayat (1)"], ["Langkah perbaikan", "Hentikan, nilai dampak, beri tahu klien, atur penggunaan alat digital oleh staf"]],
         mengapaSalah: {
           B: "Pemrosesan oleh sistem milik pihak luar tetap merupakan pengungkapan kepada pihak ketiga; tanpa pemberitahuan, klien juga tidak dapat menilai risikonya.",
           C: "Pemeriksaan ulang menjaga ketepatan hasil, bukan kerahasiaan; pelanggaran sudah terjadi saat data diunggah.",
-          D: "Tidak ada keterangan yang disampaikan kepada klien atau DJP; masalahnya adalah kerahasiaan dalam ranah Kode Etik dan pengendalian mutu, bukan larangan huruf a."
+          D: "Tidak ada keterangan menyesatkan yang disampaikan kepada klien; masalahnya adalah kerahasiaan menurut Kode Etik IKPI Pasal 4 angka 8 sampai 10, bukan larangan Pasal 30 ayat (1) huruf a PMK 55/2026."
         },
         jebakan: "Argumen 'hasilnya diperiksa ulang' terdengar hati-hati, padahal yang dilanggar adalah kerahasiaan, bukan mutu hasil."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab II — kerahasiaan informasi klien", berlakuSejak: "2024-08-20" }, { pasal: "Standar Profesi IKPI — sistem pengendalian mutu KKP", berlakuSejak: "2024-08-20" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 4 angka 8, angka 9, dan angka 10", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 5 ayat (1) dan ayat (2)", berlakuSejak: "2024-08-19" }, { pasal: "PMK 55 Tahun 2026 Pasal 30 ayat (1) huruf a dan ayat (3) (pembanding opsi D)", berlakuSejak: "2026-08-24" }],
       anggaranDetik: 150,
-      verifikasi: "◐",
-      peringatan: "Sudah dicocokkan: opsi D sesuai Pasal 30 ayat (1) huruf a dan ayat (3) PMK 55/2026; PMK itu tidak memuat ketentuan kerahasiaan klien. Belum pasti: rumusan prinsip kerahasiaan dalam Kode Etik IKPI 2024 (naskahnya belum ada di pustaka), dan pedoman asosiasi tentang layanan AI publik belum ditemukan, sehingga penerapannya masih penafsiran prinsip umum."
+      verifikasi: "✅"
     },
     {
       id: "E-065",
@@ -2322,7 +2303,7 @@ UKP.register({
         },
         jebakan: "Pembetulan dan pengungkapan ketidakbenaran sering tertukar; titik pembedanya adalah dimulainya tindakan pemeriksaan (pembetulan) dan disampaikannya SPHP (pengungkapan)."
       },
-      dasarHukum: [{ pasal: "Pasal 8 ayat (1) UU KUP — pembetulan SPT sebelum tindakan pemeriksaan", berlakuSejak: "2008-01-01" }, { pasal: "Pasal 8 ayat (4) UU KUP s.t.d.t.d. UU 7/2021 — pengungkapan ketidakbenaran sebelum SPHP disampaikan", berlakuSejak: "2021-10-29" }, { pasal: "Pasal 8 ayat (5) UU KUP (diubah UU 11/2020) — bunga pengungkapan, uplift 10%", berlakuSejak: "2020-11-02" }, { pasal: "Pasal 30 ayat (1) huruf a PMK 55/2026 — larangan keterangan menyesatkan", berlakuSejak: "2026-08-24" }, { pasal: "Kode Etik IKPI Bab II — integritas dan kerahasiaan", berlakuSejak: "2024-08-20" }],
+      dasarHukum: [{ pasal: "Pasal 8 ayat (1) UU KUP — pembetulan SPT sebelum tindakan pemeriksaan", berlakuSejak: "2008-01-01" }, { pasal: "Pasal 8 ayat (4) UU KUP s.t.d.t.d. UU 7/2021 — pengungkapan ketidakbenaran sebelum SPHP disampaikan", berlakuSejak: "2021-10-29" }, { pasal: "Pasal 8 ayat (5) UU KUP (diubah UU 11/2020) — bunga pengungkapan, uplift 10%", berlakuSejak: "2020-11-02" }, { pasal: "Pasal 30 ayat (1) huruf a PMK 55/2026 — larangan keterangan menyesatkan", berlakuSejak: "2026-08-24" }, { pasal: "Kode Etik IKPI Pasal 4 angka 8 dan angka 9 serta Pasal 5 angka 6; Standar Profesi IKPI Pasal 7 ayat (4)", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 180,
       verifikasi: "✅"
     },
@@ -2339,7 +2320,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-klasifikasi", C: "salah-baca", D: "salah-klasifikasi" },
       pembahasan: {
         mudah: "Johan benar bahwa komisaris di perusahaan swasta tidak termasuk larangan rangkap jabatan, karena larangan itu hanya untuk jabatan di pemerintahan, lembaga negara, BUMN, dan BUMD. Tetapi konsultan juga wajib menjaga independensi. Sebagai komisaris, ia ikut mengawasi transaksi yang sekarang ia bela di depan pemeriksa, sehingga objektivitasnya terancam. Ancaman itu wajib dinilai dan diungkapkan. Rumusan rinci kewajiban ini masih bersandar pada kode etik versi lama.",
-        inti: "Larangan rangkap jabatan Pasal 30 ayat (1) huruf f PMK 55/2026 terbatas pada lembaga pemerintahan, lembaga negara, lembaga lain yang dibentuk dengan peraturan perundang-undangan, dan BUMN/BUMD, sehingga komisaris perusahaan swasta tidak dilarang. Namun, Pasal 24 ayat (1) huruf b dan d mewajibkan konsultan mematuhi Kode Etik dan menjaga independensi. Sebagai komisaris, Johan ikut mengawasi transaksi yang kini ia bela di hadapan pemeriksa; ancaman terhadap objektivitas itu wajib dinilai dan diungkapkan, dan bila tidak dapat dikendalikan salah satu peran dilepas.",
+        inti: "Larangan rangkap jabatan Pasal 30 ayat (1) huruf f PMK 55/2026 terbatas pada lembaga pemerintahan, lembaga negara, lembaga lain yang dibentuk dengan peraturan perundang-undangan, dan BUMN/BUMD, sehingga komisaris perusahaan swasta tidak dilarang. Namun Pasal 24 ayat (1) huruf b dan d mewajibkan konsultan mematuhi Kode Etik dan menjaga independensi. Standar Profesi IKPI Pasal 46 ayat (3) mewajibkan anggota mewaspadai setiap faktor yang memengaruhi kebebasan profesionalnya dan berhenti bertindak bila ancaman itu tidak dapat diatasi; Pasal 47 ayat (2) huruf d mewajibkan anggota memberitahukan benturan kepentingan secara terbuka dan jujur kepada klien; Pasal 48 ayat (1) menyebut keterkaitan finansial dengan klien memengaruhi independensi. Sebagai komisaris bergaji, Johan ikut mengawasi transaksi yang kini ia bela di hadapan pemeriksa.",
         jejakHitung: [
           ["Uji larangan Pasal 30 ayat (1) huruf f", "PT swasta, bukan BUMN/BUMD/lembaga pemerintahan → tidak termasuk larangan"],
           ["Uji kewajiban Pasal 24 ayat (1) huruf b dan d", "Komisaris klien sekaligus kuasa atas transaksi yang ia awasi → ancaman independensi dan objektivitas"],
@@ -2352,10 +2333,9 @@ UKP.register({
         },
         jebakan: "Uji 'tidak dilarang Pasal 30' hanya langkah pertama; kewajiban Pasal 24 ayat (1) huruf b dan d (Kode Etik dan independensi) tetap harus diuji. Benturan kepentingan menurut Pasal 24 ayat (3) dirumuskan sebagai hubungan dengan pegawai unit yang menyelenggarakan perumusan dan pelaksanaan kebijakan di bidang pajak, bukan jabatan di perusahaan klien, sehingga masalah jabatan komisaris diuji dari sisi independensi."
       },
-      dasarHukum: [{ pasal: "Pasal 30 ayat (1) huruf f PMK 55/2026 — larangan rangkap jabatan", berlakuSejak: "2026-08-24" }, { pasal: "Pasal 24 ayat (1) huruf b dan d PMK 55/2026 — mematuhi Kode Etik dan menjaga independensi", berlakuSejak: "2026-08-24" }],
+      dasarHukum: [{ pasal: "PMK 55 Tahun 2026 Pasal 30 ayat (1) huruf f", berlakuSejak: "2026-08-24" }, { pasal: "PMK 55 Tahun 2026 Pasal 24 ayat (1) huruf b dan huruf d", berlakuSejak: "2026-08-24" }, { pasal: "Standar Profesi IKPI Pasal 46 ayat (3), Pasal 47 ayat (2) huruf d, dan Pasal 48 ayat (1)", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 4 angka 7 dan angka 12", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 150,
-      verifikasi: "◐",
-      peringatan: "Sudah dicocokkan: cakupan larangan rangkap jabatan Pasal 30 ayat (1) huruf f PMK 55/2026 (komisaris perusahaan swasta tidak termasuk) dan kewajiban mematuhi Kode Etik serta menjaga independensi (Pasal 24 ayat (1) huruf b dan d). Belum pasti: PMK tidak mendefinisikan independensi dan rumusan benturan kepentingan ayat (3) menyangkut hubungan dengan pegawai unit yang menyelenggarakan perumusan dan pelaksanaan kebijakan di bidang pajak; kewajiban menilai dan mengungkapkan ancaman objektivitas (rumusan opsi B) masih bersumber dari Kode Etik IKPI 2019 dan ringkasan sekunder, teks 2024 belum dibaca."
+      verifikasi: "✅"
     },
     {
       id: "E-067", topik: "E.2", tingkat: ["A", "B", "C"], jenis: "kasus", kesulitan: 2, kasusId: "V-E-04",
@@ -2385,8 +2365,8 @@ UKP.register({
         jebakan: "Status perusahaan terbuka memancing anggapan bahwa seluruh informasi sengketanya sudah publik."
       },
       dasarHukum: [
-        { pasal: "Kode Etik IKPI Bab II — kerahasiaan informasi klien", berlakuSejak: "2024-08-20" },
-        { pasal: "Kode Etik IKPI Bab III dan Bab V — larangan menjanjikan hasil dan publikasi yang menonjolkan diri", berlakuSejak: "2024-08-20" }
+        { pasal: "Kode Etik IKPI Bab II — kerahasiaan informasi klien", berlakuSejak: "2024-08-19" },
+        { pasal: "Kode Etik IKPI Bab III dan Bab V — larangan menjanjikan hasil dan publikasi yang menonjolkan diri", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 150, verifikasi: "◐",
       peringatan: "Rincian Bab III dan Bab V mengikuti Kode Etik IKPI versi Kongres XI Malang 2019 dan pernyataan pengurus IKPI tentang publikasi; teks versi 2024 belum dibaca langsung."
@@ -2457,7 +2437,7 @@ UKP.register({
         },
         jebakan: "Kata 'pesaing' memancing jawaban 'wajib menolak', sedangkan kata 'searah' memancing jawaban 'tanpa pengamanan'; keduanya ekstrem."
       },
-      dasarHukum: [{ pasal: "Standar Profesi IKPI — sistem pengendalian mutu: penerimaan dan keberlanjutan klien", berlakuSejak: "2024-08-20" }, { pasal: "Kode Etik IKPI Bab II — objektivitas dan kerahasiaan", berlakuSejak: "2024-08-20" }],
+      dasarHukum: [{ pasal: "Standar Profesi IKPI — sistem pengendalian mutu: penerimaan dan keberlanjutan klien", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Bab II — objektivitas dan kerahasiaan", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 180,
       verifikasi: "◐",
       peringatan: "Sudah dicocokkan ke PMK 55/2026: Konsultan Pajak wajib menjaga independensi dan bebas dari benturan kepentingan (Pasal 24 ayat (1) huruf d), tetapi ayat (3) hanya merumuskan benturan kepentingan sebagai hubungan dengan pegawai unit perpajakan; klien yang bersaing dan kerahasiaan data klien tidak diatur di sana. Belum pasti: aturan benturan kepentingan, kerahasiaan, dan SPM penerimaan klien dalam Kode Etik dan Standar Profesi IKPI 2024, yang belum tersedia di pustaka."
@@ -2491,8 +2471,8 @@ UKP.register({
         jebakan: "Bedakan dokumen milik klien dan kertas kerja milik konsultan; perlakuannya berlawanan."
       },
       dasarHukum: [
-        { pasal: "Kode Etik IKPI Bab III — hubungan dengan klien", berlakuSejak: "2024-08-20" },
-        { pasal: "Standar Profesi IKPI — standar pelaksanaan penugasan (dokumentasi dan kertas kerja)", berlakuSejak: "2024-08-20" }
+        { pasal: "Kode Etik IKPI Bab III — hubungan dengan klien", berlakuSejak: "2024-08-19" },
+        { pasal: "Standar Profesi IKPI — standar pelaksanaan penugasan (dokumentasi dan kertas kerja)", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 150, verifikasi: "◐",
       peringatan: "Kode Etik IKPI 2024 belum dibaca langsung dan tidak ditemukan pasal yang secara eksplisit mengatur penahanan dokumen klien; kunci diturunkan dari kewajiban terhadap klien dan standar dokumentasi versi 2019."
@@ -2524,7 +2504,7 @@ UKP.register({
         },
         jebakan: "Data tenggat sengaja dimunculkan untuk membenarkan jalan pintas; hitung dulu, ternyata waktunya masih cukup."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — hubungan dengan rekan seprofesi", berlakuSejak: "2024-08-20" }, { pasal: "Pasal 25 ayat (3) UU KUP — keberatan 3 bulan sejak SKP dikirim", berlakuSejak: "2008-01-01" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — hubungan dengan rekan seprofesi", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 25 ayat (3) UU KUP — keberatan 3 bulan sejak SKP dikirim", berlakuSejak: "2008-01-01" }],
       anggaranDetik: 150,
       verifikasi: "◐",
       peringatan: "Pasal 25 ayat (3) UU KUP (keberatan 3 bulan sejak tanggal dikirim surat ketetapan) sudah dicocokkan ke naskah. PMK 55/2026 tidak mengatur hubungan antarrekan; aturan pendapat kedua, larangan mencela, dan pemberitahuan kepada rekan sebelumnya mengikuti Kode Etik IKPI versi 2019 dan ringkasan sekunder, karena teks versi 2024 belum dibaca langsung."
@@ -2560,7 +2540,7 @@ UKP.register({
       dasarHukum: [
         { pasal: "Pasal 3 ayat (1) dan Pasal 4 ayat (3) UU KUP", berlakuSejak: "2008-01-01" },
         { pasal: "Pasal 43 ayat (1) UU KUP — perluasan subjek pidana kepada kuasa", berlakuSejak: "2008-01-01" },
-        { pasal: "Kode Etik IKPI Bab II — kompetensi dan kehati-hatian profesional", berlakuSejak: "2024-08-20" }
+        { pasal: "Kode Etik IKPI Bab II — kompetensi dan kehati-hatian profesional", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 150, verifikasi: "✅"
     },
@@ -2586,7 +2566,7 @@ UKP.register({
         },
         jebakan: "Opsi 'persaingan harga yang sah' terdengar wajar karena menurunkan tarif memang tidak dilarang; yang dilarang adalah caranya."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — hubungan dengan rekan seprofesi", berlakuSejak: "2024-08-20" }, { pasal: "Kode Etik IKPI Bab V — publikasi", berlakuSejak: "2024-08-20" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — hubungan dengan rekan seprofesi", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Bab V — publikasi", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 90,
       verifikasi: "◐",
       peringatan: "Pasal 30 ayat (1) huruf e dan ayat (4) PMK 55/2026 (pemerasan kepada petugas pajak atau klien, sanksi pencabutan izin) sudah dicocokkan ke naskah. Larangan merebut klien rekan, mencela rekan, dan promosi yang menonjolkan diri mengikuti Kode Etik IKPI versi 2019 dan ringkasan sekunder; teks versi 2024 belum dibaca langsung."
@@ -2964,7 +2944,7 @@ UKP.register({
       jebakanOpsi: { A: "lupa-pasal", C: "salah-hitung", D: "salah-baca" },
       pembahasan: {
         mudah: "Wahyu harus menjelaskan risiko apa adanya tanpa menjanjikan menang, karena keputusan banding ada di tangan direksi. Dasar dendanya Rp1,04 miliar dikurangi Rp240 juta yang dibayar sebelum keberatan, yaitu Rp800 juta. Bila tidak banding, dendanya 30% x Rp800 juta = Rp240 juta. Bila banding, denda 30% itu batal, tetapi bila banding ditolak seluruhnya timbul denda 60% x Rp800 juta = Rp480 juta. Kedua denda tidak pernah dikenakan sekaligus.",
-        inti: "Kode Etik melarang menjanjikan hasil; tugas Wahyu adalah menjelaskan risiko secara objektif dan menyerahkan keputusan kepada klien. Bila banding, denda 30% tidak dikenakan; bila banding ditolak seluruhnya, denda 60% dihitung dari pokok menurut putusan banding dikurangi pembayaran sebelum keberatan: 60% × (Rp1.040.000.000 − Rp240.000.000) = Rp480.000.000.",
+        inti: "Kode Etik IKPI Pasal 5 angka 4 melarang jaminan kepastian dan Standar Profesi IKPI Pasal 31 ayat (3) melarang janji bahwa kasus akan menang; Pasal 32 ayat (2) menyarankan anggota mengingatkan klien tentang tindakan yang akan diambil seperti banding beserta sanksi administrasinya. Tugas Wahyu adalah menjelaskan risiko secara objektif dan menyerahkan keputusan kepada klien. Bila banding, denda 30% tidak dikenakan; bila banding ditolak seluruhnya, denda 60% dihitung dari pokok menurut putusan banding dikurangi pembayaran sebelum keberatan: 60% × (Rp1.040.000.000 − Rp240.000.000) = Rp480.000.000.",
         jejakHitung: [
           ["Tanpa banding: 30% × (1.040.000.000 − 240.000.000)", "Rp240.000.000"],
           ["Dengan banding", "Denda 30% Pasal 25 ayat (9) tidak dikenakan"],
@@ -2981,7 +2961,7 @@ UKP.register({
       },
       dasarHukum: [
         { pasal: "Pasal 25 ayat (9)–(10) dan Pasal 27 ayat (5d) UU KUP s.t.d.t.d. UU 7/2021", berlakuSejak: "2021-10-29" },
-        { pasal: "Kode Etik IKPI Bab III — larangan menjanjikan hasil", berlakuSejak: "2024-08-20" }
+        { pasal: "Kode Etik IKPI Pasal 5 angka 4; Standar Profesi IKPI Pasal 31 ayat (3) dan Pasal 32 ayat (2)", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 200, verifikasi: "✅"
     },
@@ -3147,11 +3127,11 @@ UKP.register({
     { id: "KT-E-29", topik: "E.6", tipe: "angka", depan: "Batas asosiasi menyelenggarakan ujian profesi?", belakang: "Paling lambat 31 Desember 2026", dasar: "Pasal 61 PMK 55/2026", berlakuSejak: "2026-08-24", menggantikan: null, dekTambahan: ["perubahan-2025-2026"] },
     { id: "KT-E-30", topik: "E.6", tipe: "definisi", depan: "Materi ujian profesi asosiasi?", belakang: "Standar etik, standar praktik, dan sistem pengendalian mutu", dasar: "PMK 55/2026; Standar Profesi IKPI", berlakuSejak: "2026-08-24", menggantikan: "Mata ujian Kode Etik di USKP tingkat A", dekTambahan: ["perubahan-2025-2026"] },
     { id: "KT-E-31", topik: "E.6", tipe: "prosedur", depan: "Status izin praktik yang terbit sebelum PMK 55/2026?", belakang: "Tetap berlaku; tidak perlu mengikuti UKP", dasar: "Pasal 60 huruf a PMK 55/2026", berlakuSejak: "2026-08-24", menggantikan: null, dekTambahan: ["perubahan-2025-2026"] },
-    { id: "KT-E-32", topik: "E.6", tipe: "definisi", depan: "Organ IKPI penegak Kode Etik sejak Kongres XII 2024?", belakang: "Dewan Kehormatan", dasar: "ART IKPI Pasal 35 ayat (1)", berlakuSejak: "2024-08-20", menggantikan: null, dekTambahan: [] },
+    { id: "KT-E-32", topik: "E.6", tipe: "definisi", depan: "Organ IKPI penegak Kode Etik sejak Kongres XII 2024?", belakang: "Dewan Kehormatan", dasar: "ART IKPI Pasal 35 ayat (1)", berlakuSejak: "2024-08-19", menggantikan: null, dekTambahan: [] },
     { id: "KT-E-33", topik: "E.1", tipe: "pasal", depan: "Kapan konsultan wajib memberi keterangan tentang klien kepada DJP?", belakang: "Atas permintaan tertulis DJP untuk pemeriksaan, penagihan, atau penyidikan", dasar: "Pasal 35 ayat (1)–(2) UU KUP", berlakuSejak: "2008-01-01", menggantikan: null, dekTambahan: [] },
     { id: "KT-E-34", topik: "E.1", tipe: "pasal", depan: "Dasar pidana bagi kuasa yang membantu tindak pidana perpajakan?", belakang: "Pasal 43 ayat (1) jo. Pasal 39/39A UU KUP", dasar: "Pasal 43 ayat (1) UU KUP", berlakuSejak: "2008-01-01", menggantikan: null, dekTambahan: [] },
-    { id: "KT-E-35", topik: "E.2", tipe: "definisi", depan: "Iklan menonjolkan diri atau klaim 'pasti menang' di media sosial?", belakang: "Melanggar Bab Publikasi Kode Etik IKPI", dasar: "Kode Etik IKPI Bab V", berlakuSejak: "2024-08-20", menggantikan: null, dekTambahan: [] },
-    { id: "KT-E-36", topik: "E.2", tipe: "prosedur", depan: "Menerima klien yang pindah dari rekan seprofesi?", belakang: "Boleh, dengan pemberitahuan kepada rekan sebelumnya; dilarang merebut klien", dasar: "Kode Etik IKPI Bab IV", berlakuSejak: "2024-08-20", menggantikan: null, dekTambahan: [] },
+    { id: "KT-E-35", topik: "E.2", tipe: "definisi", depan: "Iklan menonjolkan diri atau klaim 'pasti menang' di media sosial?", belakang: "Melanggar Bab Publikasi Kode Etik IKPI", dasar: "Kode Etik IKPI Bab V", berlakuSejak: "2024-08-19", menggantikan: null, dekTambahan: [] },
+    { id: "KT-E-36", topik: "E.2", tipe: "prosedur", depan: "Menerima klien yang pindah dari rekan seprofesi?", belakang: "Boleh, dengan pemberitahuan kepada rekan sebelumnya; dilarang merebut klien", dasar: "Kode Etik IKPI Bab IV", berlakuSejak: "2024-08-19", menggantikan: null, dekTambahan: [] },
     { id: "KT-E-37", topik: "E.6", tipe: "angka", depan: "Sampai kapan pemegang sertifikat brevet (bukan konsultan, tanpa SKT) masih dapat ditunjuk sebagai kuasa?", belakang: "Sampai 31 Desember 2026; sesudahnya harus konsultan pajak, Pihak Lain ber-SKT, atau keluarga", dasar: "Pasal 16 ayat (1) PMK 44/2026", berlakuSejak: "2026-07-06", menggantikan: null, dekTambahan: ["perubahan-2025-2026"] },
     { id: "KT-E-38", topik: "E.6", tipe: "angka", depan: "Berapa lama sertifikat USKP lama diakui sebagai SKK?", belakang: "Paling lama 2 tahun sejak sertifikat diterbitkan", dasar: "Pasal 60 huruf f PMK 55/2026", berlakuSejak: "2026-08-24", menggantikan: null, dekTambahan: ["perubahan-2025-2026"] },
     { id: "KT-E-39", topik: "E.1", tipe: "pasal", depan: "Pidana bagi yang sengaja tidak memberi keterangan yang diminta tertulis berdasarkan Pasal 35 UU KUP?", belakang: "Menurut aturan umum UU 1/2026: denda saja, kurungan dihapus; besar denda perlu dicek", dasar: "Pasal 41A UU KUP; UU 1/2026 Pasal II ayat (3)", berlakuSejak: "2026-01-02", menggantikan: "kurungan paling lama 1 tahun dan denda paling banyak Rp25.000.000 (UU 28/2007)", dekTambahan: [] },
@@ -3161,11 +3141,11 @@ UKP.register({
     { id: "KT-E-43", topik: "E.4", tipe: "definisi", depan: "Pelaksana pengawasan konsultan pajak, KKP, dan pihak lain kuasa WP menurut PMK 55/2026?", belakang: "Direktur Jenderal di lingkungan Kementerian Keuangan yang membidangi sektor keuangan, profesi keuangan, dan kerja sama internasional (bukan Direktur Jenderal Pajak), melalui pemeriksaan reguler dan khusus", dasar: "PMK 55/2026 Pasal 1 angka 15, Pasal 2, Pasal 36, Pasal 37, Pasal 54", berlakuSejak: "2026-08-24", menggantikan: null, dekTambahan: ["perubahan-2025-2026"] },
     { id: "KT-E-44", topik: "E.3", tipe: "prosedur", depan: "Syarat status pekerjaan pemohon izin konsultan pajak?", belakang: "Tidak terikat pekerjaan/jabatan pada pemerintah, lembaga negara, BUMN, atau BUMD", dasar: "PMK 55/2026 (syarat izin)", berlakuSejak: "2026-08-24", menggantikan: null, dekTambahan: [] },
     { id: "KT-E-45", topik: "E.3", tipe: "definisi", depan: "Syarat kewarganegaraan dan domisili pemohon izin konsultan pajak?", belakang: "WNI yang berdomisili di Indonesia", dasar: "PMK 55/2026 (syarat izin)", berlakuSejak: "2026-08-24", menggantikan: null, dekTambahan: [] },
-    { id: "KT-E-46", topik: "E.1", tipe: "pasal", depan: "Kode Etik IKPI yang berlaku sejak Kongres XII 2024?", belakang: "SK 07/KONGRES XII/IKPI/2024 (Kongres XII Bali, Agustus 2024)", dasar: "SK 07/KONGRES XII/IKPI/2024", berlakuSejak: "2024-08-20", menggantikan: "Kode Etik IKPI hasil Kongres XI Malang 2019", dekTambahan: [] },
-    { id: "KT-E-47", topik: "E.6", tipe: "prosedur", depan: "Jenjang sanksi organisasi oleh Dewan Kehormatan IKPI?", belakang: "Teguran tertulis, peringatan tertulis, pemberhentian sementara, pemberhentian tetap", dasar: "Kode Etik IKPI Bab VII; ART IKPI Pasal 35 ayat (1)", berlakuSejak: "2024-08-20", menggantikan: null, dekTambahan: [] },
-    { id: "KT-E-48", topik: "E.6", tipe: "definisi", depan: "Bagian Standar Profesi Konsultan Pajak IKPI?", belakang: "Standar umum, pelaksanaan penugasan, pelaporan, dan kewajiban PPL", dasar: "Standar Profesi IKPI (SK 07/KONGRES XII/IKPI/2024)", berlakuSejak: "2024-08-20", menggantikan: null, dekTambahan: [] },
-    { id: "KT-E-49", topik: "E.2", tipe: "pasal", depan: "Bab Kode Etik IKPI tentang klien, rekan seprofesi, dan publikasi?", belakang: "Bab III klien, Bab IV rekan seprofesi, Bab V publikasi", dasar: "Kode Etik IKPI (struktur bab)", berlakuSejak: "2024-08-20", menggantikan: null, dekTambahan: [] },
-    { id: "KT-E-50", topik: "E.1", tipe: "prosedur", depan: "Apakah kewajiban rahasia klien berakhir saat perikatan selesai?", belakang: "Tidak; dibuka hanya karena kewajiban undang-undang atau persetujuan klien", dasar: "Kode Etik IKPI Bab II; Pasal 35 UU KUP", berlakuSejak: "2024-08-20", menggantikan: null, dekTambahan: [] },
+    { id: "KT-E-46", topik: "E.1", tipe: "pasal", depan: "Kode Etik IKPI yang berlaku sejak Kongres XII 2024?", belakang: "SK 07/KONGRES XII/IKPI/2024 (Kongres XII Bali, Agustus 2024)", dasar: "SK 07/KONGRES XII/IKPI/2024", berlakuSejak: "2024-08-19", menggantikan: "Kode Etik IKPI hasil Kongres XI Malang 2019", dekTambahan: [] },
+    { id: "KT-E-47", topik: "E.6", tipe: "prosedur", depan: "Jenjang sanksi organisasi oleh Dewan Kehormatan IKPI?", belakang: "Teguran tertulis, peringatan tertulis, pemberhentian sementara, pemberhentian tetap", dasar: "Kode Etik IKPI Bab VII; ART IKPI Pasal 35 ayat (1)", berlakuSejak: "2024-08-19", menggantikan: null, dekTambahan: [] },
+    { id: "KT-E-48", topik: "E.6", tipe: "definisi", depan: "Bagian Standar Profesi Konsultan Pajak IKPI?", belakang: "Standar umum, pelaksanaan penugasan, pelaporan, dan kewajiban PPL", dasar: "Standar Profesi IKPI (SK 07/KONGRES XII/IKPI/2024)", berlakuSejak: "2024-08-19", menggantikan: null, dekTambahan: [] },
+    { id: "KT-E-49", topik: "E.2", tipe: "pasal", depan: "Bab Kode Etik IKPI tentang klien, rekan seprofesi, dan publikasi?", belakang: "Bab III klien, Bab IV rekan seprofesi, Bab V publikasi", dasar: "Kode Etik IKPI (struktur bab)", berlakuSejak: "2024-08-19", menggantikan: null, dekTambahan: [] },
+    { id: "KT-E-50", topik: "E.1", tipe: "prosedur", depan: "Apakah kewajiban rahasia klien berakhir saat perikatan selesai?", belakang: "Tidak; dibuka hanya karena kewajiban undang-undang atau persetujuan klien", dasar: "Kode Etik IKPI Bab II; Pasal 35 UU KUP", berlakuSejak: "2024-08-19", menggantikan: null, dekTambahan: [] },
     { id: "KT-E-51", topik: "E.5", tipe: "pasal", depan: "Syarat kuasa hukum di Pengadilan Pajak?", belakang: "WNI, ahli perpajakan, syarat Menteri; keluarga s.d. derajat kedua, pegawai, pengampu dikecualikan", dasar: "Pasal 34 UU 14/2002", berlakuSejak: "2002-04-12", menggantikan: null, dekTambahan: [] },
     { id: "KT-E-52", topik: "E.5", tipe: "prosedur", depan: "Apakah penunjukan atau pergantian kuasa menggeser tenggat keberatan atau banding?", belakang: "Tidak; tenggat tetap dihitung sejak SKP dikirim atau keputusan diterima", dasar: "Pasal 25 ayat (3) UU KUP; Pasal 35 ayat (2) UU 14/2002", berlakuSejak: "2008-01-01", menggantikan: null, dekTambahan: [] },
     { id: "KT-E-53", topik: "E.3", tipe: "angka", depan: "PPh atas imbalan konsultan pajak orang pribadi (bukan pegawai)?", belakang: "PPh 21: tarif Pasal 17 × 50% bruto per pembayaran; BP21", dasar: "PMK 168/2023", berlakuSejak: "2024-01-01", menggantikan: "Pembedaan berkesinambungan/tidak berkesinambungan dengan penghitungan kumulatif (PER-16/PJ/2016)", dekTambahan: [] },
@@ -3174,8 +3154,8 @@ UKP.register({
     { id: "KT-E-56", topik: "E.6", tipe: "prosedur", depan: "Urutan menjadi konsultan pajak berizin sejak PMK 55/2026?", belakang: "SKK (UKP) → ujian profesi → izin → asosiasi ≤ 30 hari kerja", dasar: "PMK 55/2026", berlakuSejak: "2026-08-24", menggantikan: "USKP berjenjang A→B→C dan keanggotaan asosiasi sebagai syarat permohonan", dekTambahan: ["perubahan-2025-2026"] },
     { id: "KT-E-57", topik: "E.5", tipe: "angka", depan: "Batas mengajukan banding dan jangka waktu putusan Pengadilan Pajak?", belakang: "Banding 3 bulan sejak keputusan keberatan diterima; putusan 12 bulan sejak surat banding diterima", dasar: "Pasal 35 ayat (2) dan Pasal 81 UU 14/2002", berlakuSejak: "2002-04-12", menggantikan: null, dekTambahan: [] },
     { id: "KT-E-58", topik: "E.5", tipe: "angka", depan: "Denda bila keberatan atau banding ditolak/dikabulkan sebagian?", belakang: "Keberatan 30% (gugur bila banding, kecuali banding tidak dapat diterima atau dicabut); banding 60%; atas pokok dikurangi pembayaran pra-keberatan", dasar: "Pasal 25 ayat (9) dan Pasal 27 ayat (5d) UU KUP; Pasal 20 ayat (2) PMK 118/2024", berlakuSejak: "2021-10-29", menggantikan: "Denda keberatan 50% dan banding 100% (sebelum UU HPP)", dekTambahan: [] },
-    { id: "KT-E-59", topik: "E.2", tipe: "prosedur", depan: "Klien meminta konsultan menjamin keberatannya dikabulkan?", belakang: "Tolak; dilarang menjanjikan hasil atau kepastian keberhasilan", dasar: "Kode Etik IKPI Bab III", berlakuSejak: "2024-08-20", menggantikan: null, dekTambahan: [] },
-    { id: "KT-E-60", topik: "E.2", tipe: "definisi", depan: "Bolehkah konsultan menulis artikel edukasi perpajakan di media?", belakang: "Boleh, bila faktual, tidak menonjolkan diri, dan tidak membuka rahasia klien", dasar: "Kode Etik IKPI Bab V (Publikasi)", berlakuSejak: "2024-08-20", menggantikan: null, dekTambahan: [] }
+    { id: "KT-E-59", topik: "E.2", tipe: "prosedur", depan: "Klien meminta konsultan menjamin keberatannya dikabulkan?", belakang: "Tolak; dilarang menjanjikan hasil atau kepastian keberhasilan", dasar: "Kode Etik IKPI Bab III", berlakuSejak: "2024-08-19", menggantikan: null, dekTambahan: [] },
+    { id: "KT-E-60", topik: "E.2", tipe: "definisi", depan: "Bolehkah konsultan menulis artikel edukasi perpajakan di media?", belakang: "Boleh, bila faktual, tidak menonjolkan diri, dan tidak membuka rahasia klien", dasar: "Kode Etik IKPI Bab V (Publikasi)", berlakuSejak: "2024-08-19", menggantikan: null, dekTambahan: [] }
   ],
   kasus: [
     {

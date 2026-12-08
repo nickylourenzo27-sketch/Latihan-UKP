@@ -11,7 +11,7 @@
    cache versi lama dihapus saat activate. Daftar skrip juga dibaca ulang dari index.html saat install, jadi berkas baru tetap ikut. */
 'use strict';
 /* <ASET-OTOMATIS> ditulis ulang oleh tools/build-artifact.js — jangan diubah manual */
-const VERSI = '8522c0947b81';
+const VERSI = 'd75373ee88a3';
 const ASET = [
   "index.html",
   "js/core.js",
@@ -21,6 +21,7 @@ const ASET = [
   "js/data/cakupan.js",
   "js/data/peta-butir.js",
   "js/data/fokus-c.js",
+  "js/data/fokus-profesi.js",
   "js/data/mu-A1.js",
   "js/data/mu-A2.js",
   "js/data/mu-A3.js",

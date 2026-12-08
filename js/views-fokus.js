@@ -109,7 +109,7 @@
   }
 
   UKP.views.fokus = function () {
-    const page = h('div', { class: 'page halaman-fokus' });
+    const page = h('div', { class: 'page lebar halaman-fokus' });   // v10.4.0: lebar, supaya tiga kartu jalur profesi muat sebaris di laptop
     page.appendChild(UKP.c.kop({ pita: true, judul: JUDUL_HALAMAN, lead: 'Simulasi, latihan intens, dan cheat sheet untuk Ujian Profesi dan UKP C.' }));
     const F = FK(); const jalurP = daftarJalur('profesi'); const jalurC = daftarJalur('c');
     if (!jalurP.length && !jalurC.length) { page.appendChild(UKP.c.kosong('Fokus ujian belum dimuat', 'Muat ulang halaman ini. Bila tetap kosong, buka Latih dan pilih kelompok C9 atau C10.', UKP.link('Buka Latih', 'latih', { atur: 1 }, 'btn btn-sm'))); return page; }
