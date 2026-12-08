@@ -411,7 +411,7 @@
             "id": "penegak",
             "judul": "Siapa berbuat apa",
             "jenis": "tabel",
-            "dasar": "Kode Etik IKPI Pasal 1, Pasal 11, Pasal 13, Pasal 14, Pasal 16, Pasal 18, Pasal 19",
+            "dasar": "Kode Etik IKPI Pasal 1, Pasal 11, Pasal 12, Pasal 13, Pasal 14, Pasal 15, Pasal 16, Pasal 19",
             "kolom": [
               "Organ",
               "Peran",
@@ -709,7 +709,7 @@
             "id": "jebakan",
             "judul": "Yang paling sering tertukar",
             "jenis": "jebakan",
-            "dasar": "Kode Etik IKPI Pasal 1, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 17, 18, 19",
+            "dasar": "Kode Etik IKPI Pasal 1, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19",
             "butir": [
               {
                 "teks": "Dewan Kehormatan mengawasi dan memberi sanksi; Majelis Kehormatan memeriksa dan mengambil keputusan. Jangan dibalik (Pasal 11 ayat (3) dan (4))."
