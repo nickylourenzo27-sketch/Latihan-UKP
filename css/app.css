@@ -6914,5 +6914,17 @@ main .soal.soal-v10 .opsi kbd { margin-top: calc((var(--v10-tb-baca) - 28px) / 2
   body[data-view="simulasi"] main .halaman-ulas [role="tabpanel"] > .stack > .soal .opsi .tanda:not(:empty) { order: 3; flex: 0 0 auto; margin-left: calc(30px + var(--s-3)); margin-right: 40%; align-self: auto; }
 }
 @media (forced-colors: active) { .umpan .mudah-ingat { border-top-color: CanvasText; } }
+/* v10.4.0 Fokus Ujian Profesi: halaman #fokus dua bagian, kartu Simulasi UPKP, skor per bagian di hasil simulasi (js/views-fokus.js, js/views-simulasi.js) */
+.fokus-tumpuk { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--v10-j-4); }
+@media (min-width: 1100px) { .halaman-fokus .fokus-kisi.tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fokus-utama-ket { flex: 1 1 100%; margin: 0; }
+.fokus-kartu .fokus-jumlah button { min-width: 56px; padding-inline: var(--v10-j-3); }
+.upkp-skor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v10-j-2); margin: 0; }
+.upkp-skor > div { min-width: 0; padding: var(--v10-j-2) var(--v10-j-3); border: var(--v10-tebal-rambut) solid var(--v10-garis); border-radius: var(--v10-r-kartu); }
+.upkp-skor dt { font-size: var(--v10-t-label-kecil); line-height: var(--v10-tb-label-kecil); font-weight: 600; color: var(--v10-redup); overflow-wrap: anywhere; }
+.upkp-skor dd { margin: 0; font-size: var(--v10-t-label); line-height: var(--v10-tb-vonis); color: var(--v10-redup); font-variant-numeric: tabular-nums; }
+.upkp-skor dd strong { font-family: var(--v10-huruf-merek); font-size: var(--v10-t-vonis); color: var(--v10-teks); }
+.upkp-bagian .baris-skor .kode { min-width: 5ch; white-space: nowrap; }
+@media (min-width: 900px) { .upkp-sim { max-width: 720px; } }
 /* v10 lain: selesai */
 /* ===== v10 langkah tegas: selesai ===== */

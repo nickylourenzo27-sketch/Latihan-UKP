@@ -32,7 +32,7 @@
   // (keduanya punya tautan kop di desktop) dan tidak mengulang tujuan yang sudah menjadi tab bar bawah
   const GRUP_LAINNYA = [
     { label: 'Harian', item: [['beranda', 'Hari Ini', 'home', ['sesi']], ['rencana', 'Rencana', 'plan'], ['kemajuan', 'Kemajuan', 'chart']] },
-    { label: 'Berlatih', item: [['simulasi', 'Simulasi ujian', 'sim', null, null, null, 'hp'], ['ulang', 'Ulang kartu', 'repeat'], ['kasus', 'Studi kasus', 'kasus'], ['strategi', 'Strategi PG', 'strategi'], ['fokus', 'Fokus UKP C', 'flag', ['contekan']]] },  // v10.3.0: + Fokus UKP C (cheat sheet = rute anaknya)
+    { label: 'Berlatih', item: [['simulasi', 'Simulasi ujian', 'sim', null, null, null, 'hp'], ['ulang', 'Ulang kartu', 'repeat'], ['kasus', 'Studi kasus', 'kasus'], ['strategi', 'Strategi PG', 'strategi'], ['fokus', 'Fokus ujian', 'flag', ['contekan']]] },  // v10.3.0: + Fokus UKP C (cheat sheet = rute anaknya); v10.4.0: nama menu jadi Fokus ujian (Ujian Profesi dan UKP C)
     { label: 'Tim', item: [['latih', 'Latihan bersama', 'play', null, { atur: 1, bersama: 1 }, 'latih-bersama'], ['ujiantim', 'Ujian tim', 'sim'], ['tim', 'Dasbor tim', 'chart']] },
     { label: 'Alat', item: [['kalkulator', 'Kalkulator', 'calc', null, null, null, 'hp'], ['referensi', 'Referensi', 'ref'], ['formulir', 'Peta formulir', 'formulir'], ['tutor', 'Tutor AI', 'chat']] },
     { label: 'Ujian', item: [['info-ujian', 'Info ujian', 'info'], ['profesi', 'Etika & Profesi', 'etika']] },

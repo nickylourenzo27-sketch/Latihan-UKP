@@ -1376,6 +1376,9 @@
     const banner = h('div', { class: 'banner', 'data-tone': 'info' }, 'Modul ini tidak diujikan di UKP. Kode etik dan standar profesi diuji pada ujian profesi asosiasi (wajib digelar paling lambat 31 Desember 2026). Alur izin: SKK → ujian profesi → izin praktik → PPL tahunan.');
     const slot = page.querySelector(':scope > .kel-slot');
     if (slot) slot.replaceWith(banner); else page.insertBefore(banner, page.children[1] || null);
+    // v10.4.0: tautan ke halaman Fokus (Simulasi UPKP dan latihan per bagian), tepat di bawah kop halaman
+    const ajakP = typeof UKP.c.ajakProfesi === 'function' ? UKP.c.ajakProfesi() : null;
+    if (ajakP) { ajakP.classList.add('profesi-ajak'); const kop = page.querySelector(':scope > .kop, :scope > header'); if (kop && kop.nextSibling) page.insertBefore(ajakP, kop.nextSibling); else page.appendChild(ajakP); }
     return page;
   };
 
@@ -1582,6 +1585,9 @@
     const sw = (gid, key, label, bantu, bawaan) => { const nyala = g[key] == null ? !!bawaan : !!g[key]; return UKP.c.sakelar({ id: 'sw-' + key, judul: label, bantu, nilai: nyala, onchange: e => { g[key] = e.target.checked; simpan(gid); } }); };
     const kartuTarget = grup('pg-target', 'Target', null,
       seg('pg-target', 'p-tingkat', 'Tingkat', [['A', 'Tingkat A'], ['B', 'Tingkat B'], ['C', 'Tingkat C']], p.tingkat, v => { p.tingkat = v; }),
+      // v10.4.0: fokus belajar. Ujian profesi mengganti ajakan Fokus UKP C di Beranda dan Latih dengan ajakan Fokus Ujian Profesi
+      seg('pg-target', 'p-fokus-utama', 'Fokus belajar saya', [['ukp', 'UKP'], ['profesi', 'Ujian profesi']], g.fokusUtama === 'profesi' ? 'profesi' : 'ukp', v => { g.fokusUtama = v === 'profesi' ? 'profesi' : 'ukp'; }),
+      h('p', { class: 'small muted bantu-fokus-utama' }, 'Ujian profesi: Beranda dan halaman Latih mengajak ke Fokus Ujian Profesi, dan Simulasi dibuka dengan format Ujian profesi.'),
       seg('pg-target', 'p-status', 'Status', [['baru', 'Baru'], ['mengulang', 'Mengulang'], ['uskp', 'Dari USKP']], p.status, v => { p.status = v; }),
       h('div', { class: 'form-grid dua' }, h('div', { class: 'field' }, h('label', { for: 'p-tgl' }, 'Tanggal ujian'), inTgl, bantuTgl, galatTgl), seg('pg-target', 'p-latar', 'Latar', [['akuntansi', 'Akuntansi/pajak'], ['non', 'Non-akuntansi']], p.latar, v => { p.latar = v; })),
       h('div', { class: 'form-grid dua', style: { alignItems: 'end' } }, angkaIn('p-hk', 'Menit/hari kerja', 'menitHariKerja', 5, 240, 15), angkaIn('p-ap', 'Menit/akhir pekan', 'menitAkhirPekan', 0, 480, 0)),
