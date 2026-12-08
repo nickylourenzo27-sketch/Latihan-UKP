@@ -794,6 +794,8 @@
       bagianU.length ? h('dl', { class: 'upkp-skor', 'aria-label': 'Skor per bagian' }, bagianU.map(b => h('div', { 'data-jalur': b.jalur }, h('dt', null, b.judul), h('dd', null, h('strong', null, String(b.benar)), '/' + b.total)))) : null,
       profesi ? h('p', { class: 'small muted upkp-patokan' }, 'Batas lulus resmi Ujian Profesi belum diketahui. Angka 60 di sini hanya patokan.') : null,
       h('p', null, lulus ? 'Memenuhi batas 60 pada simulasi ini. Ulangi dalam 1–2 minggu untuk memastikan hasilnya konsisten.' : 'Kurang ' + kurang + ' soal benar dari batas 60.' + (nKosong && nKosong * 2 <= r.total ? ' ' + nKosong + ' soal tidak dijawab.' : '')));
+    // v10.4.0 Ujian Profesi: kalimat penutup kartu skor menyebut patokan, bukan batas lulus
+    if (profesi) kartuSkor.lastChild.textContent = (lulus ? 'Memenuhi patokan 60 pada simulasi ini.' : 'Kurang ' + kurang + ' soal benar dari patokan 60.') + (!lulus && nKosong && nKosong * 2 <= r.total ? ' ' + nKosong + ' soal tidak dijawab.' : '');
     // per kelompok, terlemah dulu
     const dijawabKel = {}; r.soalIds.forEach(sid => { if (r.jawaban[sid]) { const k = (K.soal(sid) || {}).kode; if (k) dijawabKel[k] = (dijawabKel[k] || 0) + 1; } });
     const rows = Object.entries(r.perKel).map(([k, v]) => { const pct = v.total ? Math.round(v.benar / v.total * 100) : 0; const anggaran = r.menit * (v.total / r.total); const pakai = (r.detikKel && r.detikKel[k] || 0) / 60; return { k, v, pct, anggaran, pakai, dijawab: dijawabKel[k] || 0 }; }).sort((a, b) => a.pct - b.pct || b.v.total - a.v.total);

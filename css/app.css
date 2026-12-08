@@ -6926,6 +6926,6 @@ main .soal.soal-v10 .opsi kbd { margin-top: calc((var(--v10-tb-baca) - 28px) / 2
 .upkp-skor dd strong { font-family: var(--v10-huruf-merek); font-size: var(--v10-t-vonis); color: var(--v10-teks); }
 .upkp-bagian .baris-skor .kode { min-width: 5ch; white-space: nowrap; }
 .fokus-kartu h3.fokus-judul { white-space: normal; overflow: visible; }
-.fokus-utama .seg button { white-space: nowrap; }
+.fokus-utama .seg button { min-width: 128px; }
 /* v10 lain: selesai */
 /* ===== v10 langkah tegas: selesai ===== */

@@ -526,12 +526,12 @@ UKP.register({
       kesulitan: 2,
       stem: "PT Cahaya Rimba (PKP) telah 4 tahun memakai jasa KKP Purnama & Rekan untuk kepatuhan PPh dan PPN. Pada awal November 2026 direktur PT Cahaya Rimba menghubungi Konsultan Pajak Fajar Nugraha (izin B, anggota IKPI) karena kecewa dengan layanan lama, dan meminta Fajar segera menangani SPT Masa PPN Oktober 2026 yang jatuh tempo pada akhir November 2026. Direktur juga meminta Fajar tidak memberi tahu KKP Purnama & Rekan 'agar tidak canggung'. Langkah Fajar yang paling sesuai dengan Kode Etik dalam hubungan antarrekan adalah ...",
       kataKualifikasi: [],
-      opsi: { A: "Menerima penugasan setelah klien mengakhiri perikatan lama, dan memberitahukan secara tertulis kepada KKP Purnama & Rekan sebelum mulai bekerja", B: "Menerima penugasan sesuai permintaan klien tanpa memberi tahu KKP lama, karena klien bebas memilih konsultan", C: "Menolak penugasan secara mutlak karena konsultan dilarang menerima klien yang pernah ditangani rekan seprofesi", D: "Mulai bekerja lebih dahulu dan baru memberi tahu KKP lama setelah SPT Masa PPN Oktober 2026 dilaporkan, agar tenggat klien tidak terlewat" },
+      opsi: { A: "Menerima penugasan setelah menerima surat pencabutan kuasa dari KKP lama, dan memberitahukan kepada KKP Purnama & Rekan bahwa ia menerima klien pindahan", B: "Menerima penugasan sesuai permintaan klien tanpa memberi tahu KKP lama, karena klien bebas memilih konsultan", C: "Menolak penugasan secara mutlak karena konsultan dilarang menerima klien yang pernah ditangani rekan seprofesi", D: "Mulai bekerja lebih dahulu dan baru memberi tahu KKP lama setelah SPT Masa PPN Oktober 2026 dilaporkan, agar tenggat klien tidak terlewat" },
       kunci: "A",
       jebakanOpsi: { B: "salah-baca", C: "salah-klasifikasi", D: "salah-baca" },
       pembahasan: {
-        mudah: "Kuncinya: klien bebas pindah konsultan, tetapi konsultan baru wajib memberi tahu konsultan lama. Jadi Fajar boleh menerima setelah perikatan lama diakhiri, asal ia memberi tahu KKP Purnama & Rekan secara tertulis sebelum mulai bekerja. Alasan tenggat tidak berlaku, karena SPT Masa PPN Oktober baru jatuh tempo 30 November 2026. Permintaan klien agar dirahasiakan tidak menghapus kewajiban ini, walau rumusan persisnya di Kode Etik 2024 belum dibaca langsung. Cara ingat: pindah boleh, diam-diam jangan.",
-        inti: "Kode Etik tidak melarang menerima klien yang berpindah, tetapi melarang merebut atau menerima klien rekan tanpa pemberitahuan. Pemberitahuan tertulis sebelum bekerja menjaga hubungan antarrekan; tenggat SPT Masa PPN (akhir bulan berikutnya) masih memberi waktu yang cukup.",
+        mudah: "Kuncinya: klien bebas pindah konsultan, tetapi konsultan baru wajib memastikan kuasa lama sudah dicabut dan memberi tahu konsultan lama. Jadi Fajar boleh menerima setelah ada surat pencabutan kuasa, lalu memberi tahu KKP Purnama & Rekan. Alasan tenggat tidak berlaku, karena SPT Masa PPN Oktober baru jatuh tempo 30 November 2026. Permintaan klien agar dirahasiakan tidak menghapus kewajiban ini. Cara ingat: pindah boleh, diam-diam jangan.",
+        inti: "Kode Etik IKPI Pasal 6 angka 2 dan 3 mewajibkan anggota meyakinkan secara jelas dan legal bahwa klien telah mencabut kuasanya dari konsultan lain, dan menerima penugasan setelah menerima surat pencabutan pemberian kuasa atau surat pembatalan kuasa. Pasal 6 angka 7 mewajibkan anggota memberitahukan kepada teman seprofesi apabila menerima klien pindahan, dan angka 4 mewajibkan mengingatkan klien memenuhi kewajibannya kepada konsultan semula. Yang dilarang Pasal 7 angka 1 adalah menarik atau merebut klien teman seprofesi. Tenggat SPT Masa PPN (akhir bulan berikutnya) masih memberi waktu yang cukup.",
         jejakHitung: [
           ["Hak klien", "Bebas berpindah konsultan"],
           ["Kewajiban Fajar", "Pemberitahuan kepada rekan sebelumnya, sebelum mulai bekerja"],
@@ -544,10 +544,9 @@ UKP.register({
         },
         jebakan: "Permintaan klien untuk merahasiakan perpindahan tidak membenarkan pelanggaran kewajiban antarrekan."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — Hubungan dengan Rekan Seprofesi", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 15A ayat (2) UU PPN jo. PMK 81/2024 — SPT Masa PPN akhir bulan berikutnya", berlakuSejak: "2010-04-01" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 6 angka 2, angka 3, angka 4, dan angka 7", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 7 angka 1", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 27 ayat (1)", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 15A ayat (2) UU PPN jo. PMK 81/2024: SPT Masa PPN akhir bulan berikutnya", berlakuSejak: "2010-04-01" }],
       anggaranDetik: 120,
-      verifikasi: "◐",
-      peringatan: "Sudah dicocokkan: tenggat SPT Masa PPN akhir bulan berikutnya sesuai Pasal 15A ayat (2) UU PPN. Belum pasti: kewajiban memberi tahu rekan sebelumnya dan nomor babnya dalam Kode Etik IKPI 2024, karena naskahnya belum ada di pustaka; rumusan masih mengikuti versi 2019 dan ringkasan sekunder."
+      verifikasi: "✅"
     },
     {
       id: "E-010",
@@ -557,24 +556,23 @@ UKP.register({
       kesulitan: 2,
       stem: "Situs web KKP Arta Mandiri yang diluncurkan Oktober 2026 memuat: halaman 'Klien Kami' berisi nama dan logo 25 perusahaan klien yang dipasang tanpa meminta persetujuan mereka; testimoni 'Bersama kami, beban pajak Anda pasti turun 40%'; serta daftar artikel edukasi tentang Coretax. Partner KKP berpendapat situs web bukan iklan karena hanya dikunjungi orang yang mencarinya. Penilaian yang paling tepat menurut Kode Etik adalah ...",
       kataKualifikasi: [],
-      opsi: { A: "Tidak melanggar karena situs web milik KKP sendiri bukan media iklan berbayar dan hanya dikunjungi orang yang memang mencari jasa pajak", B: "Hanya melanggar ketentuan pelindungan data, bukan Kode Etik, karena yang ditampilkan adalah data badan; testimoni dan artikel tidak bermasalah", C: "Melanggar larangan rangkap jabatan Pasal 30 ayat (1) huruf f PMK 55/2026 karena KKP memasarkan jasa secara terbuka kepada calon klien", D: "Melanggar: klaim 'pasti turun 40%' menonjolkan diri dan menjanjikan hasil, dan logo klien dipasang tanpa persetujuan; artikel edukasi boleh" },
+      opsi: { A: "Tidak melanggar karena situs web milik KKP sendiri bukan media iklan berbayar dan hanya dikunjungi orang yang memang mencari jasa pajak", B: "Hanya melanggar ketentuan pelindungan data, bukan Kode Etik, karena yang ditampilkan adalah data badan; testimoni dan artikel tidak bermasalah", C: "Melanggar larangan rangkap jabatan Pasal 30 ayat (1) huruf f PMK 55/2026 karena KKP memasarkan jasa secara terbuka kepada calon klien", D: "Melanggar: klaim 'pasti turun 40%' adalah jaminan kepastian hasil, dan nama serta logo klien dipakai tanpa persetujuan; artikel edukasi boleh" },
       kunci: "D",
       jebakanOpsi: { A: "salah-klasifikasi", B: "lupa-pasal", C: "salah-klasifikasi" },
       pembahasan: {
-        mudah: "Mulai dari bantahan partner: situs web milik sendiri tetap sarana promosi, jadi aturan publikasi tetap berlaku. Klaim 'pajak pasti turun 40%' menonjolkan diri sekaligus menjanjikan hasil, dan memajang nama serta logo klien tanpa izin menyentuh rahasia klien. Artikel edukasi Coretax sendiri boleh. Larangan rangkap jabatan tidak ada hubungannya, karena itu soal jabatan di instansi pemerintah atau BUMN. Rincian aturan publikasi di Kode Etik 2024 memang belum dibaca langsung, tetapi prinsipnya sama.",
-        inti: "Larangan publikasi tidak bergantung pada media berbayar; situs web dan media sosial termasuk sarana promosi. Klaim hasil pasti melanggar larangan menonjolkan diri dan menjanjikan hasil, sedangkan daftar klien tanpa persetujuan menyentuh kerahasiaan.",
+        mudah: "Mulai dari bantahan partner: situs web milik sendiri tetap sarana menjaring klien, jadi aturan etika tetap berlaku. Klaim 'pajak pasti turun 40%' adalah jaminan kepastian yang dilarang, dan memajang nama serta logo klien tanpa izin berarti memakai informasi klien tanpa persetujuan. Artikel edukasi Coretax sendiri boleh. Larangan rangkap jabatan tidak ada hubungannya, karena itu soal jabatan di instansi pemerintah atau BUMN.",
+        inti: "Kode Etik IKPI Pasal 5 angka 4 melarang jaminan kepastian kepada klien, dan Pasal 10 angka 5 melarang memasang iklan semata-mata untuk mendapatkan pelanggan (rinciannya diatur Peraturan Pengurus Pusat). Pasal 4 angka 9 melarang mengungkapkan atau menggunakan informasi klien tanpa persetujuan, sehingga daftar nama dan logo klien memerlukan izin mereka. Kode Etik tidak membedakan media berbayar dan media milik sendiri; Pasal 10 angka 7 menyebut media massa, media sosial, media elektronik, maupun media lainnya.",
         jejakHitung: [],
         mengapaSalah: {
-          A: "Bentuk media (berbayar atau milik sendiri) tidak menentukan; isi yang menonjolkan diri tetap dilarang.",
-          B: "Kerahasiaan informasi klien adalah kewajiban Kode Etik, terlepas dari aturan pelindungan data lain.",
+          A: "Bentuk media (berbayar atau milik sendiri) tidak menentukan; jaminan kepastian dan pemakaian informasi klien tanpa persetujuan tetap dilarang.",
+          B: "Kerahasiaan informasi klien adalah kewajiban Kode Etik IKPI Pasal 4 angka 8 dan 9, terlepas dari aturan pelindungan data lain; klaim 'pasti turun 40%' juga melanggar Pasal 5 angka 4.",
           C: "Rangkap jabatan menyangkut jabatan di instansi pemerintah/BUMN/BUMD, tidak berkaitan dengan pemasaran."
         },
-        jebakan: "Argumen 'bukan iklan berbayar' sering dipakai untuk membenarkan promosi yang menonjolkan diri."
+        jebakan: "Argumen 'bukan iklan berbayar' sering dipakai untuk membenarkan jaminan hasil di situs web atau media sosial."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab V — Publikasi", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Bab II — kerahasiaan", berlakuSejak: "2024-08-19" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 5 angka 4", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 10 angka 5 dan angka 7", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 4 angka 8 dan angka 9", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 120,
-      verifikasi: "◐",
-      peringatan: "Sudah dicocokkan: cakupan larangan rangkap jabatan (opsi C) sesuai Pasal 30 ayat (1) huruf f PMK 55/2026; PMK itu tidak mengatur publikasi. Belum pasti: rincian larangan publikasi dan nomor babnya dalam Kode Etik IKPI 2024, karena naskahnya belum ada di pustaka; rumusan masih mengikuti versi 2019 dan pernyataan pengurus IKPI 2023."
+      verifikasi: "✅"
     },
     {
       id: "E-011",
@@ -584,12 +582,12 @@ UKP.register({
       kesulitan: 3,
       stem: "Dalam presentasi untuk memenangkan klien, Konsultan Pajak Gilang (izin B) berkata kepada direksi PT Mega Plastindo: 'SKPKB PPN Rp640 juta yang Bapak terima murni karena konsultan Bapak sekarang tidak kompeten. Putus saja kontraknya hari ini; kami ambil alih dan kami jamin SKPKB itu batal di tingkat keberatan.' Saat itu PT Mega Plastindo masih terikat perikatan dengan konsultan lain sampai Desember 2026, dan SKPKB dikirim 5 Oktober 2026. Penilaian yang paling tepat atas pernyataan Gilang adalah ...",
       kataKualifikasi: [],
-      opsi: { A: "Tidak melanggar karena menilai kualitas rekan adalah bagian dari persaingan usaha yang sehat", B: "Melanggar beberapa ketentuan sekaligus: mencela rekan seprofesi, berupaya merebut klien yang masih ditangani rekan, dan menjanjikan hasil keberatan", C: "Hanya melanggar larangan menjanjikan hasil; mengkritik rekan dan menawarkan pengambilalihan boleh selama faktanya benar", D: "Melanggar larangan pemerasan Pasal 30 PMK 55/2026 terhadap calon klien sehingga izin Gilang dicabut permanen" },
+      opsi: { A: "Tidak melanggar karena menilai kualitas rekan adalah bagian dari persaingan usaha yang sehat", B: "Melanggar beberapa ketentuan sekaligus: menyatakan rekan seprofesi tidak kompeten, berupaya merebut klien yang masih ditangani rekan, dan menjamin hasil keberatan", C: "Hanya melanggar larangan menjamin hasil; mengkritik rekan dan menawarkan pengambilalihan boleh selama faktanya benar", D: "Melanggar larangan pemerasan Pasal 30 PMK 55/2026 terhadap calon klien sehingga izin Gilang dicabut permanen" },
       kunci: "B",
       jebakanOpsi: { A: "salah-baca", C: "salah-klasifikasi", D: "salah-klasifikasi" },
       pembahasan: {
-        mudah: "Satu kalimat Gilang memuat tiga pelanggaran sekaligus. 'Konsultan Bapak tidak kompeten' berarti mencela rekan, 'putus saja kontraknya hari ini' berarti merebut klien yang masih terikat kontrak sampai Desember 2026, dan 'kami jamin SKPKB batal' berarti menjanjikan hasil. Ini bukan pemerasan karena tidak ada paksaan atau ancaman. Jadi pilihan terbaik adalah yang menangkap ketiganya, walau rumusan persisnya di Kode Etik 2024 belum dibaca langsung. Cara ingat: cela rekan, rebut klien, janji hasil, semuanya terlarang.",
-        inti: "Satu pernyataan memuat tiga pelanggaran: mencela rekan (Bab IV), berupaya merebut klien yang masih terikat perikatan dengan rekan (Bab IV), dan menjanjikan hasil (Bab III). Tidak ada paksaan atau ancaman, sehingga bukan pemerasan.",
+        mudah: "Satu kalimat Gilang memuat tiga pelanggaran sekaligus. 'Konsultan Bapak tidak kompeten' adalah cara tidak patut untuk mengambil alih klien, 'putus saja kontraknya hari ini' berarti merebut klien yang masih terikat kontrak sampai Desember 2026, dan 'kami jamin SKPKB batal' adalah jaminan hasil. Ini bukan pemerasan karena tidak ada paksaan atau ancaman. Cara ingat: jelekkan rekan, rebut klien, jamin hasil, semuanya terlarang.",
+        inti: "Kode Etik IKPI Pasal 7 angka 1 melarang menarik atau merebut klien yang diketahui merupakan klien teman seprofesi, dan Pasal 6 angka 1 mewajibkan sikap saling menghormati. Standar Profesi IKPI Pasal 27 ayat (2) melarang mencari penugasan dengan mengambil alih dari anggota lain secara tidak patut; ayat (3) huruf a memberi contoh: menyatakan bahwa konsultan pajak yang sedang menangani klien tidak kompeten. Jaminan 'SKPKB batal' melanggar Kode Etik Pasal 5 angka 4 dan Standar Profesi Pasal 31 ayat (3). Tidak ada paksaan atau ancaman, sehingga bukan pemerasan.",
         jejakHitung: [
           ["'Konsultan Bapak tidak kompeten'", "Mencela rekan"],
           ["'Putus saja kontraknya hari ini'", "Merebut klien yang masih terikat perikatan"],
@@ -602,10 +600,9 @@ UKP.register({
         },
         jebakan: "Soal 'paling tepat' menuntut opsi yang menangkap seluruh pelanggaran, bukan hanya salah satunya."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — Hubungan dengan Rekan Seprofesi", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Bab III — larangan menjanjikan hasil", berlakuSejak: "2024-08-19" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 6 angka 1 dan Pasal 7 angka 1", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 27 ayat (2) dan ayat (3) huruf a", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 5 angka 4; Standar Profesi IKPI Pasal 31 ayat (3)", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 150,
-      verifikasi: "◐",
-      peringatan: "Sudah dicocokkan: pemerasan (opsi D) adalah Pasal 30 ayat (1) huruf e PMK 55/2026 dengan sanksi pencabutan (ayat (4)). Belum pasti: larangan mencela rekan, merebut klien, dan menjanjikan hasil serta nomor babnya dalam Kode Etik IKPI 2024, karena naskahnya belum ada di pustaka; rumusan masih mengikuti versi 2019 dan ringkasan sekunder."
+      verifikasi: "✅"
     },
     {
       id: "E-012", topik: "E.2", tingkat: ["A", "B", "C"], jenis: "prosedur", kesulitan: 2,
@@ -621,7 +618,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-baca", B: "salah-klasifikasi", D: "lupa-pasal" },
       pembahasan: {
         mudah: "Yang diminta direktur adalah biaya fiktif Rp900 juta: tidak ada perjanjian, jasa, maupun pembayaran. Memasukkannya berarti menerima permintaan rekayasa, dan itu dilarang bagi konsultan. Catatan di kertas kerja tidak memindahkan tanggung jawab, dan melapor ke penyidik juga keliru karena rahasia klien tidak gugur begitu saja. Nadia menolak, dan bila klien tetap tidak kooperatif ia mundur secara tertulis sambil mengingatkan bahwa SPT wajib disampaikan paling lambat 30 April 2027. Cara ingat: tolak rekayasa, mundur sopan, ingatkan tenggat.",
-        inti: "Permintaan memasukkan biaya fiktif adalah permintaan rekayasa yang dilarang diterima (Pasal 30 ayat (1) PMK 55/2026). Konsultan berhak menolak dan mengundurkan diri; kewajiban menyampaikan SPT paling lama 4 bulan setelah akhir tahun pajak (30 April 2027) tetap melekat pada Wajib Pajak.",
+        inti: "Permintaan memasukkan biaya fiktif adalah permintaan rekayasa yang dilarang diterima (Pasal 30 ayat (1) huruf b PMK 55/2026; Kode Etik IKPI Pasal 5 angka 6). Standar Profesi IKPI Pasal 7 ayat (4) mengharuskan anggota mengundurkan diri bila permintaan klien dapat menimbulkan risiko tindak pidana, dan Pasal 33 ayat (2) mensyaratkan pemberitahuan tertulis lebih dahulu sebelum menghentikan penugasan. Kewajiban menyampaikan SPT paling lama 4 bulan setelah akhir tahun pajak (30 April 2027) tetap melekat pada Wajib Pajak.",
         jejakHitung: [
           ["Permintaan direktur", "Biaya fiktif → rekayasa yang bertentangan dengan ketentuan"],
           ["Sikap", "Tolak; mundur bila klien tidak kooperatif"],
@@ -635,9 +632,9 @@ UKP.register({
         jebakan: "Mengira catatan internal atau tekanan tenggat dapat membenarkan rekayasa."
       },
       dasarHukum: [
-        { pasal: "Pasal 30 ayat (1) PMK 55/2026 — larangan menerima permintaan rekayasa", berlakuSejak: "2026-08-24" },
+        { pasal: "PMK 55 Tahun 2026 Pasal 30 ayat (1) huruf b", berlakuSejak: "2026-08-24" },
         { pasal: "Pasal 3 ayat (3) huruf c UU KUP — SPT Tahunan PPh Badan 4 bulan", berlakuSejak: "2008-01-01" },
-        { pasal: "Kode Etik IKPI Bab III — Hubungan dengan Klien", berlakuSejak: "2024-08-19" }
+        { pasal: "Kode Etik IKPI Pasal 4 angka 11 dan Pasal 5 angka 6; Standar Profesi IKPI Pasal 7 ayat (4) dan Pasal 33 ayat (2)", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 120, verifikasi: "✅"
     },
@@ -653,8 +650,8 @@ UKP.register({
       kunci: "D",
       jebakanOpsi: { A: "salah-baca", B: "salah-klasifikasi", C: "salah-klasifikasi" },
       pembahasan: {
-        mudah: "Coba lihat posisi kedua pihak. Teguh sedang mewakili PT Arunika, sedangkan Ibu Melati ingin membela diri dengan menyalahkan direksi PT Arunika yang sekarang. Kepentingan mereka bertabrakan langsung, jadi Teguh tidak bisa membela keduanya dengan jujur, apalagi memakai informasi PT Arunika untuk Ibu Melati atau menyembunyikan benturan itu. Ia menolak penugasan baru dan tetap merahasiakan informasi PT Arunika. Kewajiban menolak ini bersandar pada Kode Etik IKPI 2024 yang teksnya belum dibaca langsung.",
-        inti: "Strategi Ibu Melati menimpakan tanggung jawab kepada direksi PT Arunika berlawanan langsung dengan kepentingan klien yang sedang diwakili Teguh. Benturan kepentingan seperti ini tidak dapat dikelola dengan diam-diam; penugasan kedua harus ditolak dan informasi klien pertama tetap dirahasiakan.",
+        mudah: "Coba lihat posisi kedua pihak. Teguh sedang mewakili PT Arunika, sedangkan Ibu Melati ingin membela diri dengan menyalahkan direksi PT Arunika yang sekarang. Kepentingan mereka bertabrakan langsung, jadi Teguh tidak bisa membela keduanya dengan jujur, apalagi memakai informasi PT Arunika untuk Ibu Melati atau menyembunyikan benturan itu. Ia menolak penugasan baru dan tetap merahasiakan informasi PT Arunika.",
+        inti: "Kode Etik IKPI Pasal 10 angka 3 melarang anggota menerima penugasan bila terdapat benturan kepentingan. Standar Profesi IKPI Pasal 46 ayat (1) menegaskan anggota tidak boleh menerima penugasan dari klien yang memiliki benturan kepentingan dengan klien yang telah ada. Strategi Ibu Melati menimpakan tanggung jawab kepada direksi PT Arunika berlawanan langsung dengan kepentingan klien yang sedang diwakili Teguh, sehingga penugasan kedua ditolak. Informasi PT Arunika tetap dirahasiakan (Kode Etik Pasal 4 angka 8 dan 9) dan tidak boleh dipakai untuk kepentingan pihak lain (Standar Profesi Pasal 5 ayat (3)).",
         jejakHitung: [],
         mengapaSalah: {
           A: "Imbalan sah tidak menghapus benturan kepentingan.",
@@ -663,10 +660,9 @@ UKP.register({
         },
         jebakan: "Mengira benturan kepentingan cukup diatasi dengan merahasiakannya."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab II–III — objektivitas dan kerahasiaan", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 32 ayat (2) UU KUP — tanggung jawab wakil", berlakuSejak: "2008-01-01" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 10 angka 3", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 46 ayat (1) dan Pasal 5 ayat (3)", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 4 angka 8 dan angka 9", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 32 ayat (2) UU KUP: tanggung jawab wakil", berlakuSejak: "2008-01-01" }],
       anggaranDetik: 150,
-      verifikasi: "◐",
-      peringatan: "Sudah dicocokkan: Pasal 32 ayat (2) UU KUP dan Pasal 24 ayat (1) PMK 55/2026 (wajib mematuhi Kode Etik). Benturan kepentingan dalam Pasal 24 ayat (3) PMK 55/2026 dirumuskan sebagai hubungan kekerabatan atau hubungan lain dengan pegawai unit yang menyelenggarakan perumusan dan pelaksanaan kebijakan di bidang pajak, tidak sebagai benturan antarklien, jadi kewajiban menolak klien yang kepentingannya berlawanan bersandar pada Kode Etik IKPI 2024, yang teksnya belum dibaca langsung."
+      verifikasi: "✅"
     },
     {
       id: "E-014",
@@ -680,20 +676,19 @@ UKP.register({
       kunci: "A",
       jebakanOpsi: { B: "salah-baca", C: "salah-klasifikasi", D: "lupa-pasal" },
       pembahasan: {
-        mudah: "Kuncinya ada di kata 'tersembunyi'. Bila Yuni menerima komisi 15% tanpa diketahui klien, sarannya soal aplikasi bisa dipengaruhi keuntungan pribadi, bukan kebutuhan klien. Prinsip objektivitas menuntut saran berpijak pada kebutuhan klien, dan kepentingan pribadi diungkapkan. Memberi saran aplikasi pembukuan sendiri tidak dilarang, sedangkan mewajibkan semua klien berlangganan justru memperparah benturan kepentingan. Rincian larangan ini mengikuti ringkasan Kode Etik karena teks 2024 belum dibaca langsung.",
-        inti: "Komisi tersembunyi dari pihak ketiga membuat rekomendasi konsultan tidak lagi objektif. Kode Etik melarang menerima imbalan dari pihak lain yang tidak wajar; kepentingan pribadi harus diungkapkan dan saran harus berpijak pada kebutuhan klien.",
+        mudah: "Kuncinya ada di kata 'tersembunyi'. Bila Yuni menerima komisi 15% tanpa diketahui klien, sarannya soal aplikasi bisa dipengaruhi keuntungan pribadi, bukan kebutuhan klien. Standar Profesi menuntut konsultan objektif, menghindari benturan kepentingan, dan memberitahukannya secara terbuka kepada klien. Memberi saran aplikasi pembukuan sendiri tidak dilarang, sedangkan mewajibkan semua klien berlangganan justru memperparah benturan kepentingan.",
+        inti: "Standar Profesi IKPI Pasal 6 mewajibkan anggota benar-benar objektif dan mandiri. Pasal 7 ayat (2) tidak memperkenankan anggota menerima pemberian uang atau bentuk lain yang tidak berkaitan dengan aktivitas profesionalnya untuk kepentingan pribadi. Pasal 47 ayat (2) huruf a dan d mewajibkan anggota menghindari benturan kepentingan, termasuk kesan adanya benturan, dan memberitahukannya secara terbuka dan jujur kepada klien. Kode Etik IKPI Pasal 4 angka 7 mewajibkan sikap adil, benar, dan objektif. Komisi tersembunyi dari vendor membuat rekomendasi Yuni tidak lagi objektif.",
         jejakHitung: [],
         mengapaSalah: {
-          B: "Larangan Pasal 30 PMK 55/2026 bukan satu-satunya batas; Kode Etik juga mengatur imbalan dari pihak lain yang merusak objektivitas.",
+          B: "Larangan Pasal 30 PMK 55/2026 bukan satu-satunya batas; Pasal 24 ayat (1) huruf b dan c PMK itu mewajibkan kepatuhan pada Kode Etik dan Standar Praktik, dan Standar Profesi IKPI Pasal 7 ayat (2) serta Pasal 47 mengatur pemberian dan benturan kepentingan.",
           C: "Mewajibkan semua klien memakai aplikasi justru memperbesar benturan kepentingan.",
           D: "Tidak ada larangan bagi konsultan izin A memberi saran pencatatan; masalahnya adalah komisi tersembunyi."
         },
         jebakan: "Menganggap yang dilarang hanya imbalan yang melibatkan petugas pajak."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab II–III — objektivitas, larangan imbalan tidak wajar dari pihak lain", berlakuSejak: "2024-08-19" }],
+      dasarHukum: [{ pasal: "Standar Profesi IKPI Pasal 6 dan Pasal 7 ayat (2)", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 47 ayat (2) huruf a dan huruf d", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 4 angka 7", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 120,
-      verifikasi: "◐",
-      peringatan: "Sudah dicocokkan ke PMK 55/2026: Pasal 24 ayat (1) huruf b (wajib mematuhi Kode Etik) dan Pasal 30 ayat (1) huruf c dan d (huruf d melarang menerima hadiah tidak wajar atau gratifikasi tanpa membatasi asalnya). Larangan komisi tersembunyi dari pihak lain dan kewajiban mengungkapkan kepentingan pribadi mengikuti ringkasan Kode Etik IKPI; teks versi 2024 belum dibaca langsung."
+      verifikasi: "✅"
     },
     {
       id: "E-015",
@@ -708,7 +703,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-klasifikasi", B: "salah-baca", D: "lupa-pasal" },
       pembahasan: {
         mudah: "Ada dua hal yang harus dipisah: memperbaiki kesalahan dan membicarakan rekan. Pajak Masukan Rp48 juta itu memang tidak boleh dikreditkan, dan karena Masa Juli 2026 belum diperiksa, SPT-nya masih bisa dibetulkan dengan membayar kekurangan beserta bunganya. Menunggu SKPKB justru membuat sanksi lebih berat. Kesalahan dijelaskan apa adanya kepada direktur, tetapi tidak diumbar di grup asosiasi, karena itu membuka data klien dan mencela rekan. Cara ingat: betulkan ke kantor pajak, jangan umbar ke publik.",
-        inti: "Kewajiban kepada klien menuntut kesalahan diungkapkan secara objektif dan diperbaiki melalui pembetulan SPT (Pasal 8 ayat (1) UU KUP) selama belum diperiksa, dengan bunga Pasal 8 ayat (2a). Mempublikasikan kesalahan di grup asosiasi membuka informasi klien dan mencela rekan.",
+        inti: "Standar Profesi IKPI Pasal 24 ayat (6) pada dasarnya tidak mewajibkan anggota mengulas saran konsultan sebelumnya, kecuali ia menyadari saran itu keliru; kekeliruan itu disampaikan kepada klien dan diperbaiki melalui pembetulan SPT (Pasal 8 ayat (1) UU KUP) selama belum diperiksa, dengan bunga Pasal 8 ayat (2a). Kode Etik IKPI Pasal 7 angka 2 melarang menyiarkan melalui media massa atau cara lain keberatan atas tindakan teman seprofesi; salurannya adalah pengaduan tertulis kepada Pengurus Pusat (Pasal 6 angka 5). Mengumumkannya di grup asosiasi juga membuka informasi klien.",
         jejakHitung: [
           ["Kesalahan", "Pajak Masukan Rp48.000.000 tidak dapat dikreditkan"],
           ["Status", "Belum diperiksa → pembetulan masih boleh (Pasal 8 ayat (1))"],
@@ -716,13 +711,13 @@ UKP.register({
           ["Hubungan antarrekan", "Disampaikan objektif kepada klien, tidak dipublikasikan"]
         ],
         mengapaSalah: {
-          A: "Mengumumkan kesalahan di grup membuka informasi klien dan mencela rekan; benarnya fakta tidak membenarkannya.",
+          A: "Mengumumkan kesalahan di grup membuka informasi klien dan menyiarkan keberatan atas tindakan teman seprofesi, yang dilarang Kode Etik IKPI Pasal 7 angka 2; benarnya fakta tidak membenarkannya.",
           B: "Mendiamkan kesalahan merugikan klien dan melanggar kehati-hatian; menyampaikan fakta secara objektif bukan celaan.",
           D: "Menunggu SKPKB membuat sanksi lebih berat (bunga Pasal 13 ayat (2) dengan uplift lebih tinggi) dan tidak sejalan dengan kepentingan klien."
         },
-        jebakan: "Menyamakan menyampaikan fakta secara objektif kepada klien dengan mencela rekan."
+        jebakan: "Menyamakan menyampaikan fakta secara objektif kepada klien dengan menyiarkan kesalahan teman seprofesi."
       },
-      dasarHukum: [{ pasal: "Pasal 8 ayat (1) UU KUP — pembetulan SPT Masa", berlakuSejak: "2008-01-01" }, { pasal: "Pasal 8 ayat (2a) UU KUP (diubah UU 11/2020) — bunga pembetulan SPT Masa", berlakuSejak: "2020-11-02" }, { pasal: "Kode Etik IKPI Bab III–IV — kewajiban kepada klien dan rekan", berlakuSejak: "2024-08-19" }],
+      dasarHukum: [{ pasal: "Pasal 8 ayat (1) UU KUP — pembetulan SPT Masa", berlakuSejak: "2008-01-01" }, { pasal: "Pasal 8 ayat (2a) UU KUP (diubah UU 11/2020) — bunga pembetulan SPT Masa", berlakuSejak: "2020-11-02" }, { pasal: "Kode Etik IKPI Pasal 6 angka 5 dan Pasal 7 angka 2; Standar Profesi IKPI Pasal 24 ayat (6)", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 180,
       verifikasi: "✅"
     },
@@ -766,34 +761,25 @@ UKP.register({
       kataKualifikasi: [],
       opsi: {
         A: "Tidak melanggar Kode Etik karena diunggah oleh staf yang tidak memegang izin konsultan pajak, sehingga tanggung jawab ada pada staf itu sendiri",
-        B: "Melanggar kerahasiaan klien, larangan promosi yang menjanjikan hasil, dan larangan mencela rekan; KKP wajib menurunkan unggahan dan membenahi pengendalian staf",
+        B: "Melanggar kerahasiaan klien, larangan menjamin hasil, dan larangan pernyataan di media sosial yang mendiskreditkan pihak lain; KKP wajib menurunkan unggahan dan membenahi pengawasan staf",
         C: "Hanya melanggar ketentuan pelindungan data pribadi, bukan Kode Etik, karena yang diungkap adalah data badan dan unggahan bersifat promosi biasa",
-        D: "Melanggar, tetapi unggahan cukup dibiarkan sampai ada pengaduan ke Dewan Kehormatan karena kewajiban bertindak baru timbul setelah ada putusan"
+        D: "Melanggar, tetapi unggahan cukup dibiarkan sampai ada pengaduan tertulis ke Pengurus Pusat karena kewajiban bertindak baru timbul setelah ada putusan"
       },
       kunci: "B",
       jebakanOpsi: { A: "salah-klasifikasi", C: "lupa-pasal", D: "salah-baca" },
       pembahasan: {
-        mudah: "Siapa pun yang mengetik, unggahan itu atas nama KKP, jadi KKP dan konsultannya ikut bertanggung jawab. Isinya memuat tiga masalah: menyebut nama klien dan nilai SKPKB (membuka rahasia), 'siap kami batalkan' (menjanjikan hasil), dan 'konsultan lama kalah kelas' (mencela rekan). Kewajiban etika berlaku saat itu juga, jadi unggahan segera diturunkan tanpa menunggu pengaduan, lalu pengawasan staf dibenahi. Tanggung jawab KKP atas unggahan staf ini masih mengikuti aturan versi 2019, karena teks 2024 belum dibaca langsung.",
-        inti: "Unggahan memuat tiga pelanggaran: membuka identitas dan nilai sengketa klien, klaim hasil yang menonjolkan diri, dan celaan terhadap rekan. Konsultan dan KKP bertanggung jawab atas publikasi atas nama KKP, termasuk yang dibuat staf; sistem pengendalian mutu menuntut perbaikan prosedur.",
-        jejakHitung: [
-          ["Nama klien + nilai SKPKB", "Kerahasiaan"],
-          ["'Siap kami batalkan'", "Menjanjikan hasil / menonjolkan diri"],
-          ["'Konsultan lama kalah kelas'", "Mencela rekan"],
-          ["Tanggung jawab", "Pimpinan KKP atas publikasi KKP"]
-        ],
+        mudah: "Siapa pun yang mengetik, unggahan itu atas nama KKP, jadi KKP dan konsultannya ikut bertanggung jawab. Isinya memuat tiga masalah: menyebut nama klien dan nilai SKPKB (membuka rahasia), 'siap kami batalkan' (menjamin hasil), dan 'konsultan lama kalah kelas' (mendiskreditkan teman seprofesi). Kewajiban etika berlaku saat itu juga, jadi unggahan segera diturunkan tanpa menunggu pengaduan, lalu pengawasan staf dibenahi.",
+        inti: "Unggahan memuat tiga pelanggaran Kode Etik IKPI: membuka identitas dan nilai sengketa klien (Pasal 4 angka 8 dan 9), jaminan hasil (Pasal 5 angka 4), dan pernyataan di media sosial yang mendiskreditkan pihak lain serta menurunkan martabat profesi (Pasal 10 angka 7; lihat juga Pasal 6 angka 1). Pasal 4 angka 10 mewajibkan anggota menjaga prinsip kerahasiaan bagi staf atau karyawannya, dan Standar Profesi IKPI Pasal 5 ayat (1) memberlakukan kewajiban rahasia kepada karyawan yang terlibat. Standar Profesi Pasal 36 ayat (3) dan (5) membuat anggota bertanggung jawab mengawasi pekerjaan staf dan memperbaiki kekeliruannya.",
+        jejakHitung: [["Nama klien dan nilai SKPKB", "Kerahasiaan, Kode Etik Pasal 4 angka 8 dan 9"], ["'Siap kami batalkan'", "Jaminan hasil, Pasal 5 angka 4"], ["'Konsultan lama kalah kelas'", "Mendiskreditkan pihak lain di media sosial, Pasal 10 angka 7"], ["Tanggung jawab", "Anggota atas stafnya, Pasal 4 angka 10 dan Standar Profesi Pasal 36 ayat (3)"]],
         mengapaSalah: {
           A: "Publikasi atas nama KKP menjadi tanggung jawab konsultan dan KKP walau dibuat staf.",
-          C: "Kerahasiaan informasi klien adalah kewajiban Kode Etik, tidak bergantung pada status data pribadi atau badan.",
-          D: "Kewajiban etika berlaku saat itu juga; pelanggaran harus dihentikan tanpa menunggu pengaduan."
+          C: "Kerahasiaan informasi klien adalah kewajiban Kode Etik IKPI Pasal 4 angka 8 dan 9, tidak bergantung pada status data pribadi atau badan.",
+          D: "Kewajiban etika melekat sejak perbuatan terjadi; pengaduan tertulis ke Pengurus Pusat (Kode Etik Pasal 12 ayat (2)) hanyalah jalur penegakan, bukan syarat timbulnya kewajiban memperbaiki."
         },
         jebakan: "Mengira kode etik hanya mengikat perbuatan pribadi pemegang izin, bukan publikasi kantornya."
       },
-      dasarHukum: [
-        { pasal: "Kode Etik IKPI Bab II, IV, dan V — kerahasiaan, rekan seprofesi, publikasi", berlakuSejak: "2024-08-19" },
-        { pasal: "Standar Profesi IKPI — sistem pengendalian mutu KKP", berlakuSejak: "2024-08-19" }
-      ],
-      anggaranDetik: 150, verifikasi: "◐",
-      peringatan: "Tanggung jawab KKP atas publikasi staf diturunkan dari Kode Etik dan Standar Profesi IKPI versi 2019; teks versi 2024 belum dibaca langsung."
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 4 angka 8, angka 9, dan angka 10", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 5 angka 4 dan Pasal 10 angka 7", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 5 ayat (1) dan Pasal 36 ayat (3) dan ayat (5)", berlakuSejak: "2024-08-19" }],
+      anggaranDetik: 150, verifikasi: "✅"
     },
     {
       id: "E-018",
@@ -829,7 +815,7 @@ UKP.register({
     // ===================== E.3 PMK 55/2026: izin, PPL, laporan =====================
     {
       id: "E-019", topik: "E.3", tingkat: ["A", "B", "C"], jenis: "klasifikasi", kesulitan: 2,
-      kutipan: "Pasal 4 PMK 55/2026 (parafrase): Izin praktik konsultan pajak terdiri atas tingkat A, B, dan C. Pemegang izin tingkat A dapat memberikan jasa kepada Wajib Pajak orang pribadi, kecuali Wajib Pajak orang pribadi yang berdomisili di negara mitra P3B. Pemegang izin tingkat B dapat memberikan jasa kepada Wajib Pajak orang pribadi dan badan, kecuali penanaman modal asing dan bentuk usaha tetap. Pemegang izin tingkat C dapat memberikan jasa kepada seluruh Wajib Pajak orang pribadi dan badan.",
+      kutipan: "Pasal 4 PMK 55/2026 (parafrase): Izin praktik konsultan pajak terdiri atas tingkat A, B, dan C. Pemegang izin tingkat A dapat memberikan jasa kepada Wajib Pajak orang pribadi, kecuali Wajib Pajak orang pribadi yang berdomisili di negara mitra P3B. Pemegang izin tingkat B dapat memberikan jasa kepada Wajib Pajak orang pribadi dan badan, kecuali badan dengan penanaman modal asing, bentuk usaha tetap, dan orang pribadi atau badan yang berdomisili di negara mitra P3B. Pemegang izin tingkat C dapat memberikan jasa kepada seluruh Wajib Pajak orang pribadi dan badan.",
       stem: "Konsultan Pajak Lina Marlina (izin A) didatangi empat calon klien pada November 2026: (1) Ny. Sari, pemilik toko daring di Bandung yang memakai PPh final 0,5%; (2) CV Sumber Tani, persekutuan komanditer milik keluarga di Garut; (3) Mr. Tan Wei Ming, warga negara Singapura yang berdomisili di Singapura dan memiliki rumah sewaan di Bali; (4) dr. Bayu, dokter praktik mandiri di Jakarta yang memakai NPPN. Berdasarkan kutipan, Lina dapat bertindak sebagai kuasa untuk ...",
       kataKualifikasi: ["kecuali"],
       opsi: {
@@ -875,7 +861,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-baca", C: "lupa-pasal", D: "angka-usang" },
       pembahasan: {
         mudah: "Kuncinya: pengalaman hanya dihitung dalam 3 tahun sebelum permohonan, yaitu 1 Maret 2024 sampai 28 Februari 2027. Dari KKP Wijaya yang masuk hanya Maret sampai Juni 2024, yaitu 4 bulan; cuti studi tidak dihitung. Di KKP Prisma, Agustus 2025 sampai Februari 2027 ada 19 bulan. Totalnya 4 + 19 = 23 bulan, kurang dari 24 bulan yang disyaratkan izin C. Cara ingat: yang dihitung jendela 3 tahun terakhir, bukan seluruh karier.",
-        inti: "Jendela 3 tahun sebelum permohonan adalah 1 Maret 2024 – 28 Februari 2027. Pengalaman di KKP Wijaya yang masuk jendela hanya Maret–Juni 2024 (4 bulan), ditambah KKP Prisma Agustus 2025 – Februari 2027 (19 bulan), sehingga 23 bulan, kurang dari syarat izin C 2 tahun.",
+        inti: "Jendela 3 tahun sebelum permohonan adalah 1 Maret 2024 – 28 Februari 2027. Pengalaman di KKP Wijaya yang masuk jendela hanya Maret–Juni 2024 (4 bulan), ditambah KKP Prisma Agustus 2025 – Februari 2027 (19 bulan), sehingga 23 bulan, kurang dari syarat izin C, yaitu pengalaman minimal 2 tahun yang dihitung secara akumulasi dalam 3 tahun terakhir (Pasal 5 ayat (3) huruf e angka 2 PMK 55/2026).",
         jejakHitung: [
           ["Jendela 3 tahun", "1 Maret 2024 – 28 Februari 2027"],
           ["KKP Wijaya dalam jendela", "Maret–Juni 2024 = 4 bulan"],
@@ -891,8 +877,8 @@ UKP.register({
         jebakan: "Lupa membatasi penghitungan pada jendela 3 tahun terakhir."
       },
       dasarHukum: [
-        { pasal: "PMK 55/2026 — syarat pengalaman kerja izin B dan C", berlakuSejak: "2026-08-24" },
-        { pasal: "Pasal 4 PMK 55/2026 — izin tidak harus berjenjang", berlakuSejak: "2026-08-24" }
+        { pasal: "PMK 55 Tahun 2026 Pasal 5 ayat (2) huruf e dan ayat (3) huruf e", berlakuSejak: "2026-08-24" },
+        { pasal: "PMK 55 Tahun 2026 Pasal 5 ayat (2): izin tingkat di bawahnya bukan syarat", berlakuSejak: "2026-08-24" }
       ],
       anggaranDetik: 180, verifikasi: "✅"
     },
@@ -940,7 +926,7 @@ UKP.register({
       jebakanOpsi: { A: "lupa-pasal", B: "salah-baca", C: "salah-hitung" },
       pembahasan: {
         mudah: "Ada dua jalan ke izin C, dan keduanya berujung di tanggal yang sama. Naik dua tingkat dari izin A ke C butuh praktik minimal 2 tahun sejak izin A terbit 1 Februari 2026, jadi 1 Februari 2028. Jalan langsung pun butuh pengalaman perpajakan 2 tahun, dan pengalaman Wawan baru mulai 1 Februari 2026 karena dulu ia di pemasaran. SKK C-nya berlaku sampai 18 November 2029, jadi masih sah pada 1 Februari 2028. Cara ingat: SKK membuka pintu, pengalaman menentukan kapan.",
-        inti: "Naik dua tingkat memerlukan praktik minimal 2 tahun sejak izin A (1 Februari 2028). Jalur langsung juga tidak lebih cepat karena pengalaman perpajakan Wawan baru dimulai 1 Februari 2026, sehingga syarat 2 tahun untuk izin C juga baru terpenuhi 1 Februari 2028. SKK C berlaku 3 tahun terhitung sejak 19 November 2026, dengan hari terakhir 18 November 2029, jadi masih sah.",
+        inti: "Peningkatan izin dua tingkat memerlukan praktik paling singkat 2 tahun terhitung sejak tanggal keputusan izin yang terakhir (Pasal 13 ayat (1) huruf a angka 2 PMK 55/2026), yaitu 1 Februari 2028, serta SKK tingkat yang dituju (huruf b). Jalur langsung juga tidak lebih cepat karena pengalaman perpajakan Wawan baru dimulai 1 Februari 2026, sehingga syarat 2 tahun untuk izin C juga baru terpenuhi 1 Februari 2028. SKK C berlaku 3 tahun terhitung sejak 19 November 2026, dengan hari terakhir 18 November 2029, jadi masih sah.",
         jejakHitung: [
           ["Izin A terbit", "1 Februari 2026"],
           ["Syarat naik dua tingkat (Pasal 13 ayat (1) huruf a angka 2)", "Praktik ≥ 2 tahun terhitung sejak 1 Februari 2026: hari terakhir jangka waktu 31 Januari 2028 → memenuhi syarat 1 Februari 2028"],
@@ -954,7 +940,7 @@ UKP.register({
         },
         jebakan: "Mengira 'tidak harus berjenjang' menghapus syarat lamanya praktik atau pengalaman."
       },
-      dasarHukum: [{ pasal: "PMK 55/2026: kenaikan tingkat izin dan syarat pengalaman", berlakuSejak: "2026-08-24" }, { pasal: "PMK 55/2026: masa berlaku SKK 3 tahun", berlakuSejak: "2026-08-24" }],
+      dasarHukum: [{ pasal: "PMK 55 Tahun 2026 Pasal 13 ayat (1) dan Pasal 5 ayat (3) huruf e angka 2", berlakuSejak: "2026-08-24" }, { pasal: "PMK 55 Tahun 2026 Pasal 10 ayat (7)", berlakuSejak: "2026-08-24" }],
       anggaranDetik: 180,
       verifikasi: "✅"
     },
@@ -972,7 +958,7 @@ UKP.register({
       jebakanOpsi: { B: "salah-klasifikasi", C: "salah-klasifikasi", D: "salah-klasifikasi" },
       pembahasan: {
         mudah: "Soal ini mencari yang BUKAN syarat saat permohonan diajukan. Menurut aturan baru, keanggotaan asosiasi tidak dilampirkan di awal; kewajiban bergabung baru muncul paling lambat 30 hari kerja setelah izin terbit. Sementara itu SKK sesuai tingkat, pengalaman perpajakan minimal 1 tahun dalam 3 tahun terakhir, dan pernyataan tidak menjabat di instansi pemerintah atau BUMN tetap wajib. Rekan Aditya keliru karena memakai aturan lama saat ia memperoleh izin pada 2020. Cara ingat: izin dulu, asosiasi menyusul.",
-        inti: "Sejak PMK 55/2026 keanggotaan asosiasi bukan lagi syarat permohonan; kewajiban menjadi anggota baru timbul paling lambat 30 hari kerja setelah izin terbit. Pengalaman rekan Aditya (izin 2020) mengikuti aturan lama.",
+        inti: "Pasal 5 ayat (2) dan ayat (3) PMK 55/2026 tidak memuat keanggotaan asosiasi sebagai syarat atau dokumen permohonan izin. Kewajiban menjadi anggota Asosiasi Konsultan Pajak baru timbul setelah izin terbit dan wajib dipenuhi paling lama 30 hari kerja setelah Izin Konsultan Pajak diperoleh (Pasal 24 ayat (2) huruf a dan Pasal 25 ayat (1)). Pernyataan tidak menjadi pegawai atau pejabat pemerintah, lembaga negara, atau BUMN/BUMD (ayat (3) huruf g), SKK (huruf b), dan surat keterangan pengalaman kerja (huruf e) tetap wajib diunggah.",
         jejakHitung: [],
         mengapaSalah: {
           B: "Tidak terikat jabatan pada pemerintah, lembaga negara, BUMN, atau BUMD tetap syarat izin.",
@@ -982,7 +968,7 @@ UKP.register({
         jebakan: "Memakai pengalaman rezim lama yang mensyaratkan keanggotaan asosiasi sejak permohonan."
       },
       dasarHukum: [
-        { pasal: "PMK 55/2026 — syarat izin praktik dan kewajiban keanggotaan asosiasi", berlakuSejak: "2026-08-24" }
+        { pasal: "PMK 55 Tahun 2026 Pasal 5 ayat (2) dan ayat (3) serta Pasal 25 ayat (1)", berlakuSejak: "2026-08-24" }
       ],
       anggaranDetik: 90, verifikasi: "✅"
     },
@@ -1043,7 +1029,7 @@ UKP.register({
         },
         jebakan: "Tertukar masa berlaku SKK (3 tahun) dengan ketentuan peralihan sertifikat lama (2 tahun)."
       },
-      dasarHukum: [{ pasal: "PMK 55/2026 — SKK berlaku 3 tahun", berlakuSejak: "2026-08-24" }, { pasal: "Pasal 60 huruf f PMK 55/2026 — pengakuan sertifikat lama", berlakuSejak: "2026-08-24" }],
+      dasarHukum: [{ pasal: "PMK 55 Tahun 2026 Pasal 10 ayat (7), ayat (8), dan ayat (9)", berlakuSejak: "2026-08-24" }, { pasal: "Pasal 60 huruf f PMK 55/2026 — pengakuan sertifikat lama", berlakuSejak: "2026-08-24" }],
       anggaranDetik: 90,
       verifikasi: "✅"
     },
@@ -1062,7 +1048,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-baca", B: "salah-hitung", C: "lupa-pasal" },
       pembahasan: {
         mudah: "Yang dihitung hari kerja, bukan hari kalender, dan hari izin terbit tidak ikut dihitung. Hari ke-1 adalah Selasa 3 November, sehingga sampai Jumat 6 November sudah 4 hari. Lima minggu penuh berikutnya, 9 November sampai 11 Desember, menambah 25 hari, jadi totalnya 29. Hari kerja ke-30 jatuh pada Senin, 14 Desember 2026, karena Sabtu dan Minggu dilewati. Cara ingat: 30 hari kerja kira-kira 6 minggu, bukan sebulan.",
-        inti: "Batasnya 30 hari kerja sejak izin terbit. Mulai Selasa 3 November 2026 sebagai hari ke-1, hari kerja ke-30 jatuh pada Senin, 14 Desember 2026.",
+        inti: "Kewajiban menjadi anggota Asosiasi Konsultan Pajak wajib dipenuhi paling lama 30 hari kerja setelah Izin Konsultan Pajak diperoleh (Pasal 25 ayat (1) PMK 55/2026). Mulai Selasa 3 November 2026 sebagai hari ke-1, hari kerja ke-30 jatuh pada Senin, 14 Desember 2026.",
         jejakHitung: [
           ["Ketentuan", "Paling lambat 30 hari kerja sejak izin terbit"],
           ["Hari ke-1", "Selasa, 3 November 2026"],
@@ -1078,7 +1064,7 @@ UKP.register({
         jebakan: "Hari kerja vs hari kalender, dan titik mulai penghitungan."
       },
       dasarHukum: [
-        { pasal: "PMK 55/2026 — kewajiban menjadi anggota asosiasi paling lambat 30 hari kerja sejak izin terbit", berlakuSejak: "2026-08-24" }
+        { pasal: "PMK 55 Tahun 2026 Pasal 24 ayat (2) huruf a dan Pasal 25 ayat (1)", berlakuSejak: "2026-08-24" }
       ],
       anggaranDetik: 150, verifikasi: "✅"
     },
@@ -1116,7 +1102,7 @@ UKP.register({
     },
     {
       id: "E-028", topik: "E.4", tingkat: ["A", "B", "C"], jenis: "kasus", kesulitan: 1, kasusId: "V-E-03",
-      stem: "Lanjutan data Dimas Arya: izin tingkat B terbit Senin, 2 November 2026, dan batas 30 hari kerja untuk bergabung dengan asosiasi jatuh pada 14 Desember 2026. Sampai 15 Desember 2026 Dimas belum mendaftar ke IKPI, AKP2I, Perkoppi, maupun P3KPI karena merasa keanggotaan tidak berpengaruh pada izin yang sudah terbit. Menurut PMK 55/2026, akibat yang tepat bagi Dimas adalah ...",
+      stem: "Lanjutan data Dimas Arya: izin tingkat B terbit Senin, 2 November 2026, dan batas 30 hari kerja untuk bergabung dengan asosiasi jatuh pada 14 Desember 2026. Sampai 15 Desember 2026 Dimas belum mendaftar ke Asosiasi Konsultan Pajak terdaftar mana pun karena merasa keanggotaan tidak berpengaruh pada izin yang sudah terbit. Menurut PMK 55/2026, akibat yang tepat bagi Dimas adalah ...",
       kataKualifikasi: [],
       opsi: {
         A: "Peringatan tertulis, karena kewajiban keanggotaan hanya bersifat administratif",
@@ -1128,7 +1114,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-klasifikasi", B: "salah-baca", D: "lupa-pasal" },
       pembahasan: {
         mudah: "Ini lanjutan dari batas bergabung asosiasi 14 Desember 2026, dan Dimas sudah melewatinya. Aturannya bertahap: izin dibekukan dulu selama 3 bulan, dan bila ia tetap tidak bergabung, barulah izinnya dicabut. Jadi bukan sekadar peringatan, juga bukan langsung dicabut. Pembekuan paling lama 2 tahun berlaku untuk pelanggaran kode etik atau rekayasa, bukan untuk telat bergabung. Cara ingat: telat gabung dibekukan 3 bulan, tetap bandel dicabut.",
-        inti: "Konsultan yang tidak menjadi anggota asosiasi terdaftar paling lambat 30 hari kerja sejak izin terbit dikenai pembekuan izin 3 bulan; bila tetap tidak bergabung, izinnya dicabut.",
+        inti: "Kewajiban menjadi anggota Asosiasi Konsultan Pajak wajib dipenuhi paling lama 30 hari kerja setelah izin diperoleh (Pasal 25 ayat (1) PMK 55/2026). Pelanggarnya dikenai pembekuan izin selama 3 bulan (ayat (3)); bila setelah masa pembekuan berakhir tetap tidak menjadi anggota, izinnya dicabut (ayat (4)).",
         jejakHitung: [
           ["Batas bergabung", "14 Desember 2026"],
           ["Status 15 Desember 2026", "Belum anggota → melewati batas"],
@@ -1142,10 +1128,7 @@ UKP.register({
         },
         jebakan: "Tertukar dua jenis pembekuan: 3 bulan (keanggotaan) dan paling lama 2 tahun (kode etik/rekayasa)."
       },
-      dasarHukum: [
-        { pasal: "PMK 55/2026 — kewajiban keanggotaan asosiasi dan sanksinya", berlakuSejak: "2026-08-24" },
-        { pasal: "Pasal 32 PMK 55/2026 — asosiasi terdaftar", berlakuSejak: "2026-08-24" }
-      ],
+      dasarHukum: [{ pasal: "PMK 55 Tahun 2026 Pasal 25 ayat (1), ayat (3), dan ayat (4)", berlakuSejak: "2026-08-24" }],
       anggaranDetik: 120, verifikasi: "✅"
     },
     // ===================== E.4 Larangan dan sanksi =====================
@@ -1195,7 +1178,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-klasifikasi", B: "angka-usang", D: "salah-baca" },
       pembahasan: {
         mudah: "Kuncinya ada di cara Bayu meminta uang: disertai ancaman, jadi itu pemerasan. Pemerasan termasuk larangan terberat, sanksinya pencabutan izin yang permanen. Artinya Bayu tidak bisa mengajukan izin baru, dan sertifikat kompetensinya (SKK) ikut tidak berlaku. Berakhirnya kontrak dengan klien tidak menolong, karena larangan memeras dan kewajiban menjaga rahasia tetap berlaku untuk bekas klien. Cara ingat: memeras berarti izin hilang selamanya.",
-        inti: "Meminta uang dengan ancaman adalah pemerasan (Pasal 30 ayat (1) huruf e) yang dikenai pencabutan izin bersifat permanen (Pasal 30 ayat (4)): tidak dapat mengajukan izin baru dan SKK ikut tidak berlaku. Perbuatan itu sekaligus melanggar kerahasiaan klien yang tetap melekat setelah perikatan berakhir.",
+        inti: "Meminta uang dengan ancaman adalah pemerasan (Pasal 30 ayat (1) huruf e) yang dikenai pencabutan izin bersifat permanen (Pasal 30 ayat (4)): tidak dapat mengajukan izin baru dan SKK ikut tidak berlaku. Perbuatan itu sekaligus melanggar kerahasiaan klien, yang menurut Standar Profesi IKPI Pasal 5 ayat (1) berlaku tanpa batas waktu, selama atau setelah penugasan.",
         jejakHitung: [
           ["Perbuatan", "Meminta Rp150 juta dengan ancaman"],
           ["Larangan", "Pemerasan — Pasal 30 ayat (1) huruf e"],
@@ -1211,7 +1194,7 @@ UKP.register({
       },
       dasarHukum: [
         { pasal: "Pasal 30 ayat (1) huruf e dan ayat (4) PMK 55/2026", berlakuSejak: "2026-08-24" },
-        { pasal: "Kode Etik IKPI Bab II — kerahasiaan", berlakuSejak: "2024-08-19" }
+        { pasal: "Kode Etik IKPI Pasal 4 angka 8 dan angka 9; Standar Profesi IKPI Pasal 5 ayat (1)", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 150, verifikasi: "✅"
     },
@@ -1279,8 +1262,8 @@ UKP.register({
     },
     {
       id: "E-033", topik: "E.4", tingkat: ["A", "B", "C"], jenis: "kasus", kesulitan: 3,
-      kutipan: "Pasal 24 ayat (5) PMK 55/2026 (parafrase): Konsultan Pajak yang melanggar kode etik asosiasi dikenai sanksi pembekuan izin praktik paling lama 2 (dua) tahun.",
-      stem: "Dewan Kehormatan IKPI memutuskan bahwa Konsultan Pajak Arief (izin C) melanggar Kode Etik karena berulang kali mencela rekan dan mengiklankan diri sebagai 'satu-satunya konsultan yang dijamin menang banding', lalu menjatuhkan sanksi organisasi berupa peringatan tertulis. Putusan itu diteruskan kepada Kementerian Keuangan. Arief berpendapat ia tidak boleh dihukum dua kali atas perbuatan yang sama. Berdasarkan kutipan, pernyataan yang tepat adalah ...",
+      kutipan: "Pasal 24 ayat (1) huruf b dan ayat (5) PMK 55/2026 (parafrase): Konsultan Pajak dalam memberikan jasa perpajakan wajib mematuhi Kode Etik. Konsultan Pajak yang melanggar ketentuan itu dikenai sanksi administratif berupa pembekuan Izin Konsultan Pajak paling lama 2 (dua) tahun.",
+      stem: "Majelis Kehormatan IKPI memutus Konsultan Pajak Arief (izin C) bersalah melanggar Kode Etik karena berulang kali menjelekkan teman seprofesi di media sosial dan mengiklankan diri sebagai 'satu-satunya konsultan yang dijamin menang banding', dengan sanksi organisasi berupa teguran tertulis. Putusan itu ditindaklanjuti dengan Keputusan Pengurus Pusat, dan aduan beserta tindak lanjutnya dimuat dalam laporan kegiatan tahunan asosiasi kepada Direktur Jenderal di Kementerian Keuangan. Arief berpendapat ia tidak boleh dihukum dua kali atas perbuatan yang sama. Berdasarkan kutipan, pernyataan yang tepat adalah ...",
       kataKualifikasi: [],
       opsi: {
         A: "Arief benar; karena sudah dijatuhi sanksi organisasi, izinnya tidak dapat lagi dikenai sanksi",
@@ -1291,12 +1274,9 @@ UKP.register({
       kunci: "B",
       jebakanOpsi: { A: "salah-baca", C: "salah-klasifikasi", D: "lupa-pasal" },
       pembahasan: {
-        mudah: "Arief merasa dihukum dua kali, padahal ada dua jalur sanksi yang berbeda. Asosiasi menjatuhkan sanksi keanggotaan, sedangkan Kementerian Keuangan mengurus sanksi atas izin praktiknya. Aturan izin menyebut pelanggaran kode etik asosiasi bisa membuat izin dibekukan paling lama 2 tahun. Jadi peringatan dari asosiasi tidak menutup kemungkinan izinnya juga dibekukan. Cara ingat: kartu anggota dan izin praktik punya hakimnya masing-masing.",
-        inti: "Sanksi organisasi (keanggotaan) dan sanksi izin (Menteri) adalah dua jalur berbeda. Pasal 24 ayat (5) menjadikan pelanggaran kode etik asosiasi dasar pembekuan izin paling lama 2 tahun.",
-        jejakHitung: [
-          ["Jalur asosiasi", "Dewan Kehormatan → peringatan tertulis (sanksi organisasi)"],
-          ["Jalur Menteri", "Pasal 24 ayat (5) → pembekuan izin ≤ 2 tahun"]
-        ],
+        mudah: "Arief merasa dihukum dua kali, padahal ada dua jalur sanksi yang berbeda. Asosiasi menjatuhkan sanksi keanggotaan, sedangkan Kementerian Keuangan mengurus sanksi atas izin praktiknya. Aturan izin menyebut pelanggaran Kode Etik bisa membuat izin dibekukan paling lama 2 tahun. Jadi teguran dari asosiasi tidak menutup kemungkinan izinnya juga dibekukan. Cara ingat: kartu anggota dan izin praktik punya hakimnya masing-masing.",
+        inti: "Sanksi organisasi dan sanksi izin adalah dua jalur berbeda. Di IKPI, Majelis Kehormatan yang dibentuk Ketua Dewan Kehormatan memeriksa dan memutus (Kode Etik IKPI Pasal 11 ayat (4)); putusan bersalah dapat berupa teguran tertulis bersifat ringan, teguran tertulis bersifat keras, pemberhentian sementara untuk periode tertentu, atau pemberhentian tetap (Pasal 15 ayat (6)), lalu ditindaklanjuti Keputusan Pengurus Pusat (Pasal 16 ayat (2)). Terpisah dari itu, Pasal 24 ayat (1) huruf b dan ayat (5) PMK 55/2026 menjadikan pelanggaran Kode Etik dasar pembekuan izin paling lama 2 tahun, yang dikenakan Direktur Jenderal (Pasal 39 ayat (2)). Asosiasi melaporkan daftar aduan dan tindak lanjutnya dalam laporan kegiatan tahunan (Pasal 33 ayat (2) huruf d).",
+        jejakHitung: [["Jalur asosiasi", "Majelis Kehormatan memutus, Pengurus Pusat menerbitkan keputusan: teguran tertulis (sanksi organisasi)"], ["Jalur Menteri", "Pasal 24 ayat (5) PMK 55/2026: pembekuan izin paling lama 2 tahun"]],
         mengapaSalah: {
           A: "Sanksi organisasi dan sanksi izin memiliki dasar dan lembaga berbeda; keduanya dapat dikenakan.",
           C: "Pelanggaran kode etik bukan suap atau pemerasan; sanksinya pembekuan, bukan pencabutan.",
@@ -1304,10 +1284,7 @@ UKP.register({
         },
         jebakan: "Mengira sanksi asosiasi menutup kemungkinan sanksi atas izin."
       },
-      dasarHukum: [
-        { pasal: "Pasal 24 ayat (5) PMK 55/2026", berlakuSejak: "2026-08-24" },
-        { pasal: "ART IKPI Pasal 35 ayat (1) — Dewan Kehormatan", berlakuSejak: "2024-08-19" }
-      ],
+      dasarHukum: [{ pasal: "PMK 55 Tahun 2026 Pasal 24 ayat (1) huruf b dan ayat (5)", berlakuSejak: "2026-08-24" }, { pasal: "PMK 55 Tahun 2026 Pasal 33 ayat (2) huruf d dan Pasal 39 ayat (2)", berlakuSejak: "2026-08-24" }, { pasal: "Kode Etik IKPI Pasal 11 ayat (3) dan ayat (4), Pasal 15 ayat (6), dan Pasal 16 ayat (2)", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 150, verifikasi: "✅"
     },
     {
@@ -1316,7 +1293,7 @@ UKP.register({
       tingkat: ["A", "B", "C"],
       jenis: "kasus",
       kesulitan: 3,
-      stem: "Riwayat sanksi izin Konsultan Pajak Samsul (izin B): pembekuan 6 bulan mulai Oktober 2027 karena pelanggaran kode etik asosiasi (mencela rekan di media sosial); pembekuan 1 tahun mulai Juni 2028 karena memberikan keterangan menyesatkan kepada klien; pembekuan 18 bulan mulai Maret 2030 karena menerima permintaan klien membuat kontrak bertanggal mundur. Pada November 2031, setelah pembekuan ketiga berakhir (September 2031), Dewan Kehormatan asosiasinya kembali memutuskan Samsul melanggar kode etik karena mempublikasikan data klien. Menurut PMK 55/2026, sanksi izin yang paling tepat atas pelanggaran November 2031 adalah ...",
+      stem: "Riwayat sanksi izin Konsultan Pajak Samsul (izin B): pembekuan 6 bulan mulai Oktober 2027 karena pelanggaran kode etik asosiasi (mencela rekan di media sosial); pembekuan 1 tahun mulai Juni 2028 karena memberikan keterangan menyesatkan kepada klien; pembekuan 18 bulan mulai Maret 2030 karena menerima permintaan klien membuat kontrak bertanggal mundur. Pada November 2031, setelah pembekuan ketiga berakhir (September 2031), majelis kehormatan asosiasinya kembali memutus Samsul bersalah melanggar kode etik karena mempublikasikan data klien. Menurut PMK 55/2026, sanksi izin yang paling tepat atas pelanggaran November 2031 adalah ...",
       kataKualifikasi: [],
       opsi: { A: "Pembekuan izin paling lama 2 tahun, sesuai Pasal 24 ayat (5) untuk pelanggaran kode etik", B: "Peringatan, karena pelanggaran publikasi tergolong ringan", C: "Pencabutan izin yang bersifat permanen, karena Samsul melanggar lagi setelah tiga kali dikenai pembekuan", D: "Pembekuan izin 3 bulan, lalu pencabutan bila Samsul tetap mengulangi pelanggaran setelahnya" },
       kunci: "C",
@@ -1356,7 +1333,7 @@ UKP.register({
       jebakanOpsi: { B: "salah-baca", C: "salah-klasifikasi", D: "salah-klasifikasi" },
       pembahasan: {
         mudah: "Yang ditanya adalah jabatan mana yang tidak boleh dirangkap konsultan pajak. Larangannya menyangkut jabatan di instansi pemerintah, lembaga negara, lembaga lain yang dibentuk undang-undang, BUMN, dan BUMD. Rahmat menjadi komisaris BUMN, jadi kena, begitu juga Yogi sebagai PPPK di badan pendapatan daerah walau bukan PNS. Dosen universitas swasta dan komisaris perusahaan swasta tidak termasuk, jadi jawabannya Rahmat dan Yogi. Cara ingat: yang dilarang itu kursi milik negara.",
-        inti: "Larangan rangkap jabatan mencakup jabatan pada instansi pemerintah, lembaga negara, lembaga lain berdasarkan UU, BUMN, dan BUMD. Komisaris BUMN (I) dan PPPK di pemerintah daerah (III) termasuk; dosen di perguruan tinggi swasta (II) dan komisaris perusahaan swasta (IV) tidak.",
+        inti: "Larangan rangkap jabatan mencakup menjadi pegawai/karyawan atau pejabat pada lembaga pemerintahan, lembaga negara, lembaga lain yang dibentuk dengan peraturan perundang-undangan, atau BUMN/BUMD (Pasal 30 ayat (1) huruf f PMK 55/2026), kecuali bagi konsultan yang sedang menjalankan penghentian pemberian jasa untuk sementara waktu (ayat (2)). Komisaris BUMN (I) dan PPPK di pemerintah daerah (III) termasuk; dosen di perguruan tinggi swasta (II) dan komisaris perusahaan swasta (IV) tidak.",
         jejakHitung: [
           ["(I) Komisaris BUMN", "Jabatan pada BUMN → dilarang"],
           ["(II) Dosen PTS", "Bukan instansi pemerintah → tidak dilarang"],
@@ -2242,7 +2219,7 @@ UKP.register({
         jebakan: "Data berlebih (jumlah klien, rencana UKP C, target PPL, libur Tahun Baru di luar rentang) mengalihkan perhatian; yang menentukan hanya tanggal izin, cara menghitung hari kerja, dan libur di dalam rentang hitung."
       },
       dasarHukum: [
-        { pasal: "PMK 55/2026 — kewajiban menjadi anggota asosiasi terdaftar paling lambat 30 hari kerja sejak izin terbit", berlakuSejak: "2026-08-24" },
+        { pasal: "PMK 55 Tahun 2026 Pasal 24 ayat (2) huruf a dan Pasal 25 ayat (1)", berlakuSejak: "2026-08-24" },
         { pasal: "Pasal 60 huruf f PMK 55/2026 — sertifikat USKP lama dipakai untuk permohonan izin pada masa peralihan", berlakuSejak: "2026-08-24" }
       ],
       anggaranDetik: 180, verifikasi: "✅"
@@ -2345,31 +2322,23 @@ UKP.register({
         A: "Mengomentari peluang PT Citra Tambang menang banding, karena sebagai perusahaan terbuka PT Citra Tambang wajib mengungkapkan sengketa pajak yang material dalam laporan keuangannya sehingga informasi itu bukan lagi rahasia",
         B: "Mengomentari peluang PT Citra Tambang tanpa menyebut nilai SKPKB, dan menyampaikan bahwa KKP Arunika 'selalu menang' agar publik percaya pada profesi konsultan pajak",
         C: "Menolak seluruh permintaan wawancara, karena konsultan pajak dilarang menulis atau berbicara di media tentang perpajakan dalam bentuk apa pun",
-        D: "Menolak mengomentari perkara PT Citra Tambang tanpa persetujuan tertulis klien, dan bila bersedia diwawancarai hanya memberi penjelasan umum yang faktual tentang prosedur banding tanpa menonjolkan diri atau menjanjikan hasil"
+        D: "Menolak mengomentari perkara PT Citra Tambang tanpa persetujuan klien, dan bila bersedia diwawancarai hanya memberi penjelasan umum yang faktual tentang prosedur banding tanpa menjamin hasil"
       },
       kunci: "D",
       jebakanOpsi: { A: "salah-baca", B: "salah-klasifikasi", C: "salah-klasifikasi" },
       pembahasan: {
-        mudah: "Ada dua permintaan wartawan, dan keduanya punya masalah sendiri. Peluang menang perkara klien adalah informasi dari pekerjaan, jadi rahasia dan tidak boleh dikomentari tanpa persetujuan tertulis klien. Menjanjikan \"pasti menang\" juga dilarang karena itu promosi diri dan janji hasil. Yang boleh hanyalah penjelasan umum dan faktual tentang cara banding. Rincian aturan ini mengikuti kode etik versi lama, karena versi terbaru belum dibaca langsung.",
-        inti: "Penilaian peluang dan strategi perkara klien adalah informasi yang diperoleh dari penugasan sehingga tunduk pada kerahasiaan; tanpa persetujuan klien Sekar harus menolak. Penjelasan edukatif yang faktual tentang prosedur banding boleh diberikan, tetapi 'kiat pasti menang' adalah promosi yang menonjolkan diri sekaligus janji hasil yang dilarang.",
-        jejakHitung: [
-          ["Permintaan (1): peluang perkara klien", "Informasi penugasan → rahasia; perlu persetujuan klien"],
-          ["Permintaan (2): 'kiat pasti menang'", "Menjanjikan hasil dan menonjolkan diri → dilarang (Bab III dan V)"],
-          ["Yang boleh", "Penjelasan umum faktual tentang prosedur banding"]
-        ],
+        mudah: "Ada dua permintaan wartawan, dan keduanya punya masalah sendiri. Peluang menang perkara klien adalah informasi dari pekerjaan, jadi rahasia dan tidak boleh dikomentari tanpa persetujuan klien. 'Kiat pasti menang' juga bermasalah karena menjamin hasil dan berbau iklan penjaring pelanggan. Yang boleh hanyalah penjelasan umum dan faktual tentang cara banding.",
+        inti: "Penilaian peluang dan strategi perkara klien adalah informasi yang diperoleh dari penugasan sehingga tunduk pada Kode Etik IKPI Pasal 4 angka 8 dan 9: tanpa persetujuan klien, perintah undang-undang, atau perintah pengadilan, Sekar harus menolak. Status perusahaan terbuka tidak menghapus kewajiban itu. Penjelasan edukatif yang faktual tentang prosedur banding tidak dilarang, tetapi 'kiat pasti menang' bertentangan dengan Pasal 5 angka 4 dan Standar Profesi IKPI Pasal 31 ayat (3) (larangan menjamin menang) serta Pasal 10 angka 5 (iklan semata-mata untuk mendapatkan pelanggan).",
+        jejakHitung: [["Permintaan (1): peluang perkara klien", "Informasi penugasan: rahasia; perlu persetujuan klien (Pasal 4 angka 9)"], ["Permintaan (2): 'kiat pasti menang'", "Jaminan hasil dan iklan penjaring pelanggan: dilarang (Pasal 5 angka 4, Pasal 10 angka 5)"], ["Yang boleh", "Penjelasan umum faktual tentang prosedur banding"]],
         mengapaSalah: {
           A: "Kewajiban pengungkapan perusahaan terbuka berlaku bagi klien sebatas yang diwajibkan; itu tidak memberi izin kepada konsultan membuka analisis atau penilaian peluang perkara yang ia peroleh dari penugasan.",
-          B: "Menghapus angka tidak menghilangkan pelanggaran kerahasiaan, dan klaim 'selalu menang' adalah promosi yang menonjolkan diri serta menjanjikan hasil.",
+          B: "Menghapus angka tidak menghilangkan pelanggaran kerahasiaan, dan klaim 'selalu menang' mengarah pada jaminan hasil serta iklan penjaring pelanggan.",
           C: "Tulisan atau penjelasan edukatif yang faktual tidak termasuk promosi yang dilarang; larangannya bersifat terbatas, bukan mutlak."
         },
         jebakan: "Status perusahaan terbuka memancing anggapan bahwa seluruh informasi sengketanya sudah publik."
       },
-      dasarHukum: [
-        { pasal: "Kode Etik IKPI Bab II — kerahasiaan informasi klien", berlakuSejak: "2024-08-19" },
-        { pasal: "Kode Etik IKPI Bab III dan Bab V — larangan menjanjikan hasil dan publikasi yang menonjolkan diri", berlakuSejak: "2024-08-19" }
-      ],
-      anggaranDetik: 150, verifikasi: "◐",
-      peringatan: "Rincian Bab III dan Bab V mengikuti Kode Etik IKPI versi Kongres XI Malang 2019 dan pernyataan pengurus IKPI tentang publikasi; teks versi 2024 belum dibaca langsung."
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 4 angka 8 dan angka 9", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 5 angka 4 dan Pasal 10 angka 5; Standar Profesi IKPI Pasal 31 ayat (3)", berlakuSejak: "2024-08-19" }],
+      anggaranDetik: 150, verifikasi: "✅"
     },
     {
       id: "E-068", topik: "E.1", tingkat: ["A", "B", "C"], jenis: "prosedur", kesulitan: 3, kasusId: "V-E-04",
@@ -2449,14 +2418,14 @@ UKP.register({
       opsi: {
         A: "Arif boleh menahan seluruh dokumen, termasuk dokumen asli milik CV, sampai sisa imbalan Rp45.000.000 dibayar lunas, karena haknya atas imbalan dijamin surat perikatan",
         B: "Arif wajib menyerahkan seluruh dokumen, termasuk kertas kerja yang ia susun sendiri, kepada CV dan konsultan penggantinya tanpa syarat apa pun dan tanpa menagih sisa imbalan",
-        C: "Arif wajib mengembalikan dokumen asli milik CV tanpa menunggu pelunasan; kertas kerja yang ia susun tetap menjadi dokumentasi KKP, dan tagihan Rp45.000.000 ditempuh melalui jalur perdata",
+        C: "Arif wajib mengembalikan dokumen asli milik CV tanpa menunggu pelunasan; kertas kerja yang ia susun tetap miliknya, dan tagihan Rp45.000.000 diselesaikan lewat musyawarah atau, bila gagal, pengadilan",
         D: "Arif wajib mengembalikan dokumen asli milik CV hanya setelah CV membayar paling sedikit 50% dari sisa imbalan Rp45.000.000, sebagai jalan tengah yang adil bagi kedua pihak"
       },
       kunci: "C",
       jebakanOpsi: { A: "lupa-pasal", B: "salah-klasifikasi", D: "salah-baca" },
       pembahasan: {
         mudah: "Pisahkan dulu dua jenis dokumen. Faktur, rekening koran, dan kontrak adalah milik klien dan dibutuhkan untuk pemeriksaan, jadi wajib dikembalikan tanpa menunggu pelunasan. Kertas kerja yang disusun Arif sendiri adalah dokumentasi kerjanya, jadi boleh disimpan KKP. Sisa imbalan Rp45 juta tetap bisa ditagih lewat jalur perdata, bukan dengan menyandera dokumen. Kode etik tidak menyebut hal ini secara tersurat, jadi kunci ini diturunkan dari kewajiban umum terhadap klien.",
-        inti: "Dokumen asli adalah milik klien dan dibutuhkan untuk memenuhi kewajiban perpajakannya; menahannya sebagai jaminan pembayaran merugikan klien dan bertentangan dengan kewajiban konsultan terhadap klien. Kertas kerja yang disusun konsultan adalah dokumentasi penugasan miliknya, sedangkan sengketa imbalan diselesaikan melalui jalur perdata.",
+        inti: "Kode Etik IKPI Pasal 4 angka 13 mewajibkan anggota mengembalikan semua dokumen milik klien yang diserahkan kepadanya dalam hal klien mengganti konsultan pajak, apabila diminta klien. Standar Profesi IKPI Pasal 58 ayat (1) menyatakan semua dokumen pada umumnya milik klien, kecuali dokumen atau catatan yang dibuat anggota; ayat (5) menyebut berkas catatan, memo internal, dan draf sebagai milik anggota. Pasal 33 ayat (4) dan Pasal 34 ayat (1) meminta anggota kooperatif mengalihkan dokumen klien. Sengketa imbalan diselesaikan dengan musyawarah dan, bila belum sepakat, melalui pengadilan (Pasal 45 ayat (1)); Pasal 34 ayat (3) hanya menyarankan imbalan yang belum terbayar dibicarakan saat penghentian penugasan.",
         jejakHitung: [
           ["Dokumen asli (faktur, rekening koran, kontrak)", "Milik klien → kembalikan"],
           ["Kertas kerja rekonsiliasi", "Dokumentasi penugasan konsultan → disimpan KKP"],
@@ -2465,17 +2434,13 @@ UKP.register({
         ],
         mengapaSalah: {
           A: "Hak atas imbalan tidak memberi hak menahan dokumen milik klien yang diperlukan untuk kewajiban perpajakannya.",
-          B: "Kertas kerja adalah dokumentasi penugasan milik konsultan (standar pelaksanaan penugasan), bukan dokumen milik klien.",
+          B: "Kertas kerja, catatan, dan memo internal yang dibuat anggota untuk keperluan penugasannya adalah milik anggota (Standar Profesi IKPI Pasal 58 ayat (1) dan (5)), dan hak menagih imbalan tidak hilang.",
           D: "Mensyaratkan pembayaran sebagian tetap menjadikan dokumen klien sebagai jaminan; tidak ada dasar 'jalan tengah' 50%."
         },
         jebakan: "Bedakan dokumen milik klien dan kertas kerja milik konsultan; perlakuannya berlawanan."
       },
-      dasarHukum: [
-        { pasal: "Kode Etik IKPI Bab III — hubungan dengan klien", berlakuSejak: "2024-08-19" },
-        { pasal: "Standar Profesi IKPI — standar pelaksanaan penugasan (dokumentasi dan kertas kerja)", berlakuSejak: "2024-08-19" }
-      ],
-      anggaranDetik: 150, verifikasi: "◐",
-      peringatan: "Kode Etik IKPI 2024 belum dibaca langsung dan tidak ditemukan pasal yang secara eksplisit mengatur penahanan dokumen klien; kunci diturunkan dari kewajiban terhadap klien dan standar dokumentasi versi 2019."
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 4 angka 13", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 58 ayat (1) dan ayat (5)", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 33 ayat (4), Pasal 34 ayat (1) dan ayat (3), dan Pasal 45 ayat (1)", berlakuSejak: "2024-08-19" }],
+      anggaranDetik: 150, verifikasi: "✅"
     },
     {
       id: "E-071",
@@ -2485,29 +2450,23 @@ UKP.register({
       kesulitan: 2,
       stem: "Direktur PT Kencana Furnitur, klien KKP Prima Pajak, diam-diam meminta Konsultan Pajak Laila (izin B, dari KKP lain) memberi 'pendapat kedua' atas rencana KKP Prima Pajak untuk tidak mengajukan keberatan atas SKPKB PPN Masa Agustus 2025 sebesar Rp310.000.000 yang dikirim 6 Oktober 2026. Direktur tidak ingin KKP Prima Pajak mengetahuinya, menyerahkan seluruh dokumen pemeriksaan kepada Laila, dan menawarkan perikatan penuh bila pendapat Laila berbeda. Setelah menelaah, Laila menilai ada dasar keberatan yang kuat atas koreksi Rp180.000.000. Sikap Laila yang paling sesuai dengan Kode Etik adalah ...",
       kataKualifikasi: [],
-      opsi: { A: "Memberi pendapat tertulis yang objektif berdasarkan dokumen yang diterima beserta batasannya, tidak mencela KKP Prima Pajak, dan menerima perikatan penuh hanya setelah klien mengakhiri perikatan lama serta Laila memberitahukannya kepada KKP Prima Pajak", B: "Menolak memberi pendapat apa pun, karena konsultan dilarang menelaah atau menilai pekerjaan rekan seprofesi dalam keadaan apa pun", C: "Memberi pendapat yang menegaskan bahwa KKP Prima Pajak lalai dan tidak kompeten agar direktur yakin berpindah, lalu langsung menangani keberatan", D: "Memberi pendapat secara objektif, lalu langsung menyusun dan menyampaikan surat keberatan atas nama PT Kencana Furnitur sebelum perikatan dengan KKP Prima Pajak diakhiri, karena tenggat keberatan lebih mendesak daripada etika antarrekan" },
+      opsi: { A: "Memberi pendapat tertulis yang objektif berdasarkan dokumen yang diterima beserta batasannya, tidak menjelekkan KKP Prima Pajak, dan menerima perikatan penuh hanya setelah kuasa lama dicabut serta Laila memberitahukannya kepada KKP Prima Pajak", B: "Menolak memberi pendapat apa pun, karena konsultan dilarang menelaah atau menilai pekerjaan rekan seprofesi dalam keadaan apa pun", C: "Memberi pendapat yang menegaskan bahwa KKP Prima Pajak lalai dan tidak kompeten agar direktur yakin berpindah, lalu langsung menangani keberatan", D: "Memberi pendapat secara objektif, lalu langsung menyusun dan menyampaikan surat keberatan atas nama PT Kencana Furnitur sebelum perikatan dengan KKP Prima Pajak diakhiri, karena tenggat keberatan lebih mendesak daripada etika antarrekan" },
       kunci: "A",
       jebakanOpsi: { B: "salah-klasifikasi", C: "lupa-pasal", D: "salah-baca" },
       pembahasan: {
         mudah: "Memberi pendapat kedua itu boleh, asalkan objektif, menyebut batas data yang dipakai, dan tidak menjelekkan konsultan sebelumnya. Yang tidak boleh adalah langsung mengambil alih pekerjaan selagi klien masih terikat dengan KKP lama. Klien harus mengakhiri perikatan lama dulu, lalu Laila memberi tahu KKP itu. Waktunya masih cukup karena batas keberatan baru berakhir 5 Januari 2027. Aturan antarrekan ini masih mengikuti kode etik versi lama.",
-        inti: "Memberi pendapat kedua tidak dilarang selama objektif, menyebut batasannya, dan tidak mencela rekan. Perpindahan penugasan tetap mengikuti etika antarrekan: perikatan lama diakhiri klien dan rekan sebelumnya diberi tahu; tenggat keberatan (3 bulan sejak 6 Oktober 2026, dengan hari terakhir 5 Januari 2027) masih cukup untuk itu.",
-        jejakHitung: [
-          ["Pendapat kedua", "Boleh: objektif, tertulis, sebut batasan data"],
-          ["Larangan antarrekan", "Tidak mencela, tidak merebut klien yang masih terikat"],
-          ["Tenggat keberatan", "6 Oktober 2026 + 3 bulan → hari terakhir 5 Januari 2027 → masih ada waktu"],
-          ["Urutan perpindahan", "Klien mengakhiri perikatan lama → pemberitahuan kepada rekan → surat kuasa baru"]
-        ],
+        inti: "Standar Profesi IKPI Pasal 27 ayat (1) mengakui kebebasan klien memperoleh pendapat pendamping (second opinion) dari konsultan pajak lain. Batasnya: Pasal 27 ayat (2) dan ayat (3) huruf a melarang mengambil alih penugasan secara tidak patut, misalnya dengan menyatakan konsultan yang sedang menangani tidak kompeten, dan Kode Etik IKPI Pasal 7 angka 1 melarang merebut klien teman seprofesi. Perpindahan penugasan mengikuti Kode Etik Pasal 6 angka 2, 3, dan 7: kuasa lama dicabut lebih dahulu dan teman seprofesi diberi tahu. Tenggat keberatan (3 bulan sejak 6 Oktober 2026, hari terakhir 5 Januari 2027) masih cukup untuk itu.",
+        jejakHitung: [["Pendapat kedua", "Boleh (Standar Profesi Pasal 27 ayat (1)): objektif, tertulis, sebut batasan data"], ["Larangan antarrekan", "Tidak mengambil alih secara tidak patut, tidak merebut klien"], ["Tenggat keberatan", "6 Oktober 2026 ditambah 3 bulan, hari terakhir 5 Januari 2027: masih ada waktu"], ["Urutan perpindahan", "Kuasa lama dicabut, teman seprofesi diberi tahu, lalu surat kuasa baru"]],
         mengapaSalah: {
-          B: "Kode Etik tidak melarang pendapat kedua; yang dilarang adalah mencela rekan dan merebut kliennya.",
-          C: "Mencela rekan seprofesi dan memanfaatkannya untuk mengambil klien melanggar Bab IV Kode Etik.",
+          B: "Standar Profesi IKPI Pasal 27 ayat (1) justru mengakui hak klien atas pendapat pendamping; yang dilarang adalah mengambil alih klien secara tidak patut.",
+          C: "Menyatakan konsultan yang sedang menangani tidak kompeten untuk mengambil kliennya adalah tindakan tidak patut (Standar Profesi IKPI Pasal 27 ayat (3) huruf a) dan merebut klien (Kode Etik Pasal 7 angka 1).",
           D: "Selama perikatan lama belum diakhiri, menangani langsung berarti merebut klien; tenggat yang masih longgar tidak membenarkannya, dan Laila juga belum memegang surat kuasa khusus."
         },
         jebakan: "Data tenggat sengaja dimunculkan untuk membenarkan jalan pintas; hitung dulu, ternyata waktunya masih cukup."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — hubungan dengan rekan seprofesi", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 25 ayat (3) UU KUP — keberatan 3 bulan sejak SKP dikirim", berlakuSejak: "2008-01-01" }],
+      dasarHukum: [{ pasal: "Standar Profesi IKPI Pasal 27 ayat (1), ayat (2), dan ayat (3) huruf a", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Pasal 6 angka 2, angka 3, dan angka 7 serta Pasal 7 angka 1", berlakuSejak: "2024-08-19" }, { pasal: "Pasal 25 ayat (3) UU KUP: keberatan 3 bulan sejak SKP dikirim", berlakuSejak: "2008-01-01" }],
       anggaranDetik: 150,
-      verifikasi: "◐",
-      peringatan: "Pasal 25 ayat (3) UU KUP (keberatan 3 bulan sejak tanggal dikirim surat ketetapan) sudah dicocokkan ke naskah. PMK 55/2026 tidak mengatur hubungan antarrekan; aturan pendapat kedua, larangan mencela, dan pemberitahuan kepada rekan sebelumnya mengikuti Kode Etik IKPI versi 2019 dan ringkasan sekunder, karena teks versi 2024 belum dibaca langsung."
+      verifikasi: "✅"
     },
     {
       id: "E-072", topik: "E.2", tingkat: ["B", "C"], jenis: "etika", kesulitan: 2,
@@ -2540,7 +2499,7 @@ UKP.register({
       dasarHukum: [
         { pasal: "Pasal 3 ayat (1) dan Pasal 4 ayat (3) UU KUP", berlakuSejak: "2008-01-01" },
         { pasal: "Pasal 43 ayat (1) UU KUP — perluasan subjek pidana kepada kuasa", berlakuSejak: "2008-01-01" },
-        { pasal: "Kode Etik IKPI Bab II — kompetensi dan kehati-hatian profesional", berlakuSejak: "2024-08-19" }
+        { pasal: "Kode Etik IKPI Pasal 2 angka 4 dan Pasal 4 angka 6; Standar Profesi IKPI Pasal 3 dan Pasal 7 ayat (1)", berlakuSejak: "2024-08-19" }
       ],
       anggaranDetik: 150, verifikasi: "✅"
     },
@@ -2552,24 +2511,23 @@ UKP.register({
       kesulitan: 1,
       stem: "Setelah keluar dari KKP Harsono pada Oktober 2026 dan memperoleh izin tingkat A, Konsultan Pajak Rio mengirim pesan berantai kepada 60 klien orang pribadi KKP Harsono yang nomornya ia simpan selama bekerja: 'Pindah ke saya sekarang, biaya SPT Tahunan cukup separuh tarif KKP Harsono, yang sering telat lapor.' Sebagian besar klien itu masih terikat perikatan dengan KKP Harsono sampai Maret 2027. Perbuatan Rio paling tepat dinilai sebagai ...",
       kataKualifikasi: [],
-      opsi: { A: "Persaingan harga yang sah, karena klien bebas memilih konsultan dan tidak ada larangan menurunkan tarif jasa di bawah tarif KKP lama", B: "Pelanggaran etika antarrekan: merebut klien yang masih terikat dengan rekan, mencela rekan, dan berpromosi dengan menonjolkan diri", C: "Pemerasan terhadap klien menurut Pasal 30 ayat (1) huruf e PMK 55/2026 yang berujung pencabutan izin permanen", D: "Tidak melanggar, karena Rio pernah ikut menangani klien-klien itu sehingga mereka juga terhitung sebagai kliennya sendiri" },
+      opsi: { A: "Persaingan harga yang sah, karena klien bebas memilih konsultan dan tidak ada larangan menurunkan tarif jasa di bawah tarif KKP lama", B: "Pelanggaran etika antarrekan: merebut klien yang masih terikat dengan rekan, menjelekkan rekan untuk mengambil kliennya, dan memakai informasi dari tempat kerja lama", C: "Pemerasan terhadap klien menurut Pasal 30 ayat (1) huruf e PMK 55/2026 yang berujung pencabutan izin permanen", D: "Tidak melanggar, karena Rio pernah ikut menangani klien-klien itu sehingga mereka juga terhitung sebagai kliennya sendiri" },
       kunci: "B",
       jebakanOpsi: { A: "salah-baca", C: "salah-klasifikasi", D: "salah-klasifikasi" },
       pembahasan: {
-        mudah: "Pesan Rio memuat tiga pelanggaran etika sekaligus. Ia membujuk klien yang masih terikat kontrak dengan KKP lamanya, ia menjelekkan KKP itu sebagai \"sering telat lapor\", dan ia berpromosi dengan menonjolkan diri. Nomor klien itu pun ia dapat dari tempat kerja lama. Ini bukan pemerasan, karena tidak ada ancaman atau paksaan. Aturan antarrekan ini masih mengikuti kode etik versi lama.",
-        inti: "Pesan Rio sekaligus merebut klien yang masih terikat dengan rekan, mencela rekan ('sering telat lapor'), dan berpromosi menonjolkan diri; nomor klien yang ia peroleh selama bekerja juga informasi KKP lama. Ini pelanggaran Kode Etik, bukan pemerasan.",
+        mudah: "Pesan Rio memuat beberapa pelanggaran etika sekaligus. Ia membujuk klien yang masih terikat kontrak dengan KKP lamanya, ia menjelekkan KKP itu sebagai \"sering telat lapor\", dan nomor klien itu ia dapat dari tempat kerja lama. Ini bukan pemerasan, karena tidak ada ancaman atau paksaan. Cara ingat: klien rekan tidak boleh direbut.",
+        inti: "Kode Etik IKPI Pasal 7 angka 1 melarang menarik atau merebut klien dengan cara dan bentuk apa pun yang diketahui merupakan klien teman seprofesi. Standar Profesi IKPI Pasal 27 ayat (2) dan ayat (3) huruf a menyebut pernyataan bahwa konsultan yang sedang menangani klien tidak kompeten sebagai cara mengambil alih yang tidak patut. Nomor klien yang Rio peroleh selama bekerja adalah informasi pemberi kerja yang tidak boleh dimanfaatkan untuk keuntungan pribadi (Standar Profesi Pasal 49 ayat (4)). Pesan berantai itu juga iklan semata-mata untuk mendapatkan pelanggan (Kode Etik Pasal 10 angka 5). Ini pelanggaran Kode Etik, bukan pemerasan.",
         jejakHitung: [],
         mengapaSalah: {
-          A: "Yang dipersoalkan bukan besaran tarif, melainkan cara merebut klien yang masih terikat dan mencela rekan.",
+          A: "Yang dipersoalkan bukan besaran tarif, melainkan cara merebut klien yang masih terikat dan menjelekkan rekan.",
           C: "Pemerasan mensyaratkan paksaan atau ancaman; pesan promosi tidak memenuhi unsur itu.",
           D: "Klien adalah klien KKP tempat Rio dahulu bekerja; perikatannya tetap dengan KKP Harsono."
         },
         jebakan: "Opsi 'persaingan harga yang sah' terdengar wajar karena menurunkan tarif memang tidak dilarang; yang dilarang adalah caranya."
       },
-      dasarHukum: [{ pasal: "Kode Etik IKPI Bab IV — hubungan dengan rekan seprofesi", berlakuSejak: "2024-08-19" }, { pasal: "Kode Etik IKPI Bab V — publikasi", berlakuSejak: "2024-08-19" }],
+      dasarHukum: [{ pasal: "Kode Etik IKPI Pasal 7 angka 1 dan Pasal 10 angka 5", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 27 ayat (2) dan ayat (3) huruf a", berlakuSejak: "2024-08-19" }, { pasal: "Standar Profesi IKPI Pasal 49 ayat (4)", berlakuSejak: "2024-08-19" }],
       anggaranDetik: 90,
-      verifikasi: "◐",
-      peringatan: "Pasal 30 ayat (1) huruf e dan ayat (4) PMK 55/2026 (pemerasan kepada petugas pajak atau klien, sanksi pencabutan izin) sudah dicocokkan ke naskah. Larangan merebut klien rekan, mencela rekan, dan promosi yang menonjolkan diri mengikuti Kode Etik IKPI versi 2019 dan ringkasan sekunder; teks versi 2024 belum dibaca langsung."
+      verifikasi: "✅"
     },
     {
       id: "E-074",
@@ -2704,37 +2662,19 @@ UKP.register({
         jebakan: "Dua filter dipakai bersamaan: jendela 3 tahun terakhir dan jenis pekerjaan; magang lama hanya pengecoh."
       },
       dasarHukum: [
-        { pasal: "PMK 55/2026 — syarat pengalaman kerja perpajakan izin B ≥ 1 tahun dan C ≥ 2 tahun, akumulasi 3 tahun terakhir", berlakuSejak: "2026-08-24" }
+        { pasal: "PMK 55 Tahun 2026 Pasal 5 ayat (3) huruf e: pengalaman minimal 1 tahun (izin B) dan 2 tahun (izin C), akumulasi dalam 3 tahun terakhir", berlakuSejak: "2026-08-24" }
       ],
       anggaranDetik: 180, verifikasi: "✅"
     },
     {
-      id: "E-078", topik: "E.3", tingkat: ["A", "B", "C"], jenis: "klasifikasi", kesulitan: 1,
-      stem: "Konsultan Pajak Teguh memperoleh izin praktik tingkat A pada Januari 2027 dan harus menjadi anggota asosiasi konsultan pajak terdaftar paling lambat 30 hari kerja sejak izin terbit. Ia menerima empat undangan keanggotaan. Organisasi yang BUKAN asosiasi konsultan pajak terdaftar, sehingga keanggotaannya tidak memenuhi kewajiban menurut PMK 55/2026, adalah ...",
-      kataKualifikasi: ["bukan"],
-      opsi: {
-        A: "AKP2I",
-        B: "Perkoppi",
-        C: "IAI",
-        D: "P3KPI"
-      },
+      id: "E-078", topik: "E.3", tingkat: ["A", "B", "C"], jenis: "klasifikasi", kesulitan: 2,
+      stem: "Empat rancangan Kantor Konsultan Pajak (KKP) disiapkan pada 2027: (1) KKP perseorangan yang didirikan dan dikelola Nicky seorang diri sebagai Konsultan Pajak; (2) persekutuan perdata dengan 3 rekan, 2 di antaranya Konsultan Pajak, dan dipimpin Konsultan Pajak; (3) firma dengan 4 rekan, 2 di antaranya Konsultan Pajak, dan dipimpin Konsultan Pajak; (4) perseroan terbatas yang didirikan seorang Konsultan Pajak, dengan 1 direktur dan 1 komisaris yang keduanya Konsultan Pajak, dan dipimpin Konsultan Pajak. Rancangan yang TIDAK memenuhi ketentuan bentuk dan komposisi KKP menurut PMK 55/2026 adalah ...",
+      kataKualifikasi: ["tidak"],
+      opsi: { A: "Rancangan (1), KKP perseorangan dengan satu Konsultan Pajak", B: "Rancangan (2), persekutuan perdata dengan 2 dari 3 rekan Konsultan Pajak", C: "Rancangan (3), firma dengan 2 dari 4 rekan Konsultan Pajak", D: "Rancangan (4), perseroan terbatas dengan 1 direktur dan 1 komisaris" },
       kunci: "C",
-      jebakanOpsi: { A: "salah-klasifikasi", B: "salah-klasifikasi", D: "salah-klasifikasi" },
-      pembahasan: {
-        mudah: "Soal ini berbentuk negatif: cari organisasi yang bukan asosiasi konsultan pajak terdaftar. Asosiasi yang diakui adalah IKPI, AKP2I, Perkoppi, dan P3KPI. IAI adalah Ikatan Akuntan Indonesia, organisasi profesi akuntan, bukan asosiasi konsultan pajak. Jadi masuk IAI tidak memenuhi kewajiban Teguh. Cara ingat: empat asosiasi pajak itu IKPI, AKP2I, Perkoppi, dan P3KPI.",
-        inti: "Asosiasi konsultan pajak yang terdaftar dan tetap diakui setelah PMK 55/2026 adalah IKPI, AKP2I, Perkoppi, dan P3KPI. IAI adalah organisasi profesi akuntan, sehingga keanggotaan IAI tidak memenuhi kewajiban bergabung dengan asosiasi konsultan pajak terdaftar. IAI adalah singkatan Ikatan Akuntan Indonesia.",
-        jejakHitung: [],
-        mengapaSalah: {
-          A: "AKP2I termasuk asosiasi konsultan pajak terdaftar.",
-          B: "Perkoppi termasuk asosiasi konsultan pajak terdaftar.",
-          D: "P3KPI termasuk asosiasi konsultan pajak terdaftar."
-        },
-        jebakan: "Kata 'BUKAN' membalik pertanyaan; organisasi profesi lain yang dekat dengan perpajakan tidak otomatis memenuhi kewajiban."
-      },
-      dasarHukum: [
-        { pasal: "PMK 55/2026 — asosiasi konsultan pajak terdaftar dan kewajiban keanggotaan 30 hari kerja", berlakuSejak: "2026-08-24" },
-        { pasal: "Pasal 32 PMK 55/2026 — syarat dan kewajiban asosiasi", berlakuSejak: "2026-08-24" }
-      ],
+      jebakanOpsi: { A: "salah-baca", B: "salah-hitung", D: "lupa-pasal" },
+      pembahasan: { mudah: "Soal ini berbentuk negatif: cari rancangan yang tidak memenuhi aturan. Untuk persekutuan perdata dan firma ada dua syarat sekaligus: paling sedikit 2 Konsultan Pajak dan paling sedikit dua per tiga rekannya Konsultan Pajak. Firma dengan 2 dari 4 rekan baru setengah, jadi kurang dari dua per tiga. Cara ingat: persekutuan dan firma, minimal dua orang dan dua per tiga.", inti: "Pasal 16 ayat (1) PMK 55/2026 membolehkan KKP berbentuk perseorangan, persekutuan perdata, firma, atau perseroan terbatas. Ayat (2): KKP perseorangan didirikan dan dikelola oleh 1 orang Konsultan Pajak. Ayat (3): persekutuan perdata atau firma didirikan dan dikelola paling sedikit 2 orang Konsultan Pajak, paling sedikit 2/3 dari seluruh rekan merupakan Konsultan Pajak, dan dipimpin Konsultan Pajak. Ayat (4): perseroan terbatas didirikan paling sedikit 1 Konsultan Pajak dan dikelola paling sedikit 1 direksi dan 1 komisaris yang keduanya Konsultan Pajak. Rancangan (3) hanya 2 dari 4 rekan (1/2), kurang dari 2/3. KKP yang tidak memenuhi komposisi dikenai peringatan (ayat (6)).", jejakHitung: [["(1) Perseorangan", "1 Konsultan Pajak: memenuhi ayat (2)"], ["(2) Persekutuan perdata", "2 dari 3 rekan sama dengan 2/3: memenuhi ayat (3)"], ["(3) Firma", "2 dari 4 rekan sama dengan 1/2, kurang dari 2/3: tidak memenuhi ayat (3)"], ["(4) Perseroan terbatas", "1 direksi dan 1 komisaris, keduanya Konsultan Pajak: memenuhi ayat (4)"]], mengapaSalah: { A: "KKP perseorangan memang wajib didirikan dan dikelola oleh 1 orang Konsultan Pajak (Pasal 16 ayat (2)).", B: "Dua dari tiga rekan tepat 2/3 dan jumlah Konsultan Pajaknya sudah 2 orang, sehingga Pasal 16 ayat (3) terpenuhi.", D: "Untuk perseroan terbatas cukup 1 direksi dan 1 komisaris yang keduanya Konsultan Pajak (Pasal 16 ayat (4) huruf b angka 1); syarat 2/3 baru dipakai bila direksi dan komisaris lebih dari 2 orang." }, jebakan: "Kata 'TIDAK' membalik pertanyaan, dan syarat 2/3 sering dikira terpenuhi asal sudah ada 2 Konsultan Pajak." },
+      dasarHukum: [{ pasal: "PMK 55 Tahun 2026 Pasal 16 ayat (1), ayat (2), ayat (3), dan ayat (4)", berlakuSejak: "2026-08-24" }, { pasal: "PMK 55 Tahun 2026 Pasal 16 ayat (6)", berlakuSejak: "2026-08-24" }],
       anggaranDetik: 90, verifikasi: "✅"
     },
     {
@@ -2751,7 +2691,7 @@ UKP.register({
       jebakanOpsi: { B: "salah-klasifikasi", C: "salah-baca", D: "lupa-pasal" },
       pembahasan: {
         mudah: "Ada dua hal yang dinilai: status kerja Rudi dan pengalamannya. Calon konsultan tidak boleh sedang terikat pekerjaan di pemerintah, lembaga negara, BUMN, atau BUMD, dan Perumda termasuk BUMD. Jadi Rudi harus berhenti dulu sebelum izin bisa diberikan, walaupun hanya praktik di akhir pekan. Pengalamannya sebagai kepala seksi pajak tetap dihitung, karena yang dilihat bidang kerjanya, bukan siapa pemberi kerjanya.",
-        inti: "Salah satu syarat izin adalah tidak terikat pekerjaan atau jabatan pada instansi pemerintah, lembaga negara, BUMN, atau BUMD; setelah berizin, rangkap jabatan semacam itu juga menjadi larangan Pasal 30 ayat (1) huruf f. Pengalaman perpajakannya tetap dapat dihitung karena syaratnya adalah pengalaman di bidang perpajakan, bukan jenis pemberi kerja.",
+        inti: "Pasal 5 ayat (2) huruf g PMK 55/2026 mensyaratkan pemohon tidak menjadi pegawai/karyawan atau pejabat pada lembaga pemerintahan, lembaga negara, lembaga lain yang dibentuk dengan peraturan perundang-undangan, atau BUMN/BUMD; setelah berizin, rangkap jabatan semacam itu juga menjadi larangan Pasal 30 ayat (1) huruf f. Pengalaman perpajakannya tetap dapat dihitung karena Pasal 5 ayat (3) huruf e mengakui pengurusan kepentingan perpajakan badan, tanpa membedakan jenis pemberi kerja.",
         jejakHitung: [
           ["Status kerja", "Kepala seksi pajak di BUMD → terikat pekerjaan pada BUMD"],
           ["Syarat izin", "Tidak terikat pekerjaan/jabatan pada pemerintah, lembaga negara, BUMN, BUMD → belum terpenuhi"],
@@ -2766,7 +2706,7 @@ UKP.register({
         jebakan: "Opsi A dan D sama pada kesimpulan izin, berbeda pada satu frasa tentang pengalaman; periksa setiap klausa."
       },
       dasarHukum: [
-        { pasal: "PMK 55/2026 — syarat izin: tidak terikat pekerjaan/jabatan pada pemerintah, lembaga negara, BUMN, atau BUMD", berlakuSejak: "2026-08-24" },
+        { pasal: "PMK 55 Tahun 2026 Pasal 5 ayat (2) huruf g dan ayat (3) huruf e", berlakuSejak: "2026-08-24" },
         { pasal: "Pasal 30 ayat (1) huruf f PMK 55/2026 — larangan rangkap jabatan", berlakuSejak: "2026-08-24" }
       ],
       anggaranDetik: 120, verifikasi: "✅"
@@ -2819,7 +2759,7 @@ UKP.register({
       jebakanOpsi: { A: "salah-klasifikasi", C: "salah-klasifikasi", D: "angka-usang" },
       pembahasan: {
         mudah: "Jebakannya ada di sebutan \"Direktur Jenderal\". Pengawas konsultan pajak bukan Direktorat Jenderal Pajak, melainkan unit Kementerian Keuangan yang membidangi sektor keuangan, profesi keuangan, dan kerja sama internasional. Unit inilah yang memeriksa konsultan dan KKP lewat pemeriksaan reguler dan khusus. Pelanggaran larangan dalam aturan menteri dilaporkan ke unit itu, sedangkan pelanggaran kode etik diadukan ke asosiasi.",
-        inti: "Menteri berwenang melakukan pembinaan, pengembangan, dan pengawasan atas konsultan pajak, KKP, dan pihak lain kuasa WP, dan melimpahkannya kepada Direktur Jenderal (Pasal 2 PMK 55/2026). Direktur Jenderal di sini adalah pimpinan tinggi madya Kemenkeu yang membidangi sektor keuangan, profesi keuangan, dan kerja sama internasional (Pasal 1 angka 15), bukan Direktur Jenderal Pajak. Ia memeriksa konsultan pajak dan KKP melalui pemeriksaan reguler dan khusus (Pasal 36 dan 37) serta memeriksa pihak lain kuasa WP bila ada informasi dugaan pelanggaran (Pasal 54). Pelanggaran kode etik diadukan ke dewan kehormatan asosiasi; pelanggaran larangan PMK ke unit pengawas Kemenkeu itu.",
+        inti: "Menteri berwenang melakukan pembinaan, pengembangan, dan pengawasan atas konsultan pajak, KKP, dan pihak lain kuasa WP, dan melimpahkannya kepada Direktur Jenderal (Pasal 2 PMK 55/2026). Direktur Jenderal di sini adalah pimpinan tinggi madya Kemenkeu yang membidangi sektor keuangan, profesi keuangan, dan kerja sama internasional (Pasal 1 angka 15), bukan Direktur Jenderal Pajak. Ia memeriksa konsultan pajak dan KKP melalui pemeriksaan reguler dan khusus (Pasal 36 dan 37) serta memeriksa pihak lain kuasa WP bila ada informasi dugaan pelanggaran (Pasal 54). Pelanggaran Kode Etik oleh anggota IKPI diadukan secara tertulis kepada Pengurus Pusat IKPI (Kode Etik IKPI Pasal 12 ayat (2)); dugaan pelanggaran PMK disampaikan ke unit pengawas Kemenkeu itu.",
         jejakHitung: [],
         mengapaSalah: {
           A: "DJP adalah pihak yang dihadapi konsultan dalam pelaksanaan hak dan kewajiban WP; dalam pengawasan profesi, unit di bidang pajak hanya diajak berkoordinasi atau melakukan pemeriksaan bersama (Pasal 34), bukan pelaksana pengawasan.",
