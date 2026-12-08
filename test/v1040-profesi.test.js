@@ -12,7 +12,7 @@ const ROOT = path.join(__dirname, '..');
 const baca = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const F = require(path.join(ROOT, 'js', 'data', 'fokus-profesi.js'));
 const FC = require(path.join(ROOT, 'js', 'data', 'fokus-c.js'));
-const TERLARANG = /[—–←-⇿]/;   // tanda pisah panjang, tanda pisah pendek, dan tanda panah
+const TERLARANG = /[\u2014\u2013\u2190-\u21ff]/;   // tanda pisah panjang, tanda pisah pendek, dan tanda panah
 const KEY = 'ukp.v1';
 const polos = x => JSON.parse(JSON.stringify(x));
 
@@ -42,7 +42,7 @@ function muat(opsi) {
 }
 
 // modul E tiruan: jumlah soal per topik bisa diatur. Topik yang tidak disebut tidak didaftarkan (seperti E.9 yang belum ditulis)
-const soalT = (id, topik, extra) => Object.assign({ id, topik, tingkat: ['A', 'B', 'C'], kesulitan: 2, kunci: 'A', opsi: { A: 'a', B: 'b', C: 'c', D: 'd' }, jebakanOpsi: { B: 'salah-baca', C: 'salah-baca', D: 'salah-baca' }, stem: 'Soal tiruan ' + id }, extra || {});
+const soalT = (id, topik, extra) => Object.assign({ id, topik, tingkat: ['A', 'B', 'C'], kesulitan: 3, kunci: 'A', opsi: { A: 'a', B: 'b', C: 'c', D: 'd' }, jebakanOpsi: { B: 'salah-baca', C: 'salah-baca', D: 'salah-baca' }, stem: 'Soal tiruan ' + id }, extra || {});
 function modulE(jumlah, tambahan) {
   return UKP => {
     const soal = []; let no = 0; const topik = [];
@@ -114,7 +114,7 @@ describe('v10.4.0 jalur profesi di UKP.belajar.fokus', () => {
     const m = muat({ modul: modulE({ 'E.1': 2 }, [soalT('E-900', 'E.1', { tingkat: ['C'] })]), simpanan: { [KEY]: JSON.stringify({ profil: Object.assign({}, profil, { tingkat: 'A' }) }) } });
     assert.ok(m.UKP.belajar.fokus.soal('kode-etik').some(x => x.id === 'E-900'));
   });
-  it('ringkas dan urutan latihan intens: belum pernah dulu, lalu yang pernah salah, lalu sisanya', () => {
+  it('ringkas dan urutan latihan intens: soal sulit yang belum pernah dulu, lalu yang pernah salah, lalu sisanya', () => {
     const semua = FK.soal('kode-etik'); const jw = [];
     semua.slice(0, 40).forEach((x, i) => jw.push({ soal: x.id, topik: x.topik, benar: i >= 6, opsi: i >= 6 ? 'A' : 'B', konteks: 'latih' }));
     const r = FK.ringkas('kode-etik', jw);
@@ -167,7 +167,7 @@ describe('v10.4.0 Simulasi format UPKP', () => {
       assert.equal(a.format, 'UPKP'); assert.equal(a.kode, null); assert.equal(a.soalIds.length, 72);
       assert.equal(new Set(a.soalIds).size, 72, 'soal ganda');
       const urut = a.soalIds.map(id => JALUR[K.soal(id).topik]);
-      assert.deepEqual(urut, [].concat(Array(40).fill('kode-etik'), Array(12).fill('standar-profesi'), Array(20).fill('pmk-55')));
+      assert.deepEqual(polos(urut), [].concat(Array(40).fill('kode-etik'), Array(12).fill('standar-profesi'), Array(20).fill('pmk-55')));
       assert.deepEqual(polos(a.upkp), { ukuran: 100, bagian: [{ jalur: 'kode-etik', judul: 'Kode Etik', n: 40, butuh: 40 }, { jalur: 'standar-profesi', judul: 'Standar Profesi', n: 12, butuh: 40 }, { jalur: 'pmk-55', judul: 'PMK 55 Tahun 2026', n: 20, butuh: 20 }] });
       assert.equal(a.menit, 86); assert.deepEqual(polos(a.perKel), { E: 72 });
       assert.equal(M.labelSim(a), 'UPKP penuh');
@@ -213,7 +213,7 @@ describe('v10.4.0 Simulasi format UPKP', () => {
     const M = buat(BANK).simulasiTim._murni;
     assert.equal(M.labelSim({ format: 'UKP', tingkat: 'C' }), 'UKP Tingkat C');
     assert.equal(M.labelSim({ format: 'UKP', tingkat: 'B', terbagi: 2 }), 'UKP Tingkat B (bagian 2)');
-    assert.equal(M.labelSim({ format: 'USKP', kode: 'A1' }), 'Kelompok A1 · 40 soal');
+    assert.equal(M.labelSim({ format: 'USKP', kode: 'A1' }), 'Kelompok A1 \u00b7 40 soal');
     assert.equal(M.labelSim({ format: 'kustom', kode: 'E', tingkat: 'C' }), 'Kustom E');
     assert.equal(M.labelSim({ format: 'UPKP' }), 'UPKP penuh', 'rekaman UPKP tanpa rincian tetap berlabel');
     assert.equal(M.skorBagian({ format: 'UKP', soalIds: ['A1-001'], jawaban: {} }), null);
@@ -285,7 +285,7 @@ describe('v10.4.0 rute, halaman, aset, dan gaya', () => {
     }
   });
   it('halaman Fokus: judul baru, bagian Ujian Profesi di atas bagian UKP C, kartu simulasi, tombol cheat sheet bersyarat', () => {
-    for (const t of ["const JUDUL_HALAMAN = 'Fokus ujian';", "judul: 'Ujian Profesi (UPKP)'", "judul: 'Fokus UKP C'", "'Simulasi UPKP'", "'Mulai simulasi'", "'Fokus belajar saya'", "adaContekan(j.id) ? UKP.link(", "'Lama ujian resmi belum diketahui.'"]) assert.ok(vf.includes(t), t);
+    for (const t of ["const JUDUL_HALAMAN = 'Fokus ujian';", "judul: 'Ujian Profesi (UPKP)'", "judul: 'Fokus UKP C'", "'Simulasi UPKP'", "'Mulai simulasi'", "'Fokus belajar saya'", "adaContekan(j.id) ? UKP.link(", "Lama ujian resmi belum diketahui.'"]) assert.ok(vf.includes(t), t);
     assert.ok(vf.indexOf("judul: 'Ujian Profesi (UPKP)'") < vf.indexOf("judul: 'Fokus UKP C'"), 'urutan bagian');
     assert.ok(app.includes("['fokus', 'Fokus ujian', 'flag', ['contekan']]"));
   });
@@ -307,6 +307,6 @@ describe('v10.4.0 rute, halaman, aset, dan gaya', () => {
   });
   it('berkas baru tanpa tanda pisah panjang dan tanda panah', () => {
     assert.doesNotMatch(vf, TERLARANG);
-    assert.doesNotMatch(baca('test/v1040-profesi.test.js'), /[—–]|[←-⇿]/);
+    assert.doesNotMatch(baca('test/v1040-profesi.test.js'), /[\u2014\u2013]|[\u2190-\u21ff]/);
   });
 });
