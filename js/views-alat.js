@@ -1376,9 +1376,9 @@
     const banner = h('div', { class: 'banner', 'data-tone': 'info' }, 'Modul ini tidak diujikan di UKP. Kode etik dan standar profesi diuji pada ujian profesi asosiasi (wajib digelar paling lambat 31 Desember 2026). Alur izin: SKK → ujian profesi → izin praktik → PPL tahunan.');
     const slot = page.querySelector(':scope > .kel-slot');
     if (slot) slot.replaceWith(banner); else page.insertBefore(banner, page.children[1] || null);
-    // v10.4.0: tautan ke halaman Fokus (Simulasi UPKP dan latihan per bagian), tepat di bawah kop halaman
+    // v10.4.0: tautan ke halaman Fokus (Simulasi UPKP dan latihan per bagian), tepat di bawah banner
     const ajakP = typeof UKP.c.ajakProfesi === 'function' ? UKP.c.ajakProfesi() : null;
-    if (ajakP) { ajakP.classList.add('profesi-ajak'); const kop = page.querySelector(':scope > .kop, :scope > header'); if (kop && kop.nextSibling) page.insertBefore(ajakP, kop.nextSibling); else page.appendChild(ajakP); }
+    if (ajakP) { ajakP.classList.add('profesi-ajak'); banner.after(ajakP); }
     return page;
   };
 

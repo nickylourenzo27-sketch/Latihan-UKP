@@ -6921,11 +6921,10 @@ main .soal.soal-v10 .opsi kbd { margin-top: calc((var(--v10-tb-baca) - 28px) / 2
 .fokus-kartu .fokus-jumlah button { min-width: 56px; padding-inline: var(--v10-j-3); }
 .upkp-skor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v10-j-2); margin: 0; }
 .upkp-skor > div { min-width: 0; padding: var(--v10-j-2) var(--v10-j-3); border: var(--v10-tebal-rambut) solid var(--v10-garis); border-radius: var(--v10-r-kartu); }
-.upkp-skor dt { font-size: var(--v10-t-label-kecil); line-height: var(--v10-tb-label-kecil); font-weight: 600; color: var(--v10-redup); overflow-wrap: anywhere; }
-.upkp-skor dd { margin: 0; font-size: var(--v10-t-label); line-height: var(--v10-tb-vonis); color: var(--v10-redup); font-variant-numeric: tabular-nums; }
+.upkp-skor dt { font-size: var(--v10-t-label-kecil); line-height: var(--v10-tb-label-kecil); font-weight: 600; color: var(--v10-redup); }
+.upkp-skor dd { margin: 0; font-size: var(--v10-t-label); line-height: var(--v10-tb-vonis); color: var(--v10-redup); }
 .upkp-skor dd strong { font-family: var(--v10-huruf-merek); font-size: var(--v10-t-vonis); color: var(--v10-teks); }
-.upkp-bagian .baris-skor .kode { min-width: 5ch; white-space: nowrap; }
-.fokus-kartu h3.fokus-judul { white-space: normal; overflow: visible; }
+.fokus-kartu h3.fokus-judul { white-space: normal; }
 .fokus-utama .seg button { min-width: 128px; }
 /* v10 lain: selesai */
 /* ===== v10 langkah tegas: selesai ===== */

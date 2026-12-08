@@ -223,7 +223,7 @@ describe('v10.4.0 Simulasi format UPKP', () => {
   });
   it('layar mulai dan layar hasil memuat teks yang dijanjikan', () => {
     const sim = baca('js/views-simulasi.js');
-    for (const t of ["label: 'Ujian profesi'", "'Lama ujian resmi belum diketahui. Waktu bawaan '", "'Bank soal belum cukup. Simulasi ini berisi '", "'#sim-m', '#sim-m-to', '#sim-m-upkp'", "judul: 'Per bagian'", "class: 'upkp-skor'", "'Batas lulus resmi Ujian Profesi belum diketahui. Angka 60 di sini hanya patokan.'", "params: { fokus: lemahB.jalur, n: 10, mulai: true }", "sectBagian || sectKel", "setengah: params.ukuran === 'setengah'", ": utamaProfesi ? 'UPKP' : 'UKP'"]) assert.ok(sim.includes(t), t);
+    for (const t of ["label: 'Ujian profesi'", "'Lama ujian resmi belum diketahui. Waktu bawaan '", "'Bank soal belum cukup. Simulasi ini berisi '", "kartu.querySelector('#sim-m-upkp')", "judul: 'Per bagian'", "class: 'upkp-skor'", "'Batas lulus resmi Ujian Profesi belum diketahui. Angka 60 di sini hanya patokan.'", "params: { fokus: lemahB.jalur, n: 10, mulai: true }", "sectBagian || sectKel", "setengah: params.ukuran === 'setengah'", ": utamaProfesi ? 'UPKP' : 'UKP'"]) assert.ok(sim.includes(t), t);
   });
 });
 

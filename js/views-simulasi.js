@@ -419,7 +419,7 @@
     // v9.5.2: "Tanpa batas waktu" hanya berlaku untuk simulasi sendiri. Ujian tim selalu berwaktu (mulaiTim menyetel tanpaWaktu = false),
     // jadi ringkasan tidak menulis "tanpa batas waktu" saat sakelar ujian tim menyala, dan isian Menit disembunyikan saat tidak dipakai.
     const tanpaAktif = () => !!cfg.tanpaWaktu && !(cfg.tim && UT);
-    function terapkanTanpa() { const t = tanpaAktif(); ['#sim-m', '#sim-m-to', '#sim-m-upkp'].forEach(sel => { const inp = kartu.querySelector(sel); const f = inp && inp.closest ? inp.closest('.field') : null; if (f) f.hidden = t; }); page.querySelectorAll('.aturan-jam').forEach(li => { li.hidden = t; }); }
+    function terapkanTanpa() { const t = tanpaAktif(); ['#sim-m', '#sim-m-to'].forEach(sel => { const inp = kartu.querySelector(sel); const f = inp && inp.closest ? inp.closest('.field') : null; if (f) f.hidden = t; }); { const inp = kartu.querySelector('#sim-m-upkp'); const f = inp && inp.closest ? inp.closest('.field') : null; if (f) f.hidden = t; } page.querySelectorAll('.aturan-jam').forEach(li => { li.hidden = t; }); }
     function gambarRingkas() {
       const [m, n] = perkiraan();
       const profesi = cfg.format === 'UPKP';  // v10.4.0: batas lulus Ujian Profesi belum diketahui, angka 60 hanya patokan
@@ -846,8 +846,8 @@
     // v10.4.0 Ujian Profesi: "Per bagian" menggantikan "Per kelompok" (semua soalnya satu kelompok, E), dalam urutan ujian
     const sectBagian = bagianU.length ? sect({ id: 'hasil-bagian-j', judul: 'Per bagian', meta: 'urutan ujian · patokan 60',
       aksi: UKP.c.salin(() => 'Hasil ' + labelSim(r) + ' (' + fmtSkor(r.skor) + ')\n' + bagianU.map(b => b.judul + '\t' + b.benar + '/' + b.total + '\t' + pctB(b) + '%').join('\n'), { ikonSaja: true, label: 'Salin skor per bagian', pesan: 'Skor per bagian disalin.', kelas: 'icon-btn sm salin-kop' }),
-      isi: h('ul', { class: 'daftar-skor upkp-bagian' }, bagianU.map(b => barisSkorLokal({ kode: b.benar + '/' + b.total, judul: b.judul, nilai: b.dijawab ? pctB(b) : null, nadaAngka: b.dijawab && pctB(b) < 60 ? 'attn' : null, labelBar: b.dijawab ? pctB(b) + ' dari 100, patokan 60' : 'tidak dijawab',
-        meta: (b.dijawab ? b.dijawab + ' dari ' + b.total + ' dijawab' : b.total + ' soal tidak dijawab') + (waktuKel ? ' · di soal ' + teksMenit(b.detik / 60) + ' mnt' : ''),
+      isi: h('ul', { class: 'daftar-skor upkp-bagian' }, bagianU.map((b, i) => barisSkorLokal({ kode: String(i + 1), judul: b.judul, nilai: b.dijawab ? pctB(b) : null, nadaAngka: b.dijawab && pctB(b) < 60 ? 'attn' : null, labelBar: b.dijawab ? pctB(b) + ' dari 100, patokan 60' : 'tidak dijawab',
+        meta: (b.dijawab ? b.benar + ' dari ' + b.total + ' benar' + (b.dijawab < b.total ? ' · ' + (b.total - b.dijawab) + ' tidak dijawab' : '') : b.total + ' soal tidak dijawab') + (waktuKel ? ' · di soal ' + teksMenit(b.detik / 60) + ' mnt' : ''),
         label: b.judul + ': ' + b.benar + ' dari ' + b.total + ' benar. Latih 10 soal.', view: 'latih', params: { fokus: b.jalur, n: 10, mulai: true } }))) }) : null;
     if (sectBagian) { sectBagian.classList.add('hasil-kel'); const b = sectBagian.querySelector('.salin-kop'); if (b) b.style.marginLeft = 'auto'; }
     // ≥ 1280: skor | langkah dan per topik | per kelompok berdampingan (6 | 6; tanpa per topik 7 | 5) agar halaman hasil ≤ 1.300 px; < 1280 bertumpuk

@@ -194,8 +194,9 @@ describe('v10.3.0 rute, menu, dan jalan masuk', () => {
     assert.deepEqual(JSON.parse(JSON.stringify(UKP.ruteDariHash('#contekan/intl'))), { view: 'contekan', params: { jalur: 'intl' } });
     assert.deepEqual(JSON.parse(JSON.stringify(UKP.ruteDariHash('#fokus'))), { view: 'fokus', params: {} });
   });
-  it('menu Lainnya memuat Fokus UKP C; keduanya rute anak (tombol Kembali tampil)', () => {
-    assert.ok(app.includes("['fokus', 'Fokus UKP C', 'flag', ['contekan']]"));
+  // v10.4.0: nama menu menjadi Fokus ujian (halamannya kini memuat Ujian Profesi dan UKP C)
+  it('menu Lainnya memuat Fokus ujian; keduanya rute anak (tombol Kembali tampil)', () => {
+    assert.ok(app.includes("['fokus', 'Fokus ujian', 'flag', ['contekan']]"));
     const puncak = app.match(/const PUNCAK = new Set\(\[([^\]]*)\]\)/)[1];
     assert.ok(!/'fokus'|'contekan'/.test(puncak));
   });
