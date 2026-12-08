@@ -2052,10 +2052,46 @@
     return baru;
   };
   // ================= v10.3.0: FOKUS UKP C (jalur BUT dan Pajak Internasional) =================
+  // v10.4.0: ditambah jalur Ujian Profesi (Kode Etik, Standar Profesi, PMK 55 Tahun 2026) dari js/data/fokus-profesi.js. Soal modul E
+  // ikut terambil karena FK.soal memakai K.soalTopik tanpa saringan tingkat (modul E tidak masuk kelompok tingkat mana pun).
   // Data jalur ada di js/data/fokus-c.js (UKP.fokusC). Semua fungsi di sini murni terhadap masukannya (riwayat jawaban dan pengacak
   // boleh disuntikkan), jadi bisa diuji di Node. Dipakai halaman Fokus, cheat sheet, dan saringan fokus di Latih.
   const FK = L.fokus = {};
-  FK.semua = function () { const F = UKP.fokusC; return F && Array.isArray(F.jalur) ? F.jalur.filter(j => j && typeof j.id === 'string' && Array.isArray(j.topik)) : []; };
+  // v10.4.0: jalur datang dari dua berkas, UKP.fokusC (kelompok 'c') dan UKP.fokusProfesi (kelompok 'profesi', js/data/fokus-profesi.js).
+  // FK.daftar(kelompok) = jalur satu kelompok; FK.semua() = gabungan (UKP C dulu); id ganda antarberkas: yang pertama dipakai
+  const SUMBER_FK = [['c', () => UKP.fokusC], ['profesi', () => UKP.fokusProfesi]];
+  const jalurSah = F => F && Array.isArray(F.jalur) ? F.jalur.filter(j => j && typeof j.id === 'string' && j.id && Array.isArray(j.topik)) : [];
+  FK.daftar = function (kelompok) { const e = SUMBER_FK.find(x => x[0] === kelompok); return e ? jalurSah(e[1]()).filter(j => FK.kelompok(j.id) === kelompok) : []; };
+  FK.semua = function () { const out = []; const ada = new Set(); SUMBER_FK.forEach(e => jalurSah(e[1]()).forEach(j => { if (!ada.has(j.id)) { ada.add(j.id); out.push(j); } })); return out; };
+  // kelompok satu jalur: 'c' | 'profesi' | null
+  FK.kelompok = function (id) { if (typeof id !== 'string' || !id) return null; for (const e of SUMBER_FK) if (jalurSah(e[1]()).some(j => j.id === id)) return e[0]; return null; };
+  // jalur punya isi lembar contekan (tombol cheat sheet hanya tampil bila ada)
+  FK.adaContekan = function (id) { const j = FK.jalur(id); return !!(j && Array.isArray(j.bagian) && j.bagian.some(b => b && typeof b.jenis === 'string')); };
+  // Ujian Profesi: { id, nama, n, menit, komposisi: [{ jalur, judul, n }] } atau null. Komposisi hanya memuat jalur profesi yang dikenal
+  FK.ujian = function () {
+    const F = UKP.fokusProfesi; const u = F && F.ujian; if (!u || !Array.isArray(u.komposisi)) return null;
+    const komposisi = u.komposisi.map(k => { const j = k && FK.kelompok(k.jalur) === 'profesi' ? FK.jalur(k.jalur) : null; const n = Math.floor(Number(k && k.n)); return j && n > 0 ? { jalur: j.id, judul: j.judul, n } : null; }).filter(Boolean);
+    if (!komposisi.length) return null;
+    const n = komposisi.reduce((a, k) => a + k.n, 0);
+    return { id: String(u.id || 'UPKP'), nama: String(u.nama || 'Ujian Profesi'), n, menit: Number(u.menit) > 0 ? Math.round(Number(u.menit)) : Math.round(n * 1.2), komposisi };
+  };
+  // rencana simulasi Ujian Profesi. ukuran = jumlah soal ujian (bawaan ujian penuh; setengah = separuh tiap bagian, dibulatkan).
+  // Per bagian: butuh (menurut komposisi), ada (keluarga soal di bank yang belum dipakai bagian sebelumnya), n = min(butuh, ada).
+  // menit sebanding dengan jumlah soal sebenarnya (ujian penuh 100 soal = ujian.menit). Murni: tidak mengacak dan tidak menyimpan
+  FK.rencanaUjian = function (ukuran) {
+    const u = FK.ujian(); if (!u) return null;
+    const penuh = !(Number(ukuran) > 0) || Number(ukuran) >= u.n; const faktor = penuh ? 1 : Number(ukuran) / u.n;
+    const akar = new Set(); let total = 0, butuhTotal = 0;
+    const bagian = u.komposisi.map(k => {
+      const butuh = Math.max(1, Math.round(k.n * faktor)); const milik = new Set();
+      FK.soal(k.jalur).forEach(x => { const a = K.akar(x) || x.id; if (!akar.has(a)) milik.add(a); });
+      milik.forEach(a => akar.add(a));
+      const n = Math.min(butuh, milik.size); total += n; butuhTotal += butuh;
+      return { jalur: k.jalur, judul: k.judul, butuh, ada: milik.size, n };
+    });
+    const perSoal = u.menit / u.n;
+    return { id: u.id, nama: u.nama, ukuran: butuhTotal, penuh, bagian, total, butuhTotal, kurang: total < butuhTotal, menitPenuh: Math.max(1, Math.round(butuhTotal * perSoal)), menit: Math.max(1, Math.round(total * perSoal)) };
+  };
   FK.jalur = function (id) { return typeof id === 'string' && id ? FK.semua().find(j => j.id === id) || null : null; };
   FK.label = function (id) { const j = FK.jalur(id); return j ? 'Fokus: ' + j.judul : ''; };
   // semua soal topik jalur, lintas tingkat (jalur ini bisa dibuka profil tingkat mana pun), tanpa id ganda

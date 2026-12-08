@@ -48,7 +48,6 @@
       }
     ]
   };
+  if (typeof UKP !== 'undefined') UKP.fokusProfesi = F;
   if (typeof module !== 'undefined' && module.exports) module.exports = F;
-  var akar = typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null);
-  if (akar && akar.UKP) akar.UKP.fokusProfesi = F;
 })();

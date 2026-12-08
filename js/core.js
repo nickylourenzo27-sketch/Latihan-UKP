@@ -267,7 +267,7 @@
   const KEY = 'ukp.v1';
   const DEFAULT = () => ({
     profil: { tingkat: 'A', status: 'baru', tanggalUjian: null, menitHariKerja: 15, menitAkhirPekan: 30, latar: 'non', perangkat: 'tahu', onboardingSelesai: false, dibuat: UKP.util.hariIni() },
-    pengaturan: { tema: 'system', kurangiGerak: false, sorotKualifikasi: true, tutorAktif: true, tts: true, teksBesar: false, ukuranSoal: 'sedang', pintasan: true, jamPengingat: '19:30', icsSeq: 0, icsUbah: null, icsMulai: null },
+    pengaturan: { tema: 'system', kurangiGerak: false, sorotKualifikasi: true, tutorAktif: true, tts: true, teksBesar: false, ukuranSoal: 'sedang', fokusUtama: 'ukp', pintasan: true, jamPengingat: '19:30', icsSeq: 0, icsUbah: null, icsMulai: null },
     jawaban: [], topikDibaca: {}, cekSelesai: {}, kartu: {}, kartuOtomatis: [], sesi: [], hadir: {}, simulasi: [], simulasiAktif: null,
     tutorKuota: { tgl: '', n: 0 }, lencana: {}, tugasRencana: {}, cekPerangkat: {}, bannerTutup: {}, angkaDilihat: {}, sesiAktif: null, kesanUjian: '',
     kasusProgres: {}, eksporTerakhir: null, pengingatEksporTerakhir: null,
@@ -334,6 +334,7 @@
     if (p.tanggalUjian != null && !(typeof p.tanggalUjian === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.tanggalUjian))) p.tanggalUjian = null;
     if (!['system', 'light', 'dark'].includes(g.tema)) g.tema = 'system';
     if (!['kecil', 'sedang', 'besar'].includes(g.ukuranSoal)) g.ukuranSoal = 'sedang';   // v10.3.1 ukuran teks soal
+    if (!['ukp', 'profesi'].includes(g.fokusUtama)) g.fokusUtama = 'ukp';   // v10.4.0 fokus belajar: UKP atau Ujian Profesi
     const a = o.simulasiAktif;
     if (a !== null) { if (isObj(a) && Array.isArray(a.soalIds) && isObj(a.jawaban)) { if (!Array.isArray(a.ragu)) a.ragu = []; if (!isObj(a.detik)) a.detik = {}; } else o.simulasiAktif = null; }
     if (o.sesiAktif !== null && !(isObj(o.sesiAktif) && Array.isArray(o.sesiAktif.blok))) o.sesiAktif = null;
@@ -546,6 +547,14 @@
         m.setAttribute('content', WARNA[p.tema === 'light' || p.tema === 'dark' ? p.tema : asal]);
       });
     } catch (e) {}
+  };
+  // ---------- v10.4.0: fokus belajar ----------
+  // UKP.fokusUtama.baca(): 'ukp' | 'profesi'; .atur(v) menyimpan di pengaturan.fokusUtama. 'profesi' mengganti ajakan Fokus UKP C di
+  // Beranda dan halaman Latih dengan ajakan Fokus Ujian Profesi (untuk semua tingkat); 'ukp' (bawaan) tidak mengubah apa pun
+  UKP.fokusUtama = {
+    DAFTAR: [['ukp', 'UKP'], ['profesi', 'Ujian profesi']],
+    baca() { try { return load().pengaturan.fokusUtama === 'profesi' ? 'profesi' : 'ukp'; } catch (e) { return 'ukp'; } },
+    atur(v) { v = v === 'profesi' ? 'profesi' : 'ukp'; try { load().pengaturan.fokusUtama = v; save(); } catch (e) {} return v; },
   };
   // ---------- v10.3.1: ukuran teks soal ----------
   // UKP.ukuranSoal.baca(): 'kecil' | 'sedang' | 'besar'; .atur(v) menyimpan di pengaturan.ukuranSoal dan langsung menerapkannya lewat

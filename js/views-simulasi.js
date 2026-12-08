@@ -37,7 +37,7 @@
   const ambilUnit = (pool, n, akar) => L && typeof L.ambilBank === 'function' ? L.ambilBank(pool, n, akar) : U.ambil(pool, n);
   function susunAttempt(cfg) {
     const s = UKP.store.get(); const tingkat = cfg.tingkat || s.profil.tingkat; const fmt = formatUjian();
-    let soal = [], menit, perKel = {}, bagianTO = null;
+    let soal = [], menit, perKel = {}, bagianTO = null, upkp = null;
     const akar = new Set();  // v9.5 akar keluarga yang sudah terpilih (paket try out tetap apa adanya)
     if (cfg.format === 'USKP') {
       const pool = poolKode(cfg.kode, tingkat); const n = Math.min(40, pool.length);
@@ -64,13 +64,39 @@
       const dari = U.clamp(Math.round(Number(cfg.dari) || 1), 1, Math.max(1, semua.length)); const sampai = U.clamp(Math.round(Number(cfg.sampai) || semua.length), dari, Math.max(dari, semua.length));
       soal = semua.slice(dari - 1, sampai); bagianTO = dari > 1 || sampai < semua.length ? (cfg.namaBagian ? String(cfg.namaBagian) : dari + '–' + sampai) : null;
       menit = cfg.menit || (bagianTO ? menitTempo(soal.length, (p && p.tingkat) || tingkat) : p ? waktuPaket(p, tingkat).menit : null) || Math.max(5, Math.round(soal.length * 2.1)); soal.forEach(x => { perKel[x.kode] = (perKel[x.kode] || 0) + 1; });
+    } else if (cfg.format === 'UPKP') {
+      // v10.4.0 Ujian Profesi: soal acak per bagian menurut komposisi (L.fokus.rencanaUjian), dari topik jalur bagian itu, satu keluarga
+      // satu soal di seluruh ujian. Bank yang kurang: semua soal yang ada diambil. Urutan: per bagian, tidak dicampur.
+      // Waktu bawaan sebanding dengan jumlah soal sebenarnya (ujian penuh 100 soal = 120 menit, angka perkiraan)
+      const FKu = L && L.fokus; const rc = FKu && typeof FKu.rencanaUjian === 'function' ? FKu.rencanaUjian(cfg.ukuran) : null;
+      upkp = { ukuran: rc ? rc.ukuran : 0, bagian: [] };
+      (rc ? rc.bagian : []).forEach(b => {
+        const ambil = kelompokkanVignette(U.acak(ambilUnit(FKu.soal(b.jalur), b.butuh, akar))); if (!ambil.length) return;
+        upkp.bagian.push({ jalur: b.jalur, judul: b.judul, n: ambil.length, butuh: b.butuh }); soal = soal.concat(ambil);
+      });
+      const uj = rc ? FKu.ujian() : null;
+      menit = cfg.menit || Math.max(1, Math.round(soal.length * (uj ? uj.menit / uj.n : 1.2))); soal.forEach(x => { perKel[x.kode] = (perKel[x.kode] || 0) + 1; });
     } else { // kustom
       const pool = cfg.kode ? poolKode(cfg.kode, tingkat) : K.semuaSoal(tingkat); soal = ambilUnit(pool, Math.min(cfg.jumlah || 20, pool.length), akar); menit = cfg.menit || Math.round(soal.length * 2.5); soal.forEach(x => { perKel[x.kode] = (perKel[x.kode] || 0) + 1; });
     }
-    const urut = cfg.format === 'UKP' ? kelompokkanVignette(soal) : cfg.format === 'tryout' ? soal : kelompokkanVignette(U.acak(soal));
+    const urut = cfg.format === 'UKP' ? kelompokkanVignette(soal) : cfg.format === 'tryout' || cfg.format === 'UPKP' ? soal : kelompokkanVignette(U.acak(soal));
     // UKP komprehensif tidak punya kode kelompok (label "UKP Tingkat A", bukan "UKP A1")
-    return { id: U.id('sim'), format: cfg.format, tingkat, kode: cfg.format === 'UKP' ? null : (cfg.kode || null), menit, tanpaWaktu: !!cfg.tanpaWaktu, soalIds: urut.map(x => x.id), jawaban: {}, ragu: [], detik: {}, mulai: Date.now(), akhir: Date.now() + menit * 60000, posisi: 0, perKel, selesai: null, terbagi: cfg.format === 'UKP' && cfg.terbagi ? (cfg.bagian || 1) : null, bagian: bagianTO };
+    const a = { id: U.id('sim'), format: cfg.format, tingkat, kode: cfg.format === 'UKP' || cfg.format === 'UPKP' ? null : (cfg.kode || null), menit, tanpaWaktu: !!cfg.tanpaWaktu, soalIds: urut.map(x => x.id), jawaban: {}, ragu: [], detik: {}, mulai: Date.now(), akhir: Date.now() + menit * 60000, posisi: 0, perKel, selesai: null, terbagi: cfg.format === 'UKP' && cfg.terbagi ? (cfg.bagian || 1) : null, bagian: bagianTO };
+    if (upkp) a.upkp = upkp;
+    return a;
   }
+  // v10.4.0 skor per bagian Ujian Profesi. r = percobaan atau rekaman berisi upkp.bagian (jumlah soal per bagian, berurutan di soalIds).
+  // Hasil: [{ jalur, judul, benar, total, dijawab, detik }] atau null bila bukan simulasi Ujian Profesi
+  function skorBagian(r) {
+    const bg = r && r.upkp && Array.isArray(r.upkp.bagian) ? r.upkp.bagian : null; if (!bg || !Array.isArray(r.soalIds)) return null;
+    let i = 0; const jawaban = r.jawaban || {}; const detik = r.detik || {};
+    return bg.map(b => {
+      const ids = r.soalIds.slice(i, i + (Number(b.n) || 0)); i += ids.length; let benar = 0, dijawab = 0, dtk = 0;
+      ids.forEach(id => { const so = K.soal(id); const jw = jawaban[id]; if (jw) dijawab++; if (so && jw === so.kunci) benar++; dtk += detik[id] || 0; });
+      return { jalur: String(b.jalur || ''), judul: String(b.judul || b.jalur || ''), benar, total: ids.length, dijawab, detik: dtk };
+    });
+  }
+  const NAMA_UPKP = 'Ujian Profesi (UPKP)';
   // v8.1 tempo ujian sungguhan: menit untuk n soal = round(n × L.tempoUjian(tingkat) / 60) (B: 40 soal → 84 mnt)
   function menitTempo(n, tingkat) { const d = L && typeof L.tempoUjian === 'function' ? L.tempoUjian(tingkat) : 126; return Math.max(1, Math.round(n * d / 60)); }
   // potongan 40 soal paket try out: Semua · 1–40 · 41–80 · 81–100 (hanya bila paket > 40 soal)
@@ -97,6 +123,7 @@
   function labelSim(x) {
     if (x.format === 'tim') return 'Ujian tim · ' + ((x.tim && x.tim.judul) || 'tanpa judul');
     if (x.format === 'UKP') return 'UKP Tingkat ' + x.tingkat + (x.terbagi ? ' (bagian ' + x.terbagi + ')' : '');
+    if (x.format === 'UPKP') { const uj = L && L.fokus && L.fokus.ujian ? L.fokus.ujian() : null; return 'UPKP ' + (x.upkp && uj && x.upkp.ukuran < uj.n ? 'setengah' : 'penuh'); }  // v10.4.0
     if (x.format === 'USKP') return 'Kelompok ' + (x.kode || '') + ' · 40 soal'; // format internal 'USKP' tetap (data lama)
     if (x.format === 'tryout') { if (!x.bagian) return labelSet(x.kode); const d = paketSet(x.kode); const lbl = d ? d.label : 'Paket ' + (x.kode || ''); const potNo = /^\d+–\d+$/.test(String(x.bagian));
       // v9.7.0 bagian bernama (mata uji): label tanpa akhiran " per mata uji" agar judul ujian tim muat 60 huruf (teksPendek di buatKode)
@@ -111,6 +138,8 @@
     const total = a.soalIds.length; const skor = total ? Math.round(benar / total * 1000) / 10 : 0;
     const rekam = { id: a.id, format: a.format, tingkat: a.tingkat, kode: a.format === 'UKP' ? null : a.kode, mulai: a.mulai, selesai: Date.now(), skor, benar, total, perKel, detikKel, jawaban: a.jawaban, ragu: a.ragu, soalIds: a.soalIds, detik: a.detik, menit: a.menit, terbagi: a.terbagi, otomatis: !!otomatis, tanpaWaktu: a.tanpaWaktu };
     if (a.bagian) rekam.bagian = a.bagian;
+    // v10.4.0 Ujian Profesi: susunan bagian dan skor per bagian ikut disimpan (tetap terbaca walau peta topik jalur berubah nanti)
+    if (a.upkp) { rekam.upkp = a.upkp; rekam.perBagian = skorBagian(a); }
     // v8.1 percobaan ujian tim: field tim ikut ke rekaman; detik terpakai untuk kode jawaban. Pemimpin yang mengerjakan bagiannya
     // di perangkat ini (ujian tim aktif ber-id sama) langsung terkumpul ke s.ujianTim sebagai sumber 'sendiri'
     if (a.tim) {
@@ -245,7 +274,7 @@
       h('p', { class: 'meta' }, 'Skor Anda sudah dihitung di perangkat ini; pemimpin menggabungkan hasil tim.'));
   }
   UKP.simulasiTim = { mulai: mulaiPercobaanTim, tokenDari, kartuKirim: kartuKirimTim, teksKirim: teksKirimWA, menitTempo };
-  UKP.simulasiTim._murni = { susunAttempt, nilaiDanRekam, waktuPaket, potonganTO, potonganPaket, labelSim, pilihPotongan, runPaket, judulPotongan, teksPaket, teksBannerPaket };  // v9.5: untuk uji perilaku (test/v950.test.js); v9.5.5 + waktuPaket, potonganTO, labelSim
+  UKP.simulasiTim._murni = { skorBagian, susunAttempt, nilaiDanRekam, waktuPaket, potonganTO, potonganPaket, labelSim, pilihPotongan, runPaket, judulPotongan, teksPaket, teksBannerPaket };  // v9.5: untuk uji perilaku (test/v950.test.js); v9.5.5 + waktuPaket, potonganTO, labelSim
 
   // ================= PRA-UJIAN =================
   const fmtSkor = x => UKP.fmt.angka(x, x % 1 ? 1 : 0);
@@ -288,13 +317,21 @@
     const paket = K.daftarSet ? K.daftarSet() : [];
     // v9.5.5 paket bawaan: paket pertama bertingkat sama dengan target (K.setBawaan), selain itu paket pertama
     const setBawaan = () => { const b = K.setBawaan ? K.setBawaan(tingkat) : (paket.find(p => p.tingkat === tingkat) || paket[0]); return b ? b.set : null; };
-    const cfg = { format: ['UKP', 'USKP', 'kustom'].concat(paket.length ? ['tryout'] : []).includes(params.format) ? params.format : 'UKP', kodeUSKP: params.kode && UKP.modul[params.kode] ? params.kode : kelT[0], kodeKustom: params.format === 'kustom' && params.kode ? params.kode : '', jumlah: 20, menitKustom: 50, tanpaWaktu: false, terbagi: false, bagian: 1, set: params.format === 'tryout' && paket.some(p => p.set === params.kode) ? params.kode : setBawaan(), menitTO: null,
+    // v10.4.0 Ujian Profesi (format 'UPKP'): tampil bila bank jalur profesi punya soal. Setelan "Fokus belajar saya" = Ujian profesi
+    // menjadikannya format bawaan dan pilihan pertama. rcUPKP() = rencana menurut ukuran terpilih (penuh atau setengah)
+    const FKs = L && L.fokus; const ujUPKP = FKs && typeof FKs.ujian === 'function' ? FKs.ujian() : null;
+    const rencanaUPKP = uk => (ujUPKP && typeof FKs.rencanaUjian === 'function' ? FKs.rencanaUjian(uk) : null) || { ukuran: 0, bagian: [], total: 0, butuhTotal: 0, kurang: false, menit: 0, menitPenuh: 0, penuh: true };
+    const adaUPKP = rencanaUPKP().total > 0;
+    const utamaProfesi = adaUPKP && !!UKP.fokusUtama && UKP.fokusUtama.baca() === 'profesi';
+    const cfg = { format: ['UKP', 'USKP', 'kustom'].concat(paket.length ? ['tryout'] : [], adaUPKP ? ['UPKP'] : []).includes(params.format) ? params.format : utamaProfesi ? 'UPKP' : 'UKP', setengah: params.ukuran === 'setengah', menitUPKP: null, kodeUSKP: params.kode && UKP.modul[params.kode] ? params.kode : kelT[0], kodeKustom: params.format === 'kustom' && params.kode ? params.kode : '', jumlah: 20, menitKustom: 50, tanpaWaktu: false, terbagi: false, bagian: 1, set: params.format === 'tryout' && paket.some(p => p.set === params.kode) ? params.kode : setBawaan(), menitTO: null,
       bagianTO: typeof params.bagian === 'string' ? params.bagian : 'semua', tim: !!params.tim || !!params.room, cara: params.cara === 'perangkat' || params.room || (params.cara !== 'papan' && pemanduRoom()) ? 'perangkat' : 'papan' };
     const paketAktif = () => paket.find(p => p.set === cfg.set) || paket.find(p => p.set === setBawaan()) || paket[0] || null;
     // v8.1 bagian paket (Semua · 1–40 · 41–80 · 81–100): potongan terpilih, menit bawaan = n × tempo ujian tingkat paket
     const potAktif = () => pilihPotongan(paketAktif(), cfg.bagianTO);
     const menitTO = () => { const p = paketAktif(); const b = potAktif(); if (cfg.menitTO) return cfg.menitTO; if (p && b.nilai !== 'semua') return menitTempo(b.sampai - b.dari + 1, p.tingkat || tingkat); return p ? waktuPaket(p, tingkat).menit : 210; };
     const maksMenitTO = () => { const p = paketAktif(); return Math.max(300, p ? waktuPaket(p, tingkat).menit : 0); };
+    const rcUPKP = () => rencanaUPKP(cfg.setengah && ujUPKP ? ujUPKP.n / 2 : null);
+    const menitUPKP = () => cfg.menitUPKP || rcUPKP().menit || 1;
     const kartu = h('section', { class: 'card form-sim', 'aria-labelledby': 'sim-form-j' });
     const ringkas = h('aside', { class: 'card ringkas ringkas-sim', 'aria-labelledby': 'sim-ringkas-j' });
     const opsiKel = (k, pilih, denganMenit) => h('option', { value: k, selected: k === pilih ? true : null }, k + ' · ' + K.namaKelompok(k) + (denganMenit ? ' · ' + ((UKP.modul[k].meta.durasiUSKP) || 90) + ' mnt' : '') + (kelT.includes(k) ? '' : ' (di luar target)'));
@@ -303,10 +340,12 @@
     function perkiraan() {
       if (cfg.format === 'UKP') { const f = fmt.UKP[tingkat] || {}; const m = cfg.terbagi ? Math.round((f.menit || 180) / 2) : (f.menit || 180); const n = cfg.terbagi ? Math.ceil((f.soalPerkiraan || 60) / 2) : (f.soalPerkiraan || 60); return [m, '±' + n, 'UKP komprehensif ' + tingkat + (cfg.terbagi ? ' · bagian ' + cfg.bagian : '')]; }
       if (cfg.format === 'USKP') return [(UKP.modul[cfg.kodeUSKP] && UKP.modul[cfg.kodeUSKP].meta.durasiUSKP) || 90, '40', 'Per kelompok ' + cfg.kodeUSKP];
+      if (cfg.format === 'UPKP') return [menitUPKP(), String(rcUPKP().total), NAMA_UPKP];
       if (cfg.format === 'tryout') { const p = paketAktif(); const b = potAktif(); return [menitTO(), String(p ? b.sampai - b.dari + 1 : 0), judulPotongan(p, b)]; }
       return [cfg.menitKustom, String(cfg.jumlah), 'Kustom ' + (cfg.kodeKustom || 'Tingkat ' + tingkat)];
     }
     function runDariCfg() {
+      if (cfg.format === 'UPKP') return { format: 'UPKP', ukuran: rcUPKP().ukuran, menit: menitUPKP() };
       return cfg.format === 'tryout' ? runPaket(paketAktif(), cfg.bagianTO, menitTO(), tingkat) : cfg.format === 'USKP' ? { format: 'USKP', kode: cfg.kodeUSKP } : cfg.format === 'kustom' ? { format: 'kustom', kode: cfg.kodeKustom || null, jumlah: cfg.jumlah, menit: cfg.menitKustom } : { format: 'UKP', terbagi: cfg.terbagi, bagian: cfg.bagian };
     }
     function mulai() {
@@ -380,23 +419,25 @@
     // v9.5.2: "Tanpa batas waktu" hanya berlaku untuk simulasi sendiri. Ujian tim selalu berwaktu (mulaiTim menyetel tanpaWaktu = false),
     // jadi ringkasan tidak menulis "tanpa batas waktu" saat sakelar ujian tim menyala, dan isian Menit disembunyikan saat tidak dipakai.
     const tanpaAktif = () => !!cfg.tanpaWaktu && !(cfg.tim && UT);
-    function terapkanTanpa() { const t = tanpaAktif(); ['#sim-m', '#sim-m-to'].forEach(sel => { const inp = kartu.querySelector(sel); const f = inp && inp.closest ? inp.closest('.field') : null; if (f) f.hidden = t; }); page.querySelectorAll('.aturan-jam').forEach(li => { li.hidden = t; }); }
+    function terapkanTanpa() { const t = tanpaAktif(); ['#sim-m', '#sim-m-to', '#sim-m-upkp'].forEach(sel => { const inp = kartu.querySelector(sel); const f = inp && inp.closest ? inp.closest('.field') : null; if (f) f.hidden = t; }); page.querySelectorAll('.aturan-jam').forEach(li => { li.hidden = t; }); }
     function gambarRingkas() {
       const [m, n] = perkiraan();
-      metaHP.textContent = (tanpaAktif() ? 'tanpa batas waktu' : m + ' mnt') + ' · ' + n + ' soal · batas ' + lulusBatas;
+      const profesi = cfg.format === 'UPKP';  // v10.4.0: batas lulus Ujian Profesi belum diketahui, angka 60 hanya patokan
+      metaHP.textContent = (tanpaAktif() ? 'tanpa batas waktu' : m + ' mnt') + ' · ' + n + ' soal · ' + (profesi ? 'patokan ' : 'batas ') + lulusBatas;
       perbaruiRingkasTim(); stickyMulai.hidden = !!(cfg.tim && UT); metaHP.hidden = !!(cfg.tim && UT);
       if (!kolomDua) return;
       // kolom sempit (±330 px): fakta sebagai dl.fakta tiga baris, bukan tiga tile yang memecah "±100" dan "mnt"; format tidak diulang (sudah di segmen)
       const fakta = (dt, dd) => h('div', null, h('dt', null, dt), h('dd', null, dd));
       ringkas.replaceChildren(h('div', { class: 'card-head' }, h('div', { class: 'card-head-teks' }, h('h2', { class: 'card-title', id: 'sim-ringkas-j' }, 'Ringkasan'))),
-        h('dl', { class: 'fakta ringkas-fakta' }, fakta('Waktu', tanpaAktif() ? 'tanpa batas waktu' : m + ' menit'), fakta('Soal', n + ' soal'), fakta('Batas lulus', 'skor ' + lulusBatas)),
+        h('dl', { class: 'fakta ringkas-fakta' }, fakta('Waktu', tanpaAktif() ? 'tanpa batas waktu' : m + ' menit'), fakta('Soal', n + ' soal'), profesi ? fakta('Patokan', 'skor ' + lulusBatas + ', belum resmi') : fakta('Batas lulus', 'skor ' + lulusBatas)),
         cfg.tim && UT ? null : tombolMulai(true), aturan());
     }
     function gambar(fokusSel) {
       kartu.replaceChildren(h('h2', { class: 'visually-hidden', id: 'sim-form-j' }, 'Atur simulasi'));
       const fUKP = fmt.UKP[tingkat] || {};
+      const opsiUPKP = adaUPKP ? [{ nilai: 'UPKP', label: 'Ujian profesi', sub: rcUPKP().total + ' soal · ' + menitUPKP() + ' mnt' }] : [];
       // v9.5.3 Ax1: sub segmen Komprehensif mengikuti "terbagi dua malam"; sub Try Out ikut berubah saat Menit diketik (oninput #sim-m-to)
-      const seg = UKP.c.segmen({ id: 'sim-format', label: 'Format', aktif: cfg.format, penuh: true, opsi: [{ nilai: 'UKP', label: 'Komprehensif ' + tingkat, sub: (cfg.terbagi ? Math.round((fUKP.menit || 180) / 2) + ' mnt · ±' + Math.ceil((fUKP.soalPerkiraan || 60) / 2) : (fUKP.menit || 180) + ' mnt · ±' + (fUKP.soalPerkiraan || 60)) + ' soal' }, { nilai: 'USKP', label: 'Per kelompok', sub: '40 soal' }, { nilai: 'kustom', label: 'Kustom', sub: 'atur sendiri' }].concat(paket.length ? [{ nilai: 'tryout', label: 'Paket soal', sub: (paketAktif() ? potAktif().sampai - potAktif().dari + 1 : 0) + ' soal · ' + menitTO() + ' mnt' }] : []), onPilih: v => { cfg.format = v; gambar('[data-format="' + v + '"]'); } });
+      const seg = UKP.c.segmen({ id: 'sim-format', label: 'Format', aktif: cfg.format, penuh: true, opsi: [{ nilai: 'UKP', label: 'Komprehensif ' + tingkat, sub: (cfg.terbagi ? Math.round((fUKP.menit || 180) / 2) + ' mnt · ±' + Math.ceil((fUKP.soalPerkiraan || 60) / 2) : (fUKP.menit || 180) + ' mnt · ±' + (fUKP.soalPerkiraan || 60)) + ' soal' }, { nilai: 'USKP', label: 'Per kelompok', sub: '40 soal' }, { nilai: 'kustom', label: 'Kustom', sub: 'atur sendiri' }].concat(paket.length ? [{ nilai: 'tryout', label: 'Paket soal', sub: (paketAktif() ? potAktif().sampai - potAktif().dari + 1 : 0) + ' soal · ' + menitTO() + ' mnt' }] : []).concat(opsiUPKP).sort((x, y) => (utamaProfesi ? (y.nilai === 'UPKP') - (x.nilai === 'UPKP') : 0)), onPilih: v => { cfg.format = v; gambar('[data-format="' + v + '"]'); } });
       const segEl = seg.querySelector('.seg') || seg; segEl.classList.add('bersub'); // K-11: segmen ber-sub (P1 juga menambahkannya otomatis)
       seg.querySelectorAll('button[data-nilai]').forEach(b => { b.dataset.format = b.dataset.nilai; });
       kartu.appendChild(seg);
@@ -421,6 +462,19 @@
           h('p', { class: 'small to-penjelas' }, teksTO(p, komposisi)),
           h('div', { class: 'field' }, h('label', { for: 'sim-m-to' }, 'Menit'), h('div', { class: 'input-grup' }, h('input', { class: 'input angka', id: 'sim-m-to', type: 'number', inputmode: 'numeric', min: 5, max: maksMenitTO(), value: menitTO(), oninput: e => { const v = Math.round(Number(e.target.value)); if (v) cfg.menitTO = U.clamp(v, 5, maksMenitTO()); const sb = kartu.querySelector('[data-format="tryout"] small'); if (sb) sb.textContent = perkiraan()[1] + ' soal · ' + menitTO() + ' mnt'; gambarRingkas(); }, onchange: e => { e.target.value = menitTO(); } }), h('span', { class: 'imbuh', 'aria-hidden': 'true' }, 'mnt'))),
           bannerTO());
+      } else if (cfg.format === 'UPKP') {
+        // v10.4.0 layar mulai Ujian Profesi: komposisi, ukuran (penuh atau setengah), jumlah soal sebenarnya bila bank kurang, menit
+        const rc = rcUPKP(); const rcPenuh = rencanaUPKP();
+        const rinci = arr => arr.map(b => b.judul + ' ' + b.butuh).join(', ');
+        const subUPKP = () => { const sb = kartu.querySelector('[data-format="UPKP"] small'); if (sb) sb.textContent = rcUPKP().total + ' soal · ' + menitUPKP() + ' mnt'; };
+        kartu.append(
+          h('p', { class: 'small upkp-penjelas' }, (ujUPKP ? ujUPKP.nama : NAMA_UPKP) + ': ' + rcPenuh.butuhTotal + ' soal. ' + rinci(rcPenuh.bagian) + '. Soal diambil acak dari bank dan disusun per bagian.'),
+          UKP.c.segmen({ id: 'sim-upkp-ukuran', label: 'Ukuran', aktif: cfg.setengah ? 'setengah' : 'penuh', batas: true, opsi: [{ nilai: 'penuh', label: 'Penuh, ' + rcPenuh.butuhTotal + ' soal' }, { nilai: 'setengah', label: 'Setengah, ' + rencanaUPKP(ujUPKP.n / 2).butuhTotal + ' soal' }], onPilih: v => { cfg.setengah = v === 'setengah'; cfg.menitUPKP = null; gambar('#sim-upkp-ukuran button[aria-pressed="true"], #sim-upkp-ukuran [aria-checked="true"]'); } }),
+          cfg.setengah ? h('p', { class: 'small muted' }, 'Setengah ujian: ' + rinci(rc.bagian) + '.') : null,
+          rc.kurang ? (() => { const b = UKP.c.banner('Bank soal belum cukup. Simulasi ini berisi ' + rc.total + ' soal, bukan ' + rc.butuhTotal + ': ' + rc.bagian.map(x => x.judul + ' ' + x.n + ' dari ' + x.butuh).join(', ') + '.', 'warn'); b.setAttribute('data-upkp-kurang', ''); return b; })() : null,
+          h('div', { class: 'field' }, h('label', { for: 'sim-m-upkp' }, 'Menit'), h('div', { class: 'input-grup' }, h('input', { class: 'input angka', id: 'sim-m-upkp', type: 'number', inputmode: 'numeric', min: 5, max: 300, value: menitUPKP(), oninput: e => { const v = Math.round(Number(e.target.value)); if (v) cfg.menitUPKP = U.clamp(v, 5, 300); subUPKP(); gambarRingkas(); }, onchange: e => { e.target.value = menitUPKP(); } }), h('span', { class: 'imbuh', 'aria-hidden': 'true' }, 'mnt'))),
+          h('p', { class: 'small muted upkp-catatan-waktu' }, 'Lama ujian resmi belum diketahui. Waktu bawaan ' + rc.menit + ' menit untuk ' + rc.total + ' soal adalah perkiraan' + (ujUPKP ? ' (' + ujUPKP.menit + ' menit untuk ' + ujUPKP.n + ' soal)' : '') + '. Ubah menit bila perlu. Batas lulus resmi juga belum diketahui, jadi angka 60 hanya patokan.'),
+          window.innerWidth < 900 && rc.total >= 40 ? UKP.c.banner('Simulasi ' + rc.total + ' soal sebaiknya dikerjakan di laptop.', 'info') : null);
       } else if (cfg.format === 'USKP') {
         kartu.append(h('div', { class: 'field' }, h('label', { for: 'sim-kode' }, 'Kelompok'), h('select', { class: 'select', id: 'sim-kode', onchange: e => { cfg.kodeUSKP = e.target.value; gambarRingkas(); } }, h('optgroup', { label: 'Tingkat ' + tingkat + ' (target)' }, kelT.map(k => opsiKel(k, cfg.kodeUSKP, true))), semuaKel.some(k => !kelT.includes(k)) ? h('optgroup', { label: 'Di luar target' }, semuaKel.filter(k => !kelT.includes(k)).map(k => opsiKel(k, cfg.kodeUSKP, true))) : null)),
           h('p', { class: 'small muted' }, 'Format per kelompok: 40 soal pilihan ganda, 2,5 poin per soal, memenuhi batas bila skor ≥ 60 (24 soal benar).'));
@@ -721,6 +775,8 @@
       meta: r.otomatis || r.terbagi ? [r.otomatis ? UKP.c.pill('dikirim otomatis saat waktu habis', 'warn') : null, r.terbagi ? UKP.c.pill('bagian ' + r.terbagi + ', bukan ukuran stamina', 'nila') : null] : null }));
     if (r.tim) page.appendChild(kartuKirimTim(r));
     const butuh = Math.ceil(r.total * .6); const tingkat = tingkatUlas(r);
+    // v10.4.0 Ujian Profesi: skor per bagian (rekaman menyimpannya; rekaman tanpa perBagian dihitung ulang dari susunan bagian)
+    const profesi = r.format === 'UPKP'; const bagianU = profesi ? ((Array.isArray(r.perBagian) && r.perBagian.length ? r.perBagian : skorBagian(r)) || []).filter(b => b && b.total > 0) : [];
     const nSalah = tingkat.salah.length; const nKosong = tingkat.kosong.length; const kurang = Math.max(0, butuh - r.benar);
     // stempel "diraih" sekali per hasil (sesi ini)
     let sudahLihat = []; try { sudahLihat = JSON.parse(sessionStorage.getItem('ukp.hasilDilihat') || '[]'); } catch (e) {}
@@ -731,10 +787,12 @@
     const rincian = [r.benar + ' benar', nSalah + ' salah', nKosong ? nKosong + ' tidak dijawab' : null].filter(Boolean).join(' · ') + (r.total === 100 ? '' : ' · skor = persen soal benar');
     const kartuSkor = h('section', { class: 'card kartu-skor', 'aria-labelledby': 'hasil-skor-j' },
       h('div', { class: 'card-head' }, h('div', { class: 'card-head-teks' }, h('h2', { class: 'card-title', id: 'hasil-skor-j' }, 'Skor'), h('p', { class: 'card-meta' }, metaSkor)),
-        h('div', { class: 'card-head-kanan' }, UKP.c.stempel(lulus ? 'MEMENUHI BATAS 60' : 'BELUM LULUS', lulus ? 'ok' : 'attn', { besar: true, diraih: pertamaKali }))),
+        h('div', { class: 'card-head-kanan' }, UKP.c.stempel(profesi ? (lulus ? 'MEMENUHI PATOKAN 60' : 'DI BAWAH PATOKAN 60') : lulus ? 'MEMENUHI BATAS 60' : 'BELUM LULUS', lulus ? 'ok' : 'attn', { besar: true, diraih: pertamaKali }))),
       h('p', { class: 'skor-angka', style: { margin: '0' } }, h('span', { class: 'angka', 'data-hitung': String(r.skor), 'data-desimal': r.skor % 1 ? '1' : null }, fmtSkor(r.skor)), h('span', { class: 'satuan' }, '/100')),
       UKP.c.progress({ nilai: r.skor, maks: 100, acuan: 60, nada: lulus ? 'ok' : 'attn', ariaLabel: 'Skor simulasi', valuetext: fmtSkor(r.skor) + ' dari 100; batas 60' }),
       h('p', { class: 'meta' }, rincian),
+      bagianU.length ? h('dl', { class: 'upkp-skor', 'aria-label': 'Skor per bagian' }, bagianU.map(b => h('div', { 'data-jalur': b.jalur }, h('dt', null, b.judul), h('dd', null, h('strong', null, String(b.benar)), '/' + b.total)))) : null,
+      profesi ? h('p', { class: 'small muted upkp-patokan' }, 'Batas lulus resmi Ujian Profesi belum diketahui. Angka 60 di sini hanya patokan.') : null,
       h('p', null, lulus ? 'Memenuhi batas 60 pada simulasi ini. Ulangi dalam 1–2 minggu untuk memastikan hasilnya konsisten.' : 'Kurang ' + kurang + ' soal benar dari batas 60.' + (nKosong && nKosong * 2 <= r.total ? ' ' + nKosong + ' soal tidak dijawab.' : '')));
     // per kelompok, terlemah dulu
     const dijawabKel = {}; r.soalIds.forEach(sid => { if (r.jawaban[sid]) { const k = (K.soal(sid) || {}).kode; if (k) dijawabKel[k] = (dijawabKel[k] || 0) + 1; } });
@@ -744,12 +802,15 @@
     const waktuKel = !r.tanpaWaktu && !!r.detikKel; const ketWaktu = waktuKel && Math.min(durasi, r.menit) - rows.reduce((t, x) => t + x.pakai, 0) >= 1;
     // langkah berikutnya (K-07): satu primer
     const lemah = rows.find(x => x.dijawab) || rows[0];
+    const pctB = b => b.total ? Math.round(b.benar / b.total * 100) : 0;
+    const lemahB = bagianU.filter(b => b.dijawab).sort((a, b) => pctB(a) - pctB(b))[0] || bagianU[0] || null;
     const menitUlas = n => '± ' + Math.max(2, Math.round(n * 1.5)) + ' mnt';
     const daftarLangkah = langkahBerikut([
       nSalah ? { judul: 'Ulas ' + nSalah + ' jawaban salah', meta: menitUlas(nSalah), aksi: { teks: 'Ulas', view: 'simulasi', params: { hasil: r.id, ulas: 'salah' }, gaya: 'primer' } }
         : nKosong ? { judul: 'Lihat ' + nKosong + ' soal tidak dijawab', meta: 'pembahasan lengkap', aksi: { teks: 'Lihat', view: 'simulasi', params: { hasil: r.id, ulas: 'kosong' }, gaya: 'primer' } }
           : { judul: 'Ulas ' + r.total + ' soal', meta: 'semua jawaban benar', aksi: { teks: 'Ulas', view: 'simulasi', params: { hasil: r.id, ulas: 'semua' }, gaya: 'primer' } },
-      lemah ? { judul: 'Latih 10 soal ' + lemah.k, meta: rows.length > 1 ? 'kelompok terlemah' : K.namaKelompok(lemah.k), aksi: { teks: 'Latih', view: 'latih', params: { kode: lemah.k, n: 10, mulai: true } } } : null,
+      lemahB ? { judul: 'Latih 10 soal ' + lemahB.judul, meta: bagianU.length > 1 ? 'bagian terlemah' : null, aksi: { teks: 'Latih', view: 'latih', params: { fokus: lemahB.jalur, n: 10, mulai: true } } }
+      : lemah ? { judul: 'Latih 10 soal ' + lemah.k, meta: rows.length > 1 ? 'kelompok terlemah' : K.namaKelompok(lemah.k), aksi: { teks: 'Latih', view: 'latih', params: { kode: lemah.k, n: 10, mulai: true } } } : null,
       { judul: 'Buat rencana dari hasil ini', aksi: { teks: 'Buat rencana', view: 'rencana', gaya: 'hantu' } },
     ], { label: 'Langkah berikutnya' }); daftarLangkah.classList.add('ringkas');
     const sectLangkah = sect({ id: 'hasil-lanjut-j', judul: 'Langkah berikutnya', isi: daftarLangkah }); sectLangkah.classList.add('kartu-langkah');
@@ -780,15 +841,22 @@
       label: x.k + ' ' + K.namaKelompok(x.k) + ': ' + x.v.benar + ' dari ' + x.v.total + ' benar' + (waktuKel ? ', waktu di soal ' + teksMenit(x.pakai, 1) + ' dari ' + teksMenit(x.anggaran, 1) + ' menit' : '') + '. Latih 10 soal.', view: 'latih', params: { kode: x.k, n: 10, mulai: true } }))) : null;
     const sectKel = sect({ id: 'hasil-kel-j', judul: 'Per kelompok', meta: 'terlemah dulu · batas 60', aksi: UKP.c.salin(() => 'Hasil ' + labelSim(r) + ' (' + fmtSkor(r.skor) + ')\n' + rows.map(x => x.k + '\t' + x.v.benar + '/' + x.v.total + '\t' + x.pct + '%').join('\n'), { ikonSaja: true, label: 'Salin tabel per kelompok', pesan: 'Tabel per kelompok disalin.', kelas: 'icon-btn sm salin-kop' }), isi: [daftarKelHP || UKP.c.tabelWrap('Hasil per kelompok', tblKel), ketWaktu ? h('p', { class: 'meta' }, 'Waktu di soal dihitung selama soal tampil di layar. Waktu saat Anda keluar dari layar ujian tetap masuk waktu terpakai.') : null] });
     sectKel.classList.add('hasil-kel'); { const b = sectKel.querySelector('.salin-kop'); if (b) b.style.marginLeft = 'auto'; }
+    // v10.4.0 Ujian Profesi: "Per bagian" menggantikan "Per kelompok" (semua soalnya satu kelompok, E), dalam urutan ujian
+    const sectBagian = bagianU.length ? sect({ id: 'hasil-bagian-j', judul: 'Per bagian', meta: 'urutan ujian · patokan 60',
+      aksi: UKP.c.salin(() => 'Hasil ' + labelSim(r) + ' (' + fmtSkor(r.skor) + ')\n' + bagianU.map(b => b.judul + '\t' + b.benar + '/' + b.total + '\t' + pctB(b) + '%').join('\n'), { ikonSaja: true, label: 'Salin skor per bagian', pesan: 'Skor per bagian disalin.', kelas: 'icon-btn sm salin-kop' }),
+      isi: h('ul', { class: 'daftar-skor upkp-bagian' }, bagianU.map(b => barisSkorLokal({ kode: b.benar + '/' + b.total, judul: b.judul, nilai: b.dijawab ? pctB(b) : null, nadaAngka: b.dijawab && pctB(b) < 60 ? 'attn' : null, labelBar: b.dijawab ? pctB(b) + ' dari 100, patokan 60' : 'tidak dijawab',
+        meta: (b.dijawab ? b.dijawab + ' dari ' + b.total + ' dijawab' : b.total + ' soal tidak dijawab') + (waktuKel ? ' · di soal ' + teksMenit(b.detik / 60) + ' mnt' : ''),
+        label: b.judul + ': ' + b.benar + ' dari ' + b.total + ' benar. Latih 10 soal.', view: 'latih', params: { fokus: b.jalur, n: 10, mulai: true } }))) }) : null;
+    if (sectBagian) { sectBagian.classList.add('hasil-kel'); const b = sectBagian.querySelector('.salin-kop'); if (b) b.style.marginLeft = 'auto'; }
     // ≥ 1280: skor | langkah dan per topik | per kelompok berdampingan (6 | 6; tanpa per topik 7 | 5) agar halaman hasil ≤ 1.300 px; < 1280 bertumpuk
-    page.appendChild(h('div', { class: 'tata hasil-tata' + (adaTopik ? ' dua' : '') }, h('div', { class: 'kl-7' }, kartuSkor), h('div', { class: 'kl-5' }, sectLangkah), sectKel, sectTopik));
+    page.appendChild(h('div', { class: 'tata hasil-tata' + (adaTopik ? ' dua' : '') }, h('div', { class: 'kl-7' }, kartuSkor), h('div', { class: 'kl-5' }, sectLangkah), sectBagian || sectKel, sectTopik));
     // v9.4 H4: ujian tim (lewat tautan, kode, atau room): semua soal yang dikerjakan, ditandai menurut jawaban sendiri; ketuk nomor →
     // soal, jawaban Anda, kunci jawaban, pembahasan. Halaman ini hanya ada setelah jawaban dikirim.
     if (r.tim && typeof UKP.c.semuaSoalSendiri === 'function') {
       try { page.appendChild(UKP.c.semuaSoalSendiri(r.soalIds.map(id => ({ id, o: r.jawaban[id] || '-', ragu: (r.ragu || []).includes(id) })), { judul: 'Semua soal ujian ini' })); } catch (e) { console.error(e); }
     }
     // tren: format, kelompok, dan tingkat yang sama
-    const tren = r.format === 'tim' ? [] : s.simulasi.filter(x => x.selesai && x.format === r.format && x.tingkat === r.tingkat && (r.format === 'UKP' || (x.kode || '') === (r.kode || '')) && (x.bagian || null) === (r.bagian || null) && !x.terbagi).slice(-6);
+    const tren = r.format === 'tim' ? [] : s.simulasi.filter(x => x.selesai && x.format === r.format && x.tingkat === r.tingkat && (r.format === 'UKP' || (x.kode || '') === (r.kode || '')) && (x.bagian || null) === (r.bagian || null) && ((x.upkp || {}).ukuran || null) === ((r.upkp || {}).ukuran || null) && !x.terbagi).slice(-6);
     if (tren.length > 1) page.appendChild(h('section', { class: 'card', 'aria-label': 'Tren skor' }, UKP.viz && UKP.viz.garis ? UKP.viz.garis({ judul: 'Tren terhadap batas 60', sub: tren.length + ' simulasi ' + labelSim(r), titik: tren.map(x => ({ x: UKP.fmt.tanggal(U.iso(new Date(x.selesai))).replace(/ \d{4}$/, ''), y: x.skor })), acuan: 60, acuanLabel: 'batas lulus', labelSeri: 'Skor', kolomLabel: 'Tanggal', kolomNilai: 'Skor' })
       : h('div', { class: 'bar-list' }, tren.map(x => h('div', { class: 'bar-item' }, h('span', { class: 'nama' }, UKP.fmt.tanggal(U.iso(new Date(x.selesai)))), h('div', { class: 'bar', 'data-pita': U.pita(x.skor), 'aria-hidden': 'true' }, h('span', { style: { width: Math.min(100, x.skor) + '%' } })), h('span', { class: 'nilai' }, UKP.fmt.angka(x.skor, 0)))))));
     return page;
