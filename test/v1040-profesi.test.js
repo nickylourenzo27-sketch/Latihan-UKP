@@ -310,3 +310,134 @@ describe('v10.4.0 rute, halaman, aset, dan gaya', () => {
     assert.doesNotMatch(baca('test/v1040-profesi.test.js'), /[\u2014\u2013]|[\u2190-\u21ff]/);
   });
 });
+
+// ---------- perbaikan sesudah tinjauan (kata patokan, lencana, tim, mulai langsung, bagian di layar ujian, cheat sheet) ----------
+describe('v10.4.0 perbaikan tinjauan', () => {
+  const buat = (bank, setelah) => muat({ modul: modulE(bank || BANK), setelah: setelah || ['views-simulasi.js'], simpanan: { [KEY]: JSON.stringify({ profil }) } }).UKP;
+  const sim = baca('js/views-simulasi.js'), vf = baca('js/views-fokus.js'), vb = baca('js/views-belajar.js'), vt = baca('js/views-tim.js'), css = baca('css/app.css');
+  // selesaikan satu simulasi UPKP dengan n jawaban benar pertama
+  const selesai = (UKP, nBenar, cfg) => { const M = UKP.simulasiTim._murni; const a = M.susunAttempt(Object.assign({ format: 'UPKP' }, cfg)); a.soalIds.forEach((id, i) => { a.jawaban[id] = i < nBenar ? 'A' : 'B'; }); return M.nilaiDanRekam(a, false); };
+
+  it('layar hasil: kata patokan dipakai di tren, label aksesibel, dan batang per topik; tren UPKP tidak dipecah menurut tingkat', () => {
+    for (const t of ["const kataBatas = profesi ? 'patokan' : 'batas';", "valuetext: fmtSkor(r.skor) + ' dari 100; ' + kataBatas + ' 60'", "x.pct + ' dari 100, ' + kataBatas + ' 60' : 'tidak dijawab', label: x.t", "judul: 'Tren terhadap ' + kataBatas + ' 60'", "acuanLabel: profesi ? 'patokan' : 'batas lulus'", "(r.format === 'UPKP' || x.tingkat === r.tingkat)"]) assert.ok(sim.includes(t), t);
+    assert.ok(!sim.includes("'Tren terhadap batas 60'")); assert.ok(!sim.includes("dari 100; batas 60'"));
+  });
+  it('catatan waktu: tanda kurung hanya pada ukuran yang bukan ujian penuh; teks bantu ujian tim memakai patokan', () => {
+    const UKP = buat({ 'E.1': 60, 'E.6': 60, 'E.3': 40 }); const M = UKP.simulasiTim._murni; const FK = UKP.belajar.fokus; const uj = FK.ujian();
+    const penuh = M.teksCatatanWaktuUPKP(FK.rencanaUjian(), uj), paruh = M.teksCatatanWaktuUPKP(FK.rencanaUjian(50), uj);
+    assert.equal(penuh, 'Lama ujian resmi belum diketahui. Waktu bawaan 120 menit untuk 100 soal adalah perkiraan. Ubah menit bila perlu. Batas lulus resmi juga belum diketahui, jadi angka 60 hanya patokan.');
+    assert.match(paruh, /Waktu bawaan 60 menit untuk 50 soal adalah perkiraan \(120 menit untuk 100 soal\)\./);
+    assert.equal((penuh.match(/120 menit/g) || []).length, 1, 'angka tidak diulang');
+    assert.equal(M.teksBantuTim(true, 60), 'Semua mengerjakan soal yang sama dengan waktu ujian; nilai per orang, patokan 60 (batas lulus resmi belum diketahui).');
+    assert.equal(M.teksBantuTim(false, 60), 'Semua mengerjakan soal yang sama dengan waktu ujian; nilai per orang, batas lulus 60.');
+    assert.ok(sim.includes("teksBantuTim(cfg.format === 'UPKP', (fmt.UKP || {}).lulus || 60)"));
+  });
+  it('lencana lulus tidak diberikan dari simulasi UPKP (penuh atau setengah), tetap diberikan dari simulasi lain', () => {
+    const UKP = buat({ 'E.1': 60, 'E.6': 60, 'E.3': 40 }); const L = UKP.belajar; const s = UKP.store.get();
+    selesai(UKP, 50); selesai(UKP, 75); selesai(UKP, 33, { ukuran: 50 });
+    assert.deepEqual(polos(s.simulasi.map(x => [x.format, x.skor >= 60])), [['UPKP', false], ['UPKP', true], ['UPKP', true]]);
+    assert.equal(L.simulasiLulus(s).length, 0); L.cekLencana();
+    assert.ok(!s.lencana.lulus1 && !s.lencana.lulus2, 'tanpa lencana lulus');
+    s.simulasi.push({ id: 'sim-ukp', format: 'UKP', tingkat: 'C', selesai: Date.now(), skor: 70, soalIds: [] });
+    assert.equal(L.simulasiLulus(s).length, 1); L.cekLencana(); assert.ok(s.lencana.lulus1 && !s.lencana.lulus2);
+    const va = baca('js/views-alat.js'); assert.ok(!/\['lulus[12]'[^\n]*s\.simulasi\.filter/.test(va), 'halaman lencana memakai hitungan yang sama'); assert.equal(va.split('UKP.belajar.simulasiLulus(s).length').length - 1, 2);
+  });
+  it('dasbor tim: format UPKP lolos daftar putih (aplikasi dan server) dan ditulis sebagai Ujian profesi dengan kata patokan', () => {
+    const UKP = buat(null, ['views-simulasi.js', 'tim.js']); const r = selesai(UKP, 36);
+    const ringkas = UKP.tim._ringkasan(UKP.store.get(), { kini: Date.now() });
+    assert.equal(ringkas.simulasi[0].format, 'UPKP');
+    assert.equal(UKP.tim._normalAnggota(polos(ringkas), 'u_x', 'db').simulasi[0].format, 'UPKP');
+    // ujian tim yang semua soalnya Ujian Profesi juga dikirim sebagai UPKP; ujian tim lain tetap 'tim'
+    const st = polos(UKP.store.get()); st.simulasi = [Object.assign(polos(r), { id: 'tim-1', format: 'tim', upkp: undefined }), { id: 'tim-2', format: 'tim', tingkat: 'C', selesai: Date.now(), skor: 50, benar: 1, total: 2, soalIds: ['X-1', 'X-2'], jawaban: {} }];
+    assert.deepEqual(polos(UKP.tim._ringkasan(st, { kini: Date.now() }).simulasi.map(x => x.format)), ['UPKP', 'tim']);
+    const H = require(path.join(ROOT, 'deploy', 'lib-hasil.js'));
+    assert.ok(baca('deploy/lib-hasil.js').includes("['UKP', 'USKP', 'kustom', 'tryout', 'tim', 'UPKP'].includes(x.format)")); assert.equal(typeof H.normalkan, 'function');
+    for (const t of ["const simProfesi = x => !!x && x.format === 'UPKP';", "'Memenuhi patokan 60' : 'Di bawah patokan 60'", "simProfesi(x) ? 'Ujian profesi'", "const sims = simUKP([].concat(...daftar.map(a => a.simulasi)));", "simUKP(n.simulasi).filter(lulusSim).length"]) assert.ok(vt.includes(t), t);
+  });
+  it('ujian tim berisi soal Ujian Profesi: bagian diturunkan dari topik, skor per bagian per orang, rekap memakai patokan', () => {
+    const UKP = buat(); const L = UKP.belajar; const FK = L.fokus; const M = UKP.simulasiTim._murni;
+    const a = M.susunAttempt({ format: 'UPKP', ukuran: 50 });
+    assert.equal(FK.semuaProfesi(a.soalIds), true); assert.equal(FK.semuaProfesi([]), false); assert.equal(FK.semuaProfesi(a.soalIds.concat('E-999')), false);
+    assert.equal(FK.jalurTopik('E.6').id, 'standar-profesi'); assert.equal(FK.jalurTopik('E.5'), null); assert.equal(FK.jalurTopik('C9.1'), null);
+    const tim = { format: 'tim', soalIds: a.soalIds, jawaban: {} };
+    assert.equal(M.adalahProfesi(tim), true); assert.equal(M.adalahProfesi({ format: 'tim', soalIds: ['A1-001'] }), false); assert.equal(M.adalahProfesi({ format: 'kustom', soalIds: a.soalIds }), false);
+    // tanpa susunan tersimpan, bagian ujian tim sama dengan susunan percobaan asalnya
+    assert.deepEqual(polos(M.bagianSoal(tim).map(b => [b.jalur, b.idx.length])), polos(a.upkp.bagian.map(b => [b.jalur, b.n])));
+    assert.deepEqual(polos(M.bagianSoal(a)), polos(M.bagianSoal(tim)));
+    assert.equal(M.bagianSoal({ format: 'tim', soalIds: ['A1-001'] }), null);
+    const K = UKP.konten; const n1 = a.upkp.bagian[0].n;
+    const sesi = { id: 'sb-1', mode: 'ujian', mulai: 1, selesai: 2, peserta: ['Ani', 'Budi'], soal: a.soalIds.map((id, i) => ({ id, kode: 'E', topik: K.soal(id).topik, kunci: 'A', jawaban: { Ani: { o: 'A' }, Budi: { o: i < n1 ? 'A' : 'B' } } })) };
+    assert.equal(L.sesiProfesi(sesi), true); assert.equal(L.sesiProfesi(Object.assign({}, sesi, { mode: 'latihan' })), false);
+    const ev = L.evaluasiSesi(sesi); assert.equal(ev.profesi, true);
+    const budi = ev.skor.find(x => x.nama === 'Budi');
+    assert.deepEqual(polos(budi.perBagian.map(b => [b.jalur, b.benar, b.n])), polos(a.upkp.bagian.map((b, i) => [b.jalur, i ? 0 : b.n, b.n])));
+    const rekap = L.rekapSesi(sesi); assert.match(rekap, /memenuhi patokan 60/); assert.doesNotMatch(rekap, /lulus/);
+    // ujian tim biasa tidak berubah
+    const biasa = { id: 'sb-2', mode: 'ujian', mulai: 1, selesai: 2, peserta: ['Ani'], soal: [{ id: 'A1-001', kode: 'A1', topik: 'A1.1', kunci: 'A', jawaban: { Ani: { o: 'A' } } }] };
+    assert.equal(L.evaluasiSesi(biasa).profesi, false); assert.equal(L.skorUjian(biasa)[0].perBagian, null); assert.match(L.rekapSesi(biasa), /1 dari 1 lulus \(batas 60\)/);
+    for (const t of ["if (ev.profesi) return bagianPerBagian(ev);", "judul: 'Per bagian', meta: 'persen benar · di bawah patokan '", "ev.profesi ? 'memenuhi patokan' : 'Lulus'"]) assert.ok(vt.includes(t), t);
+  });
+  it('mulai langsung tanpa bendera bersama selalu latihan sendiri; Latih intens sesudah Mode mabar tetap sendiri', () => {
+    const UKP = buat(null, ['views-belajar.js']); const LB = UKP.latihBank;
+    UKP.h = () => ({}); UKP.icon = () => null; UKP.views = {}; UKP.link = () => ({});
+    const ctx = { UKP }; new Function('window', 'globalThis', vf.replace("(typeof window !== 'undefined' ? window : globalThis)", '(window)'))(ctx, ctx);
+    const FH = UKP.fokusHalaman; const intens = FH.paramsIntens('kode-etik', 10), mabar = FH.paramsMabar('kode-etik', 10);
+    const sendiri = p => LB.mulaiSendiriLangsung({ params: p, bisaLanjut: false, pulih: false });
+    assert.equal(sendiri(mabar), false, 'Mode mabar tidak memulai apa pun'); assert.equal(sendiri(intens), true, 'Latih intens sesudahnya: sendiri');
+    assert.equal(sendiri({ fokus: 'pmk-55', n: 10, mulai: true }), true, 'tautan Latih di halaman hasil');
+    assert.equal(sendiri({ kode: 'E', n: 10, mulai: true }), true);
+    // yang memang latihan bersama tidak tersentuh: bendera bersama, room, ulang soal sesi tim, lanjut, sesi yang belum selesai, muat ulang
+    for (const p of [{ mulai: true, bersama: 1 }, { mulai: true, room: 1 }, { ids: 'E-001', mulai: true }, { mulai: true, lanjut: 1 }, { atur: 1 }, {}]) assert.equal(sendiri(p), false, JSON.stringify(p));
+    assert.equal(LB.mulaiSendiriLangsung({ params: intens, bisaLanjut: true, pulih: false }), false);
+    assert.equal(LB.mulaiSendiriLangsung({ params: intens, bisaLanjut: false, pulih: true }), false);
+    assert.equal(LB.mulaiSendiriLangsung(null), false);
+    assert.ok(vb.includes("if (mulaiSendiriLangsung({ params, bisaLanjut: !!bisaLanjut, pulih: pulihRute })) { const bS = L.siapBersama(UKP.store.get()).bersama; if (bS.aktif) { bS.aktif = false; UKP.store.save(); } }"));
+    assert.ok(vb.indexOf('if (mulaiSendiriLangsung({ params') < vb.indexOf('langsungMulai = bolehLangsungMulai('), 'diputuskan sebelum latihan dimulai');
+    // pemanggil yang memang meminta latihan bersama membawa benderanya
+    assert.ok(baca('js/views-ruang.js').includes('p.bersama = 1;')); assert.ok(vt.includes("UKP.go('latih', { ids: ada.join(','), mulai: true, bersama: 1 });"));
+    assert.ok(vb.includes('if (!sudah) { aktifOtomatis = true;'), 'penyalaan oleh pembukaan halaman bersifat sementara');
+  });
+  it('layar ujian: daftar nomor per bagian, bilah atas dan kepala soal menyebut judul bagian', () => {
+    const UKP = buat(); const M = UKP.simulasiTim._murni; const a = M.susunAttempt({ format: 'UPKP' });
+    const bg = M.bagianSoal(a);
+    assert.deepEqual(polos(bg.map(b => [b.jalur, b.judul, b.idx.length, b.idx[0]])), [['kode-etik', 'Kode Etik', 40, 0], ['standar-profesi', 'Standar Profesi', 12, 40], ['pmk-55', 'PMK 55 Tahun 2026', 20, 52]]);
+    assert.equal(new Set(bg.flatMap(b => b.idx)).size, a.soalIds.length, 'tiap soal tepat satu bagian');
+    assert.equal(M.bagianSoal(M.susunAttempt({ format: 'kustom', kode: 'E', jumlah: 5 })), null, 'format lain tetap per kelompok');
+    for (const t of ["const bagianA = bagianSoal(a);", "const k = bg ? 'bagian:' + bg.jalur : id.split('-')[0];", "(bgKini ? ' · ' + bgKini.judul : so ? ' · ' + so.kode : '')", "bgS.judul + ' · bagian ' + (bagianA.indexOf(bgS) + 1) + ' dari ' + bagianA.length"]) assert.ok(sim.includes(t), t);
+  });
+  it('kartu Simulasi UPKP: tombol kedua berlabel Ujian tim; Ringkasan tetap punya tombol utama saat sakelar tim menyala', () => {
+    assert.match(vf, /class: 'btn fokus-mabar fokus-sim-mabar'[^\n]*'Ujian tim'\)\)/);
+    assert.ok(sim.includes("class: 'btn btn-primary btn-lg tim-mulai-ringkas' + (blok ? ' btn-block' : ''), onclick: mulaiTim"));
+    assert.ok(sim.includes("cfg.tim && UT ? tombolTim(true) : tombolMulai(true), aturan());")); assert.ok(sim.includes("stickyMulai.replaceChildren(cfg.tim && UT ? tombolTim(false) : tombolMulai(false));"));
+  });
+  it('cheat sheet di ponsel: label kolom pertama, tanpa label dobel, tautan Daftar isi yang tidak dicetak', () => {
+    const UKP = buat(); UKP.h = () => ({}); UKP.icon = () => null; UKP.views = {}; UKP.link = () => ({});
+    const ctx = { UKP }; new Function('window', 'globalThis', vf.replace("(typeof window !== 'undefined' ? window : globalThis)", '(window)'))(ctx, ctx);
+    const tl = UKP.fokusHalaman.tanpaLabel;
+    assert.equal(tl('Pasal 3', 'Pasal'), true); assert.equal(tl('pasal 14 ayat (2)', 'Pasal'), true); assert.equal(tl('1', 'Bab'), false); assert.equal(tl('Wajib', 'Sifat'), false); assert.equal(tl('apa saja', ''), true);
+    for (const t of ["'data-tanpa-label': tanpaLabel(sel, kolom[i]) ? '' : null", "class: 'ct-naik'", "onclick: keIsi }, 'Daftar isi')"]) assert.ok(vf.includes(t), t);
+    for (const t of ['.ct-tabel tbody th[data-kolom]::before { content: attr(data-kolom) " ";', '.ct-tabel td[data-tanpa-label]::before { content: none; }', '@media print { .ct-naik { display: none !important; } }']) assert.ok(css.includes(t), t);
+    // data cheat sheet tidak diubah: label dobel dicegah saat menggambar
+    assert.ok(F.jalur.some(j => j.bagian.some(b => b.jenis === 'tabel' && b.baris.some(r => r.some((sel, i) => tl(sel, b.kolom[i]) && String(b.kolom[i] || '').trim())))), 'ada sel yang diawali nama kolomnya');
+  });
+  it('saringan Latih berfokus jalur: chip Fokus di lebar sempit dan pilihan Kelompok menyebut jalur', () => {
+    for (const t of ["class: 'chip-row latih-chip latih-fokus-hp'", "onclick: () => hapusSaring({ fokus: '' }) }, L.fokus.label(f.fokus)", "'Semua soal ' + jalurF(f.fokus).judul"]) assert.ok(vb.includes(t), t);
+    assert.ok(css.includes('@media (min-width: 1280px) { .page > .latih-fokus-hp { display: none; } }'));
+  });
+  it('waktu: Beranda dan pilihan Seperti ujian memakai menit Ujian Profesi', () => {
+    const UKP = buat(); const FK = UKP.belajar.fokus;
+    assert.equal(FK.detikPerSoal(), 72, '120 menit untuk 100 soal');
+    const vh = baca('js/views-home.js');
+    assert.ok(vh.includes('const menitSim = ujProfesi ? ujProfesi.menit : fmt.menit;')); assert.ok(vh.includes("(menitSim ? menitSim + ' menit. ' : '') + laptop"));
+    for (const t of ["'Seperti ujian = perkiraan waktu Ujian Profesi: ' + ujP.menit + ' menit untuk ' + ujP.n + ' soal.'", 'detikUjian: tempoFokus,', "if (!tl && peserta && tb.mode === 'ujian' && tempoFokus()) tb.detik = tempoFokus();"]) assert.ok(vb.includes(t), t);
+  });
+  it('gaya: judul topik di hasil boleh tiga baris di ponsel; tombol kartu jalur dan pilihan ukuran tidak patah', () => {
+    assert.match(css, /@media screen and \(max-width: 599px\) \{\s*\/\*[^*]*\*\/\s*\.halaman-hasil \.daftar-skor \.baris-skor \.judul \{[^}]*-webkit-line-clamp: 3; white-space: normal;/);
+    assert.ok(css.includes('.upkp-ukuran button { white-space: nowrap; }'));
+    assert.ok(css.includes('.fokus-kartu .fokus-aksi .btn { padding-inline: var(--v10-j-2);'));
+  });
+  it('berkas yang diubah tanpa tanda pisah panjang dan tanda panah pada baris baru bertanda v10.4.0', () => {
+    for (const b of ['js/views-simulasi.js', 'js/views-belajar.js', 'js/views-tim.js', 'js/learn.js', 'js/tim.js', 'js/views-home.js', 'js/views-ruang.js', 'css/app.css'])
+      for (const baris of baca(b).split('\n')) if (baris.includes('v10.4.0') && /^\s*(\/\/|\/\*)/.test(baris)) assert.doesNotMatch(baris, TERLARANG, b + ': ' + baris.slice(0, 80));
+  });
+});

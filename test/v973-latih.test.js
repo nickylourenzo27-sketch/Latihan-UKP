@@ -324,7 +324,8 @@ test('latihan dari tombol Mulai di saringan (rute { atur: 1 }) juga bertahan saa
 
 // ---------- (b) rute yang dipulihkan tidak memulai latihan bersama baru ----------
 test('(b) mode bersama aktif, rute { mulai } atau { ids } dipulihkan tanpa titik lanjut bersama: saringan, tanpa sesi baru', () => {
-  for (const p of [{ mulai: true, n: 10 }, { ids: 'B7-001,B7-002' }]) {
+  // v10.4.0: navigasi baru { mulai } memulai latihan bersama hanya dengan bendera bersama; { ids } (ulang soal sesi tim) tetap bersama
+  for (const [p, baru] of [[{ mulai: true, n: 10 }, { mulai: true, n: 10, bersama: 1 }], [{ ids: 'B7-001,B7-002' }, { ids: 'B7-001,B7-002' }]]) {
     const T = siapkan({ state: { view: 'latih', params: p } }); T.bersama();
     T.UKP.mulaiDariHash();
     assert.equal(T.UKP.sekarang().pulih, true);
@@ -333,8 +334,23 @@ test('(b) mode bersama aktif, rute { mulai } atau { ids } dipulihkan tanpa titik
     assert.doesNotMatch(teks(T), /Tidak ada soal yang cocok/);
     assert.match(teks(T), /Latih soal/);
     // navigasi baru tetap memulai seperti v9.7.2
-    T.UKP.go('latih', p);
+    T.UKP.go('latih', baru);
     assert.ok(soalKini(T), 'navigasi baru memulai'); assert.equal(T.s.sesiBersama.length, 1);
+    T.UKP.go('beranda');
+  }
+});
+
+// v10.4.0: setelan Latihan bersama masih menyala (mis. sesudah sekadar membuka Mode mabar), lalu Latih intens atau tautan Latih di
+// halaman hasil ({ mulai } tanpa bendera bersama): latihan sendiri, tanpa rekaman sesi bersama, dan setelan itu dimatikan
+test('mode bersama aktif, navigasi baru { mulai } tanpa bendera bersama: latihan sendiri', () => {
+  for (const p of [{ mulai: true, n: 10 }, { kode: 'B7', n: 10, mulai: true }]) {
+    const T = siapkan(); T.bersama();
+    T.UKP.go('latih', p);
+    assert.ok(soalKini(T), 'soal tampil: ' + JSON.stringify(p));
+    assert.equal((T.s.sesiBersama || []).length, 0, 'tanpa rekaman latihan bersama');
+    assert.equal(T.s.bersama.aktif, false, 'setelan Latihan bersama dimatikan');
+    assert.ok(T.s.bersama.peserta.length > 0, 'daftar nama tetap tersimpan');
+    assert.doesNotMatch(teks(T), /Latihan bersama/);
     T.UKP.go('beranda');
   }
 });

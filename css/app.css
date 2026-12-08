@@ -4892,6 +4892,17 @@ a.fokus-ajak:focus-visible { outline: 2px solid var(--v10-fokus); outline-offset
 }
 
 
+/* v10.4.0 cheat sheet: tautan kembali ke daftar isi di tiap kepala bagian (tidak dicetak) */
+.ct-kepala-kanan { flex: none; display: inline-flex; align-items: baseline; gap: var(--v10-j-3); }
+.ct-naik { position: relative; font-size: var(--v10-t-mikro); line-height: var(--v10-tb-mikro); font-weight: 600; color: var(--v10-tautan); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.ct-naik::after { content: ""; position: absolute; inset: -14px -8px; }
+.ct-isi-judul:focus-visible { outline: 2px solid var(--v10-fokus); outline-offset: 2px; }
+@media print { .ct-naik { display: none !important; } }
+/* v10.4.0 ponsel: kepala baris tabel ikut diberi nama kolomnya ("Bab 1", "Tingkat A"); sel yang isinya sudah diawali nama kolom tanpa label */
+@media screen and (max-width: 599px) {
+  .ct-tabel tbody th[data-kolom]::before { content: attr(data-kolom) " "; font-size: var(--v10-t-mikro); font-weight: 600; color: var(--v10-redup); }
+  .ct-tabel tbody th[data-tanpa-label]::before, .ct-tabel td[data-tanpa-label]::before { content: none; }
+}
 /* ===== v9.6 tampilan: dasar bersama ===== */
 /* Arah v9.6.0 (ARAH-DESAIN.md): kepala halaman berpita biru tua berkisi (.kop-pita), kartu dan judul berhuruf display, segmen terisi,
    imbuhan tanpa blok, lipatan dalam kartu sebagai baris, tuts petunjuk tenang, bilah fokus latihan.
@@ -6926,5 +6937,17 @@ main .soal.soal-v10 .opsi kbd { margin-top: calc((var(--v10-tb-baca) - 28px) / 2
 .upkp-skor dd strong { font-family: var(--v10-huruf-merek); font-size: var(--v10-t-vonis); color: var(--v10-teks); }
 .fokus-kartu h3.fokus-judul { white-space: normal; }
 .fokus-utama .seg button { min-width: 128px; }
+/* v10.4.0 perbaikan tinjauan Fokus Ujian Profesi */
+/* kartu jalur: dua tombol sekunder muat satu baris di kisi tiga kolom dan di ponsel; pilihan ukuran simulasi tidak patah */
+.fokus-kartu .fokus-aksi .btn { padding-inline: var(--v10-j-2); gap: var(--v10-j-1); font-size: var(--v10-t-label); line-height: var(--v10-tb-label); }
+.fokus-kartu[data-jalur] .fokus-aksi { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+.upkp-ukuran button { white-space: nowrap; }
+@media screen and (max-width: 599px) {
+  /* hasil simulasi: judul topik boleh membungkus sampai tiga baris supaya topik yang berawalan sama bisa dibedakan */
+  .halaman-hasil .daftar-skor .baris-skor .judul { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: normal; word-break: break-word; }
+}
+/* saringan Latih di bawah 1280 px: chip jalur fokus di bawah jumlah soal (ringkasan saringan tidak tampil di lebar ini) */
+.latih-fokus-hp { margin: 0; }
+@media (min-width: 1280px) { .page > .latih-fokus-hp { display: none; } }
 /* v10 lain: selesai */
 /* ===== v10 langkah tegas: selesai ===== */

@@ -67,7 +67,8 @@
     let iUtama = 0; data.forEach((d, i) => { const a = d.r.nSoal ? d.r.nDikerjakan / d.r.nSoal : 1; const b = data[iUtama].r.nSoal ? data[iUtama].r.nDikerjakan / data[iUtama].r.nSoal : 1; if (a < b) iUtama = i; });
     return h('div', { class: 'fokus-kisi' + (data.length === 3 ? ' tiga' : '') }, data.map((d, i) => kartuJalur(d.j, d.r, utama && i === iUtama)));
   }
-  // kartu Simulasi UPKP: komposisi, ukuran penuh atau setengah, jumlah soal sebenarnya bila bank kurang, Mulai simulasi, Mode mabar
+  // kartu Simulasi UPKP: komposisi, ukuran penuh atau setengah, jumlah soal sebenarnya bila bank kurang, Mulai simulasi, Ujian tim
+  // (tombol kedua membuka Simulasi dengan sakelar Ujian tim menyala, jadi labelnya sama dengan nama kartu di halaman itu)
   function kartuSimulasi() {
     const F = FK(); const uj = F && typeof F.ujian === 'function' ? F.ujian() : null; if (!uj) return null;
     let setengah = false; const rencana = () => F.rencanaUjian(setengah ? uj.n / 2 : null);
@@ -92,7 +93,7 @@
       h('div', { class: 'fokus-pilih' }, h('span', { class: 'label', 'aria-hidden': 'true' }, 'Ukuran'), seg),
       ada ? h('div', { class: 'fokus-aksi' },
         h('button', { type: 'button', class: 'btn fokus-sim-mulai', onclick: () => UKP.go('simulasi', paramsSimulasi(setengah)) }, ikon('play', null, true), 'Mulai simulasi'),
-        h('button', { type: 'button', class: 'btn fokus-mabar fokus-sim-mabar', onclick: () => UKP.go('simulasi', paramsSimulasi(setengah, true)) }, ikon('tim', null, true), 'Mode mabar'))
+        h('button', { type: 'button', class: 'btn fokus-mabar fokus-sim-mabar', onclick: () => UKP.go('simulasi', paramsSimulasi(setengah, true)) }, ikon('tim', null, true), 'Ujian tim'))
         : h('p', { class: 'small muted' }, 'Soal Ujian Profesi belum dimuat.'));
   }
   // setelan "Fokus belajar saya": dua tombol, langsung tersimpan; halaman digambar ulang supaya tombol terisi ikut pindah
@@ -125,12 +126,15 @@
 
   // ---------- cheat sheet ----------
   const dasarKecil = d => d ? h('span', { class: 'ct-dasar-butir' }, d) : null;
+  // tabel cheat sheet di ponsel menulis nama kolom di depan tiap sel. Label dilewati bila kolom tanpa nama, atau isi sel sudah diawali
+  // nama kolom itu ("Pasal 3" di kolom Pasal), supaya tidak terbaca dobel
+  const tanpaLabel = (sel, kolom) => { const k = String(kolom || '').trim().toLowerCase(); return !k || String(sel == null ? '' : sel).trim().toLowerCase().indexOf(k) === 0; };
   const GAMBAR = {
     tabel(b) {
       const kolom = Array.isArray(b.kolom) ? b.kolom : [];
       return h('div', { class: 'ct-tabel-wrap' }, h('table', { class: 'ct-tabel', 'data-kolom': String(kolom.length) },
         h('thead', null, h('tr', null, kolom.map(k => h('th', { scope: 'col' }, k)))),
-        h('tbody', null, (b.baris || []).map(baris => h('tr', null, baris.map((sel, i) => h(i ? 'td' : 'th', { scope: i ? null : 'row', 'data-kolom': kolom[i] || '' }, sel)))))));
+        h('tbody', null, (b.baris || []).map(baris => h('tr', null, baris.map((sel, i) => h(i ? 'td' : 'th', { scope: i ? null : 'row', 'data-kolom': kolom[i] || '', 'data-tanpa-label': tanpaLabel(sel, kolom[i]) ? '' : null }, sel)))))));
     },
     butir(b) { return h('ul', { class: 'ct-butir' }, (b.butir || []).map(x => h('li', null, h('span', null, x.teks), dasarKecil(x.dasar)))); },
     rumus(b) {
@@ -167,10 +171,17 @@
       try { el.scrollIntoView({ behavior: gulirHalus(), block: 'start' }); } catch (x) { el.scrollIntoView(); }
       const jd = el.querySelector('h2'); if (jd) { try { jd.focus({ preventScroll: true }); } catch (x) { jd.focus(); } }
     };
-    page.appendChild(h('nav', { class: 'ct-isi', 'aria-labelledby': 'ct-isi-j' }, h('h2', { class: 'ct-isi-judul', id: 'ct-isi-j' }, 'Daftar isi'),
+    // tautan kecil di tiap kepala bagian: kembali ke daftar isi (halaman ini panjang di ponsel); tidak ikut dicetak
+    const keIsi = e => {
+      e.preventDefault(); const el = document.getElementById('ct-isi-j'); if (!el) return;
+      try { el.scrollIntoView({ behavior: gulirHalus(), block: 'start' }); } catch (x) { el.scrollIntoView(); }
+      try { el.focus({ preventScroll: true }); } catch (x) { el.focus(); }
+    };
+    page.appendChild(h('nav', { class: 'ct-isi', 'aria-labelledby': 'ct-isi-j' }, h('h2', { class: 'ct-isi-judul', id: 'ct-isi-j', tabindex: '-1' }, 'Daftar isi'),
       h('ol', { class: 'ct-isi-daftar' }, bagian.map(b => h('li', null, h('a', { href: UKP.href('contekan', { jalur: j.id }), 'data-lompat': idB(b), onclick: e => lompat(e, b) }, b.judul))))));
     page.appendChild(h('div', { class: 'ct-badan' }, bagian.map((b, i) => h('section', { class: 'ct-bagian', id: idB(b), 'data-jenis': b.jenis, 'aria-labelledby': idB(b) + '-j' },
-      h('div', { class: 'ct-bagian-kepala' }, h('h2', { id: idB(b) + '-j', tabindex: '-1' }, h('span', { class: 'ct-no', 'aria-hidden': 'true' }, String(i + 1)), b.judul), h('span', { class: 'ct-jenis' }, NAMA_JENIS[b.jenis] || '')),
+      h('div', { class: 'ct-bagian-kepala' }, h('h2', { id: idB(b) + '-j', tabindex: '-1' }, h('span', { class: 'ct-no', 'aria-hidden': 'true' }, String(i + 1)), b.judul),
+        h('span', { class: 'ct-kepala-kanan' }, h('span', { class: 'ct-jenis' }, NAMA_JENIS[b.jenis] || ''), h('a', { class: 'ct-naik', href: UKP.href('contekan', { jalur: j.id }), 'aria-label': 'Kembali ke daftar isi', onclick: keIsi }, 'Daftar isi'))),
       GAMBAR[b.jenis](b),
       b.dasar ? h('p', { class: 'ct-dasar' }, h('span', { class: 'ct-tanda' }, 'Dasar'), ' ', b.dasar) : null))));
     // v10.4.0: tautan ke cheat sheet lain hanya dalam kelompok yang sama (UKP C atau Ujian Profesi) dan hanya yang sudah punya isi
@@ -193,5 +204,5 @@
     const F = FK(); if (tingkat !== 'C' || !F || !F.semua().length) return null;
     return UKP.link([h('span', { class: 'fokus-ajak-isi' }, h('span', { class: 'fokus-ajak-judul' }, JUDUL_AJAK), h('span', { class: 'fokus-ajak-ket' }, 'Latihan intens dan cheat sheet.')), ikon('chevron-kanan', 'fokus-ajak-chev', true)], 'fokus', null, 'card fokus-ajak');
   };
-  UKP.fokusHalaman = { JUDUL_AJAK, JUDUL_AJAK_PROFESI, KET_AJAK_PROFESI, JUDUL_HALAMAN, N_PILIH, paramsIntens, paramsMabar, paramsSimulasi, profesiUtama, kalimatKemajuan, kalimatTerlemah };
+  UKP.fokusHalaman = { tanpaLabel, JUDUL_AJAK, JUDUL_AJAK_PROFESI, KET_AJAK_PROFESI, JUDUL_HALAMAN, N_PILIH, paramsIntens, paramsMabar, paramsSimulasi, profesiUtama, kalimatKemajuan, kalimatTerlemah };
 })(typeof window !== 'undefined' ? window : globalThis);

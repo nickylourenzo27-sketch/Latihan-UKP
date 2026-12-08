@@ -626,8 +626,9 @@
     ['hadir30', '30 Hari Hadir', () => [UKP.hadir.rangkaian(), 30, 'hari rangkaian']],
     ['sesi25', '25 Sesi', s => [s.sesi.length, 25, 'sesi']],
     ['soal200', '200 Soal', s => [s.jawaban.length, 200, 'soal']],
-    ['lulus1', 'Memenuhi Batas 60', s => [s.simulasi.filter(x => x.selesai && x.skor >= 60).length, 1, 'simulasi ≥ 60']],
-    ['lulus2', 'Dua Kali Lulus', s => [s.simulasi.filter(x => x.selesai && x.skor >= 60).length, 2, 'simulasi ≥ 60']],
+    // v10.4.0: simulasi Ujian Profesi tidak dihitung (UKP.belajar.simulasiLulus)
+    ['lulus1', 'Memenuhi Batas 60', s => [UKP.belajar.simulasiLulus(s).length, 1, 'simulasi ≥ 60']],
+    ['lulus2', 'Dua Kali Lulus', s => [UKP.belajar.simulasiLulus(s).length, 2, 'simulasi ≥ 60']],
     ['stamina', 'Stamina Komprehensif', s => [s.simulasi.some(x => x.selesai && x.format === 'UKP' && !x.terbagi && !x.tanpaWaktu) ? 1 : 0, 1, 'komprehensif berwaktu']],
   ];
   // panel aksi sel peta kelemahan (Momen 4): latih, baca, kartu

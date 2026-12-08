@@ -1307,6 +1307,7 @@
       if (fn(L, 'aturTempoBersama')) L.aturTempoBersama(tempo);
       if (fn(L, 'aturBahasBersama')) aman(() => L.aturBahasBersama(bahas), null);
       const p = Object.assign({ mulai: true }, pSumber());
+      p.bersama = 1;   // v10.4.0: mulai langsung tanpa bendera bersama = latihan sendiri (js/views-belajar.js, mulaiSendiriLangsung)
       if (diRoom) p.room = 1;
       dlgMulai.close('ok'); UKP.go('latih', p);
     } }, UKP.icon('play', null, true), h('span', { class: 'teks-mulai' }, 'Mulai ' + nEfektif() + ' soal'));

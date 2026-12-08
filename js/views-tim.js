@@ -102,6 +102,12 @@
     return c.length && c[0].p < 80 ? c[0] : null;
   }
   const lulusSim = x => x && (typeof x.lulus === 'boolean' ? x.lulus : Number(x.skor) >= BATAS);
+  // v10.4.0 simulasi Ujian Profesi (format 'UPKP'): tidak bertingkat dan tanpa batas lulus resmi. Ditulis "Ujian profesi" dengan
+  // kata patokan, dan tidak dihitung sebagai simulasi UKP yang memenuhi batas
+  const simProfesi = x => !!x && x.format === 'UPKP';
+  const statusSim = x => simProfesi(x) ? (lulusSim(x) ? 'Memenuhi patokan 60' : 'Di bawah patokan 60') : (lulusSim(x) ? 'Memenuhi batas 60' : 'Belum lulus');
+  const jenisSim = x => simProfesi(x) ? 'Ujian profesi' : (x && x.tingkat ? 'Tingkat ' + x.tingkat : '');
+  const simUKP = daftar => (Array.isArray(daftar) ? daftar : []).filter(x => !simProfesi(x));
 
   // ---------- format waktu ----------
   const z2 = n => String(n).padStart(2, '0');
@@ -425,9 +431,8 @@
   }
   function simSel(n) {
     const x = n.simTerakhir; if (!x) return h('span', { class: 'meta' }, 'Belum simulasi');
-    const lulus = lulusSim(x);
     return h('span', { class: 'tim-sim' }, h('span', { class: 'tim-angka' }, String(Math.round(Number(x.skor) || 0))),
-      h('span', { class: 'meta' }, (lulus ? 'Memenuhi batas 60' : 'Belum lulus') + ' · ' + (x.tingkat ? 'Tingkat ' + x.tingkat + ' · ' : '') + tgl(ms(x.selesai))));
+      h('span', { class: 'meta' }, statusSim(x) + ' · ' + (jenisSim(x) ? jenisSim(x) + ' · ' : '') + tgl(ms(x.selesai))));
   }
 
   function bagianRingkas(daftar) {
@@ -435,13 +440,14 @@
     const aktif = daftar.filter(a => a.aktif7).length;
     const ak = daftar.filter(a => a.akurasi7 != null);
     const rata = ak.length ? Math.round(ak.reduce((s, a) => s + a.akurasi7, 0) / ak.length) : null;
-    const sims = [].concat(...daftar.map(a => a.simulasi));
+    const sims = simUKP([].concat(...daftar.map(a => a.simulasi)));   // v10.4.0: tanpa simulasi Ujian Profesi
     const lulus = sims.filter(lulusSim).length;
+    const adaProfesi = daftar.some(a => (a.simulasi || []).some(simProfesi));   // v10.4.0: Ujian Profesi tidak ikut hitungan ini, katakan terang
     const belum = daftar.filter(a => !a.latih7);
     return h('div', { class: 'pita-stat tim-pita' },
       tile({ label: 'Aktif 7 hari', nilai: aktif + ' dari ' + n, sub: 'latihan atau simulasi' }),
       tile({ label: 'Rata-rata akurasi 7 hari', nilai: rata == null ? null : rata + '%', sub: ak.length ? 'dari ' + ak.length + ' anggota' : 'belum ada latihan' }),
-      tile({ label: 'Simulasi memenuhi batas 60', nilai: lulus + ' dari ' + sims.length, sub: sims.length ? 'maks. 10 terakhir per anggota' : 'belum ada simulasi' }),
+      tile({ label: 'Simulasi memenuhi batas 60', nilai: lulus + ' dari ' + sims.length, sub: (sims.length ? 'maks. 10 terakhir per anggota' : adaProfesi ? 'belum ada simulasi UKP' : 'belum ada simulasi') + (adaProfesi ? ' · ujian profesi tidak dihitung' : '') }),
       tile({ label: 'Belum latihan 7 hari', nilai: String(belum.length), sub: belum.length ? belum.slice(0, 3).map(a => a.nama).join(', ') + (belum.length > 3 ? ' +' + (belum.length - 3) : '') : 'semua anggota berlatih' }));
   }
 
@@ -576,8 +582,8 @@
     const kepala = ['Nama', 'Tingkat', 'Sumber', 'Sesi harian 7 hari', 'Soal latihan 7 hari', 'Hari berlatih 7 hari', 'Akurasi 7 hari (%)', 'Soal latihan', 'Benar', 'Fokus kelompok', 'Akurasi fokus (%)', 'Skor simulasi terakhir', 'Status simulasi terakhir', 'Tanggal simulasi terakhir', 'Simulasi memenuhi batas', 'Jumlah simulasi', 'Hari hadir 14 hari', 'Rangkaian hari', 'Terakhir aktif'];
     const rows = daftar.map(n => [n.nama + (n.saya ? ' (Anda)' : ''), n.tingkat || '', sumberTeks(n), n.sesi7, n.soal7 == null ? '' : n.soal7, n.hari7 == null ? '' : n.hari7, n.akurasi7 == null ? '' : n.akurasi7, n.total, n.benar,
       n.fokus ? n.fokus.kode : '', n.fokus ? n.fokus.p : '',
-      n.simTerakhir ? Math.round(Number(n.simTerakhir.skor) || 0) : '', n.simTerakhir ? (lulusSim(n.simTerakhir) ? 'Memenuhi batas 60' : 'Belum lulus') : '', n.simTerakhir ? tgl(ms(n.simTerakhir.selesai)) : '',
-      n.simulasi.filter(lulusSim).length, n.simulasi.length, n.hadir14, n.rangkaian, n.aktivitas ? tgl(n.aktivitas) + ' ' + jam(n.aktivitas) : '']);
+      n.simTerakhir ? Math.round(Number(n.simTerakhir.skor) || 0) : '', n.simTerakhir ? statusSim(n.simTerakhir) + (simProfesi(n.simTerakhir) ? ' (Ujian profesi)' : '') : '', n.simTerakhir ? tgl(ms(n.simTerakhir.selesai)) : '',
+      simUKP(n.simulasi).filter(lulusSim).length, n.simulasi.length, n.hadir14, n.rangkaian, n.aktivitas ? tgl(n.aktivitas) + ' ' + jam(n.aktivitas) : '']);
     return '﻿' + [kepala].concat(rows).map(r => r.map(sel).join(';')).join('\r\n') + '\r\n';
   }
   function ekspor() {
@@ -1072,7 +1078,7 @@
     if (skor) {
       const dari = nm => skor.find(x => kunciNama(x.nama) === kunciNama(nm)) || null;
       const baris = (label, f) => [label, '', '', ''].concat(nama.map(nm => { const x = dari(nm); return x ? f(x) : ''; }));
-      atas.push(baris('skor', x => angkaKoma(x.skor)), baris('lulus', x => x.lulus ? 'ya' : 'kurang ' + x.kurang + ' soal'),
+      atas.push(baris('skor', x => angkaKoma(x.skor)), baris(ev.profesi ? 'memenuhi patokan' : 'lulus', x => x.lulus ? 'ya' : 'kurang ' + x.kurang + ' soal'),
         baris('benar', x => x.benar), baris('salah', x => x.salah), baris('kosong', x => x.kosong), baris('ragu', x => x.nRagu));
     }
     return '﻿' + [['id', 'kode', 'topik', 'kunci'].concat(nama)].concat(atas, rows).map(r => r.map(selCsv).join(';')).join('\r\n') + '\r\n';
@@ -1080,6 +1086,8 @@
   const angkaKoma = x => String(Math.round((Number(x) || 0) * 10) / 10).replace('.', ',');
   const mmss = d => { d = Math.max(0, Math.round(Number(d) || 0)); return Math.floor(d / 60) + ':' + z2(d % 60); };
   const batasLulus = () => { const b = UKP.belajar && Number(UKP.belajar.BATAS_LULUS); return b > 0 ? b : BATAS; };
+  // v10.4.0 ujian tim berisi soal Ujian Profesi (ev.profesi dari UKP.belajar.evaluasiSesi): angka 60 disebut patokan, bukan batas lulus
+  const jumlahLulus = (ev, a, n) => a + ' dari ' + n + ' memenuhi patokan ' + batasLulus();
   const namaPendek = nm => nm.length > 8 ? nm.slice(0, 7) + '…' : nm;
   const hasilSel = j => j.o === '-' ? 'kosong' : j.b ? 'benar' : 'salah';   // nilai atribut data-hasil (gaya); teks layar lewat teksHasil
   const teksHasil = hs => hs === 'kosong' ? 'tidak menjawab' : hs;
@@ -1106,7 +1114,7 @@
     if (adalahUjian(ev)) {
       const sk = ev.skor; const rata = sk.length ? sk.reduce((a, x) => a + x.skor, 0) / sk.length : null;
       return { jenis: 'Ujian tim' + (ev.judul ? ' · ' + ev.judul : ''), ujian: true,
-        meta: ev.nSoal + ' soal · ' + ev.nPeserta + ' orang' + (rata != null ? ' · rata-rata skor ' + angkaKoma(rata) + ' · ' + sk.filter(x => x.lulus).length + ' dari ' + sk.length + ' lulus' : '') };
+        meta: ev.nSoal + ' soal · ' + ev.nPeserta + ' orang' + (rata != null ? ' · rata-rata skor ' + angkaKoma(rata) + ' · ' + sk.filter(x => x.lulus).length + ' dari ' + sk.length + (ev.profesi ? ' memenuhi patokan' : ' lulus') : '') };
     }
     // v9.2 G3: angka tim = skor tim (benar ÷ jawaban yang masuk), sama dengan kop evaluasi
     const t = ev.nSoal && ev.nPeserta ? angkaTim(sesi, ev) : null;
@@ -1363,7 +1371,9 @@
     const baris = [];
     if (adalahUjian(ev)) {
       const sk = ev.skor; const rata = sk.length ? sk.reduce((a, x) => a + x.skor, 0) / sk.length : 0;
-      baris.push(kapan + ': ujian tim ' + (ev.judul ? ev.judul + ' · ' : '') + ev.nSoal + ' soal · rata-rata tim ' + angkaKoma(rata) + ' · ' + sk.filter(x => x.lulus).length + ' dari ' + sk.length + ' lulus (batas ' + batasLulus() + ')');
+      const awalU = kapan + ': ujian tim ' + (ev.judul ? ev.judul + ' · ' : '');
+      baris.push(ev.profesi ? awalU + ev.nSoal + ' soal · rata-rata tim ' + angkaKoma(rata) + ' · ' + jumlahLulus(ev, sk.filter(x => x.lulus).length, sk.length)
+        : awalU + ev.nSoal + ' soal · rata-rata tim ' + angkaKoma(rata) + ' · ' + sk.filter(x => x.lulus).length + ' dari ' + sk.length + ' lulus (batas ' + batasLulus() + ')');
     } else {
       const t = angkaTim(sesi, ev); let total = null;
       try { const st = infoRoom() ? ruangR().state() : null; total = st && st.room && Array.isArray(st.room.peserta) ? st.room.peserta.length : null; } catch (e) { total = null; }
@@ -1389,11 +1399,13 @@
       const sk = ev.skor; const x = namaSesi ? sk.find(y => kunciNama(y.nama) === kSaya) : null;
       const rata = sk.length ? sk.reduce((a, y) => a + y.skor, 0) / sk.length : 0; const nL = sk.filter(y => y.lulus).length;
       wadah.append(h('section', { class: 'card eval-anggota', 'aria-label': 'Hasil Anda' },
-        x ? h('p', { class: 'eval-anggota-skor', 'data-k': 'skor-saya', 'data-lulus': x.lulus ? '' : null }, h('span', { class: 'eval-skor-besar tim-angka', 'data-nada': x.lulus ? null : 'attn' }, 'Skor Anda ' + angkaKoma(x.skor)), ' · ', x.lulus ? 'Lulus' : 'kurang ' + x.kurang + ' soal')
+        x ? h('p', { class: 'eval-anggota-skor', 'data-k': 'skor-saya', 'data-lulus': x.lulus ? '' : null }, h('span', { class: 'eval-skor-besar tim-angka', 'data-nada': x.lulus ? null : 'attn' }, 'Skor Anda ' + angkaKoma(x.skor)), ' · ', x.lulus ? (ev.profesi ? 'Memenuhi patokan ' + bt : 'Lulus') : 'kurang ' + x.kurang + ' soal' + (ev.profesi ? ' dari patokan ' + bt : ''))
           : h('p', { class: 'meta', 'data-k': 'skor-saya' }, saya ? 'Nama ' + saya + ' tidak ada di hasil ini.' : 'Nama Anda belum diatur di perangkat ini.'),
-        x ? UKP.c.barMini(x.skor, { acuan: bt, nada: x.lulus ? null : 'attn', label: 'Skor Anda ' + angkaKoma(x.skor) + ' dari 100, batas lulus ' + bt }) : null,
+        x ? UKP.c.barMini(x.skor, { acuan: bt, nada: x.lulus ? null : 'attn', label: 'Skor Anda ' + angkaKoma(x.skor) + ' dari 100, ' + (ev.profesi ? 'patokan ' : 'batas lulus ') + bt }) : null,
         x ? h('p', { class: 'meta' }, [x.benar + ' benar', x.salah + ' salah', x.kosong ? x.kosong + ' tidak menjawab' : null, x.nRagu ? x.nRagu + ' ragu' : null].filter(Boolean).join(' · ')) : null,
-        h('p', { class: 'eval-anggota-tim', 'data-k': 'rata-tim' }, 'Rata-rata tim ' + angkaKoma(rata) + ' · ' + nL + ' dari ' + sk.length + ' lulus (batas ' + bt + ')')));
+        x && ev.profesi && x.perBagian && x.perBagian.length ? h('p', { class: 'meta', 'data-k': 'bagian-saya' }, x.perBagian.map(b => b.judul + ' ' + b.benar + '/' + b.n).join(' · ')) : null,
+        ev.profesi ? h('p', { class: 'small muted', 'data-k': 'patokan-ket' }, 'Batas lulus resmi Ujian Profesi belum diketahui. Angka ' + bt + ' hanya patokan.') : null,
+        h('p', { class: 'eval-anggota-tim', 'data-k': 'rata-tim' }, ev.profesi ? 'Rata-rata tim ' + angkaKoma(rata) + ' · ' + jumlahLulus(ev, nL, sk.length) : 'Rata-rata tim ' + angkaKoma(rata) + ' · ' + nL + ' dari ' + sk.length + ' lulus (batas ' + bt + ')')));
     } else {
       const t = angkaTim(sesi, ev); const bl = bahasLagi(sesi, ev);
       const pSaya = namaSesi ? ev.peserta.find(p => p.nama === namaSesi) : null;
@@ -1608,8 +1620,9 @@
     const rata = N ? sk.reduce((a, x) => a + x.skor, 0) / N : 0; const nLulus = sk.filter(x => x.lulus).length;
     const kosong = sk.reduce((a, x) => a + x.kosong, 0), ragu = sk.reduce((a, x) => a + x.nRagu, 0);
     return h('div', { class: 'pita-stat tim-pita eval-pita', 'data-k': 'pita-ujian' },
-      tile({ label: 'Rata-rata skor', nilai: angkaKoma(rata), sub: 'batas lulus ' + bt }),
-      tile({ label: 'Lulus (≥ ' + bt + ')', nilai: nLulus + ' dari ' + N, sub: nLulus === N ? 'semua lulus' : (N - nLulus) + ' orang belum lulus' }),
+      tile({ label: 'Rata-rata skor', nilai: angkaKoma(rata), sub: (ev.profesi ? 'patokan ' : 'batas lulus ') + bt }),
+      ev.profesi ? tile({ label: 'Memenuhi patokan (≥ ' + bt + ')', nilai: nLulus + ' dari ' + N, sub: nLulus === N ? 'semua memenuhi' : (N - nLulus) + ' orang di bawah patokan' })
+        : tile({ label: 'Lulus (≥ ' + bt + ')', nilai: nLulus + ' dari ' + N, sub: nLulus === N ? 'semua lulus' : (N - nLulus) + ' orang belum lulus' }),
       tile({ label: 'Tidak menjawab', nilai: String(kosong), sub: 'kali, semua orang' }),
       tile({ label: 'Ragu', nilai: String(ragu), sub: 'jawaban bertanda ragu' }));
   }
@@ -1620,14 +1633,30 @@
       return h('li', { 'data-k': 'skor-' + x.nama, 'data-lulus': x.lulus ? '' : null },
         h('span', { class: 'eval-nama', title: x.nama }, x.nama),
         h('span', { class: 'eval-skor-besar tim-angka', 'data-nada': x.lulus ? null : 'attn' }, angkaKoma(x.skor)),
-        h('span', { class: 'eval-skor-status' }, x.lulus ? UKP.c.pill('Lulus', 'ok', 'check') : UKP.c.pill('kurang ' + x.kurang + ' soal', 'attn')),
-        UKP.c.barMini(x.skor, { acuan: bt, nada: x.lulus ? null : 'attn', label: x.nama + ': skor ' + angkaKoma(x.skor) + ' dari 100, batas lulus ' + bt }),
+        h('span', { class: 'eval-skor-status' }, x.lulus ? UKP.c.pill(ev.profesi ? 'memenuhi patokan' : 'Lulus', 'ok', 'check') : UKP.c.pill('kurang ' + x.kurang + ' soal', 'attn')),
+        UKP.c.barMini(x.skor, { acuan: bt, nada: x.lulus ? null : 'attn', label: x.nama + ': skor ' + angkaKoma(x.skor) + ' dari 100, ' + (ev.profesi ? 'patokan ' : 'batas lulus ') + bt }),
         h('span', { class: 'meta eval-skor-rinci' }, rinci));
     }));
-    return UKP.c.sect({ judul: 'Skor per orang', meta: 'skor = benar ÷ soal × 100 · lulus ≥ ' + bt, isi: daftar });
+    return UKP.c.sect({ judul: 'Skor per orang', meta: 'skor = benar ÷ soal × 100 · ' + (ev.profesi ? 'patokan ' + bt + ', batas lulus resmi belum diketahui' : 'lulus ≥ ' + bt), isi: daftar });
   }
   // mode ujian: persen benar per kelompok soal (baris) per orang (kolom); sel < 60% bernada
+  // v10.4.0 ujian tim Ujian Profesi: baris = bagian (Kode Etik, Standar Profesi, PMK 55), karena semua soalnya satu kelompok (E)
+  function bagianPerBagian(ev) {
+    const bg = (ev.skor[0] && ev.skor[0].perBagian) || []; if (!bg.length) return null;
+    const bt = batasLulus();
+    const tbl = h('table', { class: 'tabel eval-kel' }, h('caption', { class: 'visually-hidden' }, 'Persen jawaban benar per bagian Ujian Profesi untuk tiap orang'),
+      h('thead', null, h('tr', null, h('th', { scope: 'col', class: 'eval-kel-kode' }, 'Bagian'), h('th', { scope: 'col', class: 'num' }, 'Soal'),
+        ev.skor.map(x => h('th', { scope: 'col', class: 'num', title: x.nama, abbr: x.nama }, namaPendek(x.nama))))),
+      h('tbody', null, bg.map((b, i) => h('tr', { 'data-k': 'bagian-' + b.jalur },
+        h('th', { scope: 'row', class: 'eval-kel-kode' }, h('span', { class: 'eval-kel-nama' }, b.judul)),
+        h('td', { class: 'num tim-angka' }, String(b.n)),
+        ev.skor.map(x => { const y = (x.perBagian || [])[i]; const p = y && y.n ? Math.round(y.benar / y.n * 100) : null;
+          return h('td', { class: 'num' }, p == null ? '-' : h('span', { class: 'eval-kel-sel tim-angka', 'data-nada': p < bt ? 'attn' : null, title: x.nama + ': ' + y.benar + ' dari ' + y.n + ' benar' }, p + '%')); })))));
+    const wrap = UKP.c.tabelWrap('Persen benar per bagian', tbl); wrap.classList.add('eval-kel-wrap');
+    return UKP.c.sect({ judul: 'Per bagian', meta: 'persen benar · di bawah patokan ' + bt + '% ditandai', isi: wrap });
+  }
   function bagianPerKelompok(ev) {
+    if (ev.profesi) return bagianPerBagian(ev);
     const kode = []; const n = {};
     ev.skor.forEach(x => (x.perKelompok || []).forEach(k => { if (kode.indexOf(k.kode) < 0) { kode.push(k.kode); n[k.kode] = k.n; } }));
     if (!kode.length) return null;
@@ -1913,7 +1942,7 @@
       const s = UKP.store.get(); const maks = L.MAKS_PESERTA || 12;
       const peserta = (Array.isArray(sesi.peserta) ? sesi.peserta : []).filter(n => typeof n === 'string' && n.trim()).slice(0, maks);
       if (peserta.length) { s.bersama = { aktif: true, peserta }; UKP.store.save(); }
-      UKP.go('latih', { ids: ada.join(','), mulai: true });
+      UKP.go('latih', { ids: ada.join(','), mulai: true, bersama: 1 });
     };
   }
 
@@ -2024,9 +2053,9 @@
         : h('p', { class: 'meta' }, 'Belum cukup data per topik.');
       const simNode = n.simulasi.length ? UKP.c.tabelWrap('Riwayat simulasi', h('table', { class: 'tabel' }, h('caption', { class: 'visually-hidden' }, 'Riwayat simulasi ' + n.nama),
         h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Tanggal'), h('th', { scope: 'col' }, 'Tingkat'), h('th', { scope: 'col', class: 'num' }, 'Skor'), h('th', { scope: 'col', class: 'num' }, 'Benar · salah · tidak dijawab'), h('th', { scope: 'col', class: 'num' }, 'Menit'), h('th', { scope: 'col' }, 'Status'))),
-        h('tbody', null, n.simulasi.map(x => h('tr', null, h('td', null, tgl(ms(x.selesai))), h('td', null, x.tingkat || '–'), h('td', { class: 'num' }, String(Math.round(Number(x.skor) || 0))),
+        h('tbody', null, n.simulasi.map(x => h('tr', null, h('td', null, tgl(ms(x.selesai))), h('td', null, simProfesi(x) ? 'Ujian profesi' : x.tingkat || '–'), h('td', { class: 'num' }, String(Math.round(Number(x.skor) || 0))),
           h('td', { class: 'num' }, (x.benar || 0) + ' · ' + (x.salah || 0) + ' · ' + (x.kosong || 0)), h('td', { class: 'num' }, x.menit != null ? String(Math.round(x.menit)) : '–'),
-          h('td', null, lulusSim(x) ? 'Memenuhi batas 60' : 'Belum lulus')))))) : h('p', { class: 'meta' }, 'Belum ada simulasi.');
+          h('td', null, statusSim(x))))))) : h('p', { class: 'meta' }, 'Belum ada simulasi.');
       const hapus = n.lokal ? h('button', { type: 'button', class: 'btn btn-ghost', 'data-k': 'hapus-lokal', onclick: async () => {
         const ya = await UKP.konfirmasi('Hapus data anggota ini?', 'Semua jawaban latihan bersama milik ' + n.nama + ' di perangkat ini akan dihapus. Tindakan ini tidak dapat dibatalkan.', { ya: 'Hapus', bahaya: true });
         if (!ya) return; hapusPesertaLokal(namaLokal); UKP.toast('Data ' + n.nama + ' dihapus.', { lintasRute: true }); UKP.go('tim', {}, { replace: true }); } }, UKP.icon('hapus', null, true), 'Hapus data anggota ini')

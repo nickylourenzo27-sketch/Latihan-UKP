@@ -1059,6 +1059,9 @@
     const fmt = ((((UKP.ref || {}).ujian || {}).format || {}).UKP || {})[tingkat] || {};
     const simAkhir = (s.simulasi || []).filter(x => x && x.selesai).slice(-1)[0];
     const laptop = 'Lebih nyaman di laptop.';
+    // v10.4.0: fokus belajar Ujian profesi: Simulasi dibuka dengan format Ujian profesi, jadi menitnya dari perkiraan waktu ujian itu
+    const ujProfesi = UKP.fokusHalaman && typeof UKP.fokusHalaman.profesiUtama === 'function' && UKP.fokusHalaman.profesiUtama() && L.fokus && typeof L.fokus.ujian === 'function' ? L.fokus.ujian() : null;
+    const menitSim = ujProfesi ? ujProfesi.menit : fmt.menit;
     // v10.3.0: ajakan Fokus UKP C hanya untuk profil tingkat C (halamannya sendiri terbuka untuk semua tingkat lewat menu Lainnya)
     const barisFokus = tingkat === 'C' && UKP.views.fokus && UKP.fokusC ? barisDaftar('Fokus UKP C: BUT dan Pajak Internasional', 'Latihan intens dan cheat sheet', 'fokus', null, 'bv-fokus') : null;
     // v10.4.0: setelan Fokus belajar saya = Ujian profesi mengganti baris itu dengan Fokus Ujian Profesi, untuk semua tingkat
@@ -1067,7 +1070,7 @@
       barisAjak,
       barisDaftar('Mode mabar', metaRoom(), 'room', null, 'bv-mabar'),
       barisDaftar('Ulang soal yang salah', nSalah ? nSalah + ' soal di Buku Kesalahan' : 'Belum ada soal yang salah', 'latih', nSalah ? { hanyaSalah: true, n: 10, mulai: true } : null, 'bv-ulang'),
-      barisDaftar('Simulasi ujian', simAkhir ? 'Terakhir: skor ' + fmtSkor(simAkhir.skor) + '. ' + laptop : (fmt.menit ? fmt.menit + ' menit. ' : '') + laptop, 'simulasi', null, 'bv-simulasi'))));
+      barisDaftar('Simulasi ujian', simAkhir ? 'Terakhir: skor ' + fmtSkor(simAkhir.skor) + '. ' + laptop : (menitSim ? menitSim + ' menit. ' : '') + laptop, 'simulasi', null, 'bv-simulasi'))));
 
     isi.appendChild(h('section', { class: 'bv-bagian bv-bagian-hari', 'aria-labelledby': 'sh-judul' },
       h('h2', { class: 'bv-bagian-judul', id: 'sh-judul' }, 'Soal hari ini'),

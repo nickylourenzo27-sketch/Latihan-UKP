@@ -824,17 +824,21 @@
     if (o.tanpaSakelar) sw.hidden = true;
     // v8.1 tempo latihan bersama: Ujian (2,1 mnt/soal, sama dengan UKP; bawaan) · Longgar (2,5 mnt/soal); disimpan di s.bersama.tempo
     const fmtMnt = d => String((Math.round(d / 6) / 10).toFixed(1)).replace('.', ',');
-    const dUjian = L.tempoUjian ? L.tempoUjian(s.profil && s.profil.tingkat) : 126; const dLonggar = L.TEMPO_LONGGAR || 150;
+    // v10.4.0 o.detikUjian(): detik per soal "Seperti ujian" dari pemanggil (jalur Ujian Profesi: 72 detik); 0 atau tidak ada = tempo UKP
+    const dProfesi = (() => { try { return typeof o.detikUjian === 'function' ? Math.max(0, Math.round(Number(o.detikUjian()) || 0)) : 0; } catch (e) { return 0; } })();
+    const tempoKini = () => { const t = L.tempoBersama ? L.tempoBersama() : { mode: 'ujian', detik: dUjian }; return dProfesi && t.mode === 'ujian' ? { mode: t.mode, detik: dProfesi } : t; };
+    const dUjian = dProfesi || (L.tempoUjian ? L.tempoUjian(s.profil && s.profil.tingkat) : 126); const dLonggar = L.TEMPO_LONGGAR || 150;
     const fu = L.formatUjianTingkat ? L.formatUjianTingkat(s.profil && s.profil.tingkat) : { menit: 210, soal: 100 };
+    const ujP = (dProfesi && L.fokus && L.fokus.ujian && L.fokus.ujian()) || { menit: 120, n: 100 };
     // v9.3 W1: label "Waktu mengerjakan per soal" dengan pilihan yang sama seperti dialog Mulai room ("Seperti ujian 2,1 menit" · "Lebih santai 2,5 menit")
     const segTempo = UKP.c.segmen({ id: id + '-tempo', label: 'Waktu mengerjakan per soal', aktif: L.tempoBersama ? L.tempoBersama().mode : 'ujian',
       // v9.4 W: pilihan ketiga "Tanpa batas" (s.bersama.tempo 'bebas'): tanpa hitung mundur
       opsi: [{ nilai: 'ujian', label: 'Seperti ujian', sub: fmtMnt(dUjian) + ' menit' }, { nilai: 'longgar', label: 'Lebih santai', sub: fmtMnt(dLonggar) + ' menit' }, { nilai: 'bebas', label: 'Tanpa batas', sub: 'tanpa hitung mundur' }],
-      onPilih: v => { const t = L.aturTempoBersama ? L.aturTempoBersama(v) : { mode: v }; umumkan(t.mode === 'bebas' ? 'Waktu mengerjakan tanpa batas dipilih. Tidak ada hitung mundur.' : 'Waktu mengerjakan ' + fmtMnt(t.detik || (v === 'longgar' ? dLonggar : dUjian)) + ' menit per soal dipilih.'); gambarPenjelasTempo(); gambarRingkasWaktu(); if (o.onUbah) { try { o.onUbah({ aktif: b.aktif, peserta: b.peserta.slice(), tempo: t.mode }); } catch (e) { console.error(e); } } } });
+      onPilih: v => { const t0 = L.aturTempoBersama ? L.aturTempoBersama(v) : { mode: v }; const t = dProfesi && t0.mode === 'ujian' ? { mode: 'ujian', detik: dProfesi } : t0; umumkan(t.mode === 'bebas' ? 'Waktu mengerjakan tanpa batas dipilih. Tidak ada hitung mundur.' : 'Waktu mengerjakan ' + fmtMnt(t.detik || (v === 'longgar' ? dLonggar : dUjian)) + ' menit per soal dipilih.'); gambarPenjelasTempo(); gambarRingkasWaktu(); if (o.onUbah) { try { o.onUbah({ aktif: b.aktif, peserta: b.peserta.slice(), tempo: t.mode }); } catch (e) { console.error(e); } } } });
     segTempo.classList.add('bersama-tempo');
     const bantuTempo = h('p', { class: 'bantu bantu-tempo' });
     const gambarPenjelasTempo = () => { const bebas = (L.tempoBersama ? L.tempoBersama().mode : 'ujian') === 'bebas';
-      bantuTempo.textContent = bebas ? 'Tanpa batas: tidak ada hitung mundur. Cocok untuk belajar sambil membahas.' : 'Seperti ujian = waktu UKP: ' + fu.menit + ' menit untuk ±' + fu.soal + ' soal.';
+      bantuTempo.textContent = bebas ? 'Tanpa batas: tidak ada hitung mundur. Cocok untuk belajar sambil membahas.' : dProfesi ? 'Seperti ujian = perkiraan waktu Ujian Profesi: ' + ujP.menit + ' menit untuk ' + ujP.n + ' soal.' : 'Seperti ujian = waktu UKP: ' + fu.menit + ' menit untuk ±' + fu.soal + ' soal.';
       bantuTempo.toggleAttribute('data-bebas', bebas); };
     gambarPenjelasTempo();
     segTempo.appendChild(bantuTempo);
@@ -850,7 +854,7 @@
     const ringkasWaktu = segBahas ? h('p', { class: 'small muted bersama-ringkas-waktu', 'aria-live': 'off' }) : null;
     function gambarRingkasWaktu() {
       if (!ringkasWaktu) return;
-      const n = Math.max(0, Math.round(Number(o.nSoal()) || 0)); const t = L.tempoBersama ? L.tempoBersama() : { detik: dUjian };
+      const n = Math.max(0, Math.round(Number(o.nSoal()) || 0)); const t = tempoKini();
       ringkasWaktu.textContent = UKP.c.teksWaktuBersama(n, t.detik, bahasKini());
       ringkasWaktu.hidden = !n;
     }
@@ -1306,13 +1310,22 @@
   function tulisTitikSendiri(t) {
     try { const ss = root.sessionStorage; if (!ss) return false; if (t) ss.setItem(KUNCI_SENDIRI, JSON.stringify(t)); else ss.removeItem(KUNCI_SENDIRI); return true; } catch (e) { return false; }
   }
+  // v10.4.0: permintaan mulai langsung ({ mulai: true }, mis. Latih intens, tautan Latih di halaman hasil) tanpa bendera bersama selalu
+  // latihan sendiri, walau setelan Latihan bersama masih menyala dari kunjungan sebelumnya. Tidak berlaku bila pemanggil meminta bersama
+  // (bersama, room, ids dari sesi tim, lanjut), bila ada latihan bersama yang belum selesai (kartu Lanjutkan yang tampil), atau bila
+  // rute dipulihkan saat muat ulang. o = { params, bisaLanjut, pulih }
+  function mulaiSendiriLangsung(o) {
+    const p = (o && o.params) || {};
+    if (!o || !p.mulai || p.bersama || p.room || p.ids || p.lanjut) return false;
+    return !o.bisaLanjut && !o.pulih;
+  }
   // v9.7.3 (b): rute { mulai } / { ids } yang dipulihkan saat muat ulang selama latihan bersama aktif tidak memulai latihan bersama baru
   // (mis. entri riwayat buatan versi lama tanpa titik lanjut bersama); saringan yang tampil
   function bolehMulaiDariRute(o) {
     const p = (o && o.params) || {};
     return !(o && o.pulih && o.adaPeserta && (p.mulai || p.ids));
   }
-  UKP.latihBank = { harusLanjut, papanDiTabLain, catatTabLain, nomorLanjut, teksGantiSesi, akhiriSesiLama, bolehGantiSesi, buatPenjagaMulai, dataSoalKurang, periksaLanjut, bolehLangsungMulai, pasangSimpanPergi, beritaPenuh, urutLatih, adaPetaResmi, saringResmi, luarResmi, teksBankKurang, jumlahMulaiRoom, nLatihTopik, nLatihDari, nLatihSalah,
+  UKP.latihBank = { mulaiSendiriLangsung, harusLanjut, papanDiTabLain, catatTabLain, nomorLanjut, teksGantiSesi, akhiriSesiLama, bolehGantiSesi, buatPenjagaMulai, dataSoalKurang, periksaLanjut, bolehLangsungMulai, pasangSimpanPergi, beritaPenuh, urutLatih, adaPetaResmi, saringResmi, luarResmi, teksBankKurang, jumlahMulaiRoom, nLatihTopik, nLatihDari, nLatihSalah,
     KUNCI_SENDIRI, kunciRute, saringanTitik, buatTitikSendiri, titikSendiriSah, pakaiTitikSendiri, bacaTitikSendiri, tulisTitikSendiri, bolehMulaiDariRute };
 
   // ================= LATIH =================
@@ -1327,6 +1340,7 @@
     let padaLepasRoom = null; // v8.2 B2: lepas pendengar room saat unmount (aktivitas room TIDAK diakhiri; pemandu bisa kembali)
     let lepasJalan = null; // v9.7.2: lepas pendengar pagehide dan kanal papan milik putaran jalankan() yang sedang tampil
     let dilepas = false; // v9.7.2: tampilan sudah dilepas router (pekerjaan tertunda tidak boleh memulai apa pun)
+    let aktifOtomatis = false; // v10.4.0: Latihan bersama dinyalakan oleh pembukaan halaman ini (params.bersama), belum oleh pengguna
     let titikSendiriAktif = false; // v9.7.3: tampilan ini menjalankan latihan sendiri; titik lanjutnya dihapus saat tampilan dilepas
     let titikSendiriDiabaikan = false; // v9.7.3: titik sah diabaikan karena Mode mabar aktif; ikut dihapus saat tampilan dilepas
     let gulirManual = false; // v9.7.3: latihan sendiri memasang history.scrollRestoration 'manual'; tampilan yang dilepas mengembalikan 'auto'
@@ -1342,6 +1356,8 @@
     // v10.3.0 f.fokus = id jalur Fokus UKP C (but | intl): pool = soal topik jalur itu, lintas tingkat; urutan lihat urutLatih
     const jalurF = id => typeof id === 'string' && L.fokus ? L.fokus.jalur(id) : null;
     f.fokus = jalurF(params.fokus) ? params.fokus : '';
+    // v10.4.0 latihan bersama pada jalur Ujian Profesi: "Seperti ujian" memakai perkiraan waktu Ujian Profesi (detik per soal); 0 = tempo UKP
+    const tempoFokus = () => (f.fokus && L.fokus && L.fokus.kelompok(f.fokus) === 'profesi' && typeof L.fokus.detikPerSoal === 'function' ? L.fokus.detikPerSoal() : 0);
     // v9.5 resmi=1: hanya soal dengan butir resmi tingkat target; diabaikan bila peta kosong atau saringan butir aktif
     const adaPeta = adaPetaResmi(); f.resmi = !!params.resmi && adaPeta;
     const resmiAktif = g => !!g.resmi && adaPeta && !g.butir;
@@ -1463,6 +1479,8 @@
       // v9.4 FA11: penentuan tempo lanjutan ada di MR.tempoLanjut (diuji di test/v94-w.test.js)
       const tl = lanjut ? MR.tempoLanjut(lanjut, tingkat) : null;
       const tb = tl ? { mode: tl.mode, detik: tl.detik } : (L.tempoBersama ? L.tempoBersama() : { mode: 'longgar', detik: 150 });
+      // v10.4.0: latihan bersama baru pada jalur Ujian Profesi dengan pilihan "Seperti ujian" memakai perkiraan waktu Ujian Profesi
+      if (!tl && peserta && tb.mode === 'ujian' && tempoFokus()) tb.detik = tempoFokus();
       const tanpaBatas = tb.mode === 'bebas';
       const detikTempo = tanpaBatas ? 0 : tb.detik;
       // v9.3 W1: waktu membahas per soal (0 = Bebas). Lanjutan: dari titik lanjut / rekaman (titik lanjut v9.2 tanpa field → Bebas)
@@ -2145,7 +2163,7 @@
     }
     let tUmum = null; // jeda pengumuman jumlah cocok
     // v9.7.3: navigasi di dalam aplikasi melepas tampilan: titik lanjut latihan sendiri dihapus (muat ulang tidak melepas tampilan)
-    const hasil = () => ({ node: page, unmount: () => { dilepas = true; if (titikSendiriAktif || titikSendiriDiabaikan) { titikSendiriAktif = false; titikSendiriDiabaikan = false; tulisTitikSendiri(null); } if (gulirManual) { gulirManual = false; try { root.history.scrollRestoration = 'auto'; } catch (e) {} } if (padaLepas) { try { padaLepas(); } catch (e) {} } if (padaLepasRoom) { try { padaLepasRoom(); } catch (e) {} } if (lepasJalan) { try { lepasJalan(); } catch (e) {} lepasJalan = null; } hentikanTempo(); hentikanSesi(); clearTimeout(tUmum); modeFokus(false); } });
+    const hasil = () => ({ node: page, unmount: () => { dilepas = true; if (aktifOtomatis) { aktifOtomatis = false; try { const bO = L.siapBersama(UKP.store.get()).bersama; if (bO.aktif) { bO.aktif = false; UKP.store.save(); } } catch (e) {} } if (titikSendiriAktif || titikSendiriDiabaikan) { titikSendiriAktif = false; titikSendiriDiabaikan = false; tulisTitikSendiri(null); } if (gulirManual) { gulirManual = false; try { root.history.scrollRestoration = 'auto'; } catch (e) {} } if (padaLepas) { try { padaLepas(); } catch (e) {} } if (padaLepasRoom) { try { padaLepasRoom(); } catch (e) {} } if (lepasJalan) { try { lepasJalan(); } catch (e) {} lepasJalan = null; } hentikanTempo(); hentikanSesi(); clearTimeout(tUmum); modeFokus(false); } });
     // G4: layar evaluasi latihan bersama menulis rute { evaluasi: <id> }. Muat ulang, atau kembali ke entri itu, membuka evaluasi sesi
     // yang sudah selesai di halaman yang sudah ada untuk rekaman sesi (#tim/sesi:<id>), sama dengan tombol Lihat hasil lengkap
     if (typeof params.evaluasi === 'string' && !params.lanjut && !params.mulai && !params.ids) {
@@ -2207,6 +2225,9 @@
       }
       mulaiLanjut(); return hasil();
     }
+    // v10.4.0: mulai langsung tanpa bendera bersama = latihan sendiri. Setelan Latihan bersama yang masih menyala dimatikan dulu (daftar
+    // nama tetap tersimpan), sama seperti saat halaman saringan dibuka dalam mode Sendiri
+    if (mulaiSendiriLangsung({ params, bisaLanjut: !!bisaLanjut, pulih: pulihRute })) { const bS = L.siapBersama(UKP.store.get()).bersama; if (bS.aktif) { bS.aktif = false; UKP.store.save(); } }
     // F2: rute yang dipulihkan saat muat ulang selama latihan bersama aktif tidak langsung memulai (bolehLangsungMulai)
     langsungMulai = bolehLangsungMulai({ params, bisaLanjut: !!bisaLanjut, pulih: pulihRute, adaPeserta: !!pesertaAktif() });
     // params.mulai / params.ids juga tidak memulai sesi bersama baru selama ada sesi yang bisa dilanjutkan (mis. muat ulang halaman:
@@ -2271,7 +2292,7 @@
     }
     // kelompok: jumlah dari pool() dengan kelompok itu (topik dilepas) dan saringan lain tetap; "(0)" + nonaktif bila habis
     function isiKelompok() {
-      opsiSemuaKel.textContent = laporanAktif() ? 'Semua kelompok laporan Tingkat ' + tingkatLap(f.laporan) : 'Semua kelompok Tingkat ' + tingkat;
+      opsiSemuaKel.textContent = f.fokus && jalurF(f.fokus) ? 'Semua soal ' + jalurF(f.fokus).judul : laporanAktif() ? 'Semua kelompok laporan Tingkat ' + tingkatLap(f.laporan) : 'Semua kelompok Tingkat ' + tingkat;
       selKode.querySelectorAll('option[value]:not([value=""])').forEach(o => { const n = pool({ kode: o.value, topik: '' }).length; o.textContent = o.value + ' · ' + K.namaKelompok(o.value) + (n ? '' : ' (0)'); o.disabled = !n && f.kode !== o.value; });
     }
     isiTopik();
@@ -2410,6 +2431,9 @@
     jumlah.className = 'visually-hidden';
     hitung();
     page.appendChild(metaCocok);
+    // v10.4.0: di bawah 1280 px ringkasan saringan (dan chip-chipnya) tidak tampil, jadi chip jalur fokus ditulis juga di sini
+    if (f.fokus) page.appendChild(h('div', { class: 'chip-row latih-chip latih-fokus-hp', role: 'group', 'aria-label': 'Jalur fokus' },
+      h('button', { type: 'button', class: 'chip', 'data-fokus': f.fokus, 'aria-label': 'Hapus saringan ' + L.fokus.label(f.fokus), onclick: () => hapusSaring({ fokus: '' }) }, L.fokus.label(f.fokus), ikon('x', null, true))));
     // v8.2 B2 (audit T3): segmen besar "Sendiri | Bersama · N orang" di atas kartu saringan; rincian peserta dan tempo hanya saat Bersama.
     // Perangkat di room: pemandu → tombol "Mulai latihan bersama di room" (params room); anggota → ajakan "Masuk room" alih-alih papan
     const sBer = L.siapBersama(UKP.store.get()).bersama;
@@ -2419,7 +2443,7 @@
     const peranR = peranRoom();
     modeLatih = params.bersama || (sBer.aktif && sBer.peserta.length) ? 'bersama' : 'sendiri';
     const pintuUjian = h('p', { class: 'pintu-ujian-tim small' }, h('a', { href: UKP.href ? UKP.href('simulasi', { tim: 1 }) : '#simulasi', class: 'tautan', onclick: e => { e.preventDefault(); UKP.go('simulasi', { tim: 1 }); } }, ikon('tim', null, true), 'Ujian tim: kunci dan nilai di akhir'));
-    const atur = peranR === 'anggota' ? null : UKP.c.aturBersama({ tanpaSakelar: true, nSoal: nMulai, onUbah: () => { labelSeg(); perbaruiTombol(nCocok); } });
+    const atur = peranR === 'anggota' ? null : UKP.c.aturBersama({ tanpaSakelar: true, nSoal: nMulai, detikUjian: tempoFokus, onUbah: () => { labelSeg(); perbaruiTombol(nCocok); } });
     aturWaktu = atur;
     const infoR = infoRoom();
     const ajakanRoom = peranR === 'anggota' ? h('div', { class: 'ajakan-room stack-xs' }, h('p', null, h('strong', null, 'Anda sedang di room' + (infoR && infoR.namaRoom ? ' "' + infoR.namaRoom + '"' : '') + '.')),
@@ -2438,7 +2462,13 @@
     const segModeEl = segMode;
     function labelSeg() { const b = segMode.querySelector('button[data-nilai="bersama"] > span'); if (b) b.textContent = labelBersama(); }
     // tautan "Latihan bersama" (sidebar, params.bersama) menyalakan mode bersama di perangkat ini
-    if (modeLatih === 'bersama' && atur && !(sBer.aktif && sBer.peserta.length)) { atur.aturAktif(true); labelSeg(); }
+    // v10.4.0: bila setelan itu belum menyala, penyalaan ini sementara. Meninggalkan halaman tanpa menyentuh apa pun mematikannya lagi
+    // (unmount), supaya sekadar membuka Mode mabar tidak mengubah latihan berikutnya menjadi latihan bersama. Sentuhan apa pun di
+    // halaman ini (ketuk, ubah, ketik) menjadikannya pilihan pengguna
+    if (modeLatih === 'bersama' && atur && !(sBer.aktif && sBer.peserta.length)) {
+      const sudah = !!sBer.aktif; atur.aturAktif(true); labelSeg();
+      if (!sudah) { aktifOtomatis = true; ['click', 'change', 'input'].forEach(nm => page.addEventListener(nm, () => { aktifOtomatis = false; }, true)); }
+    }
     if (modeLatih === 'sendiri' && sBer.aktif && atur) atur.aturAktif(false);
     perbaruiTombol(nCocok);
     // v9.5.3 Bx3 (peninjau): lipatan terbuka bila ada saringan lanjutan yang aktif, dihitung sesudah mode diketahui (waktu ketat tidak dihitung di mode Bersama)

@@ -647,7 +647,7 @@
     const mode = sesi.mode === 'ujian' ? 'ujian' : 'latihan';
     return { nSoal, nPeserta, menit, peserta: hasilP, soal, tersulit, topikTim,
       mode, judul: typeof sesi.judul === 'string' && sesi.judul ? sesi.judul : null,
-      tempo: ringkasTempo(sesi, soal), skor: mode === 'ujian' ? L.skorUjian(sesi) : null, triase: L.urutanBahas(sesi) };
+      tempo: ringkasTempo(sesi, soal), skor: mode === 'ujian' ? L.skorUjian(sesi) : null, triase: L.urutanBahas(sesi), profesi: L.sesiProfesi(sesi) };
   };
   // =====================================================================================================================
   // ---------- v8.1: tempo ujian, triase dan penjelas bahas, skor ujian, rekap, Ujian tim (kode ujian + kode jawaban),
@@ -882,11 +882,21 @@
 
   // ---------- C. skor ujian dan rekap ----------
   const urutKode = k => { const i = (UKP.urutanKelompok || []).indexOf(k); return i < 0 ? 999 : i; };
+  // v10.4.0 rekaman sesi mode ujian yang semua soalnya dari jalur Ujian Profesi. Untuk sesi seperti ini angka 60 disebut patokan,
+  // bukan batas lulus (batas lulus resmi Ujian Profesi belum diketahui). Diturunkan dari topik soal, jadi berlaku juga untuk rekaman dari room
+  L.sesiProfesi = function (sesi) { return isObjL(sesi) && sesi.mode === 'ujian' && !!L.fokus && L.fokus.semuaProfesi(soalSesi(sesi)); };
+  // kata untuk hasil ujian tim: { profesi, batas, kata ('patokan' | 'batas lulus'), jumlah(nLulus, n) }
+  L.kataLulus = function (profesi) {
+    const b = L.BATAS_LULUS;
+    return profesi ? { profesi: true, batas: b, kata: 'patokan', jumlah: (a, n) => a + ' dari ' + n + ' memenuhi patokan ' + b }
+      : { profesi: false, batas: b, kata: 'batas lulus', jumlah: (a, n) => a + ' dari ' + n + ' lulus (batas ' + b + ')' };
+  };
   L.skorUjian = function (sesi) {
     if (!isObjL(sesi)) return [];
     const peserta = pesertaSesi(sesi), soal = soalSesi(sesi), n = soal.length;
     const waktu = isObjL(sesi.waktuPeserta) ? sesi.waktuPeserta : {};
     const batas = L.BATAS_LULUS;
+    const bagianP = L.sesiProfesi(sesi) ? L.fokus.bagianDari(soal) : null;
     return peserta.map(nama => {
       let benar = 0, salah = 0, kosong = 0, nRagu = 0; const pk = new Map();
       soal.forEach(q => {
@@ -898,7 +908,9 @@
       });
       const lulus = n > 0 && benar * 100 >= batas * n;
       const wk = Object.keys(waktu).find(x => kunciNama(x) === kunciNama(nama)); const dt = wk != null ? Number(waktu[wk]) : NaN;
-      return { nama, n, benar, salah, kosong, skor: n ? Math.round(benar / n * 1000) / 10 : 0, lulus,
+      // v10.4.0 ujian tim berisi soal Ujian Profesi: skor per bagian (Kode Etik, Standar Profesi, PMK 55) dari topik soal
+      const perBagian = bagianP ? bagianP.map(bg => ({ jalur: bg.jalur, judul: bg.judul, n: bg.idx.length, benar: bg.idx.filter(i => { const q = soal[i]; const o = jawabPeserta(perPesertaSoal(q, [nama])[nama]).o; return o !== '-' && o === q.kunci; }).length })) : null;
+      return { nama, n, benar, salah, kosong, skor: n ? Math.round(benar / n * 1000) / 10 : 0, lulus, perBagian,
         kurang: lulus ? 0 : Math.max(0, Math.ceil(batas * n / 100 - 1e-9) - benar), nRagu,
         perKelompok: [...pk.values()].sort((a, b) => urutKode(a.kode) - urutKode(b.kode) || (a.kode < b.kode ? -1 : 1)), detik: isFinite(dt) && dt >= 0 ? Math.round(dt) : null };
     });
@@ -918,8 +930,9 @@
     let orang;
     if (ujian) {
       const sk = ev.skor || []; const rata = sk.length ? sk.reduce((a, x) => a + x.skor, 0) / sk.length : 0;
-      baris.push(ev.nSoal + ' soal · rata-rata skor ' + desimal(rata) + ' · ' + sk.filter(x => x.lulus).length + ' dari ' + sk.length + ' lulus (batas ' + L.BATAS_LULUS + ')');
-      orang = sk.slice().sort((a, b) => b.skor - a.skor).map(x => x.nama + ' ' + desimal(x.skor) + (x.lulus ? ' lulus' : ' (kurang ' + x.kurang + ' soal)'));
+      const kl = L.kataLulus(ev.profesi);
+      baris.push(ev.nSoal + ' soal · rata-rata skor ' + desimal(rata) + ' · ' + kl.jumlah(sk.filter(x => x.lulus).length, sk.length));
+      orang = sk.slice().sort((a, b) => b.skor - a.skor).map(x => x.nama + ' ' + desimal(x.skor) + (x.lulus ? (ev.profesi ? ' memenuhi patokan' : ' lulus') : ' (kurang ' + x.kurang + ' soal)'));
     } else {
       // v9.2 G1 satu cara menghitung: skor tim = benar ÷ jawaban yang masuk; yang tidak menjawab disebut terpisah
       let benar = 0, dijawab = 0, tidak = 0;
@@ -2040,12 +2053,17 @@
   };
 
   // ---------- lencana ----------
+  // v10.4.0 rekaman simulasi berisi soal Ujian Profesi: format 'UPKP', atau ujian tim yang semua soalnya dari jalur profesi
+  L.simulasiProfesi = function (x) { return !!x && (x.format === 'UPKP' || (x.format === 'tim' && !!L.fokus && L.fokus.semuaProfesi(x.soalIds))); };
+  // simulasi selesai yang memenuhi batas 60, tanpa simulasi Ujian Profesi (dipakai lencana dan halaman lencana)
+  L.simulasiLulus = function (s) { return (s && Array.isArray(s.simulasi) ? s.simulasi : []).filter(x => x && x.selesai && x.skor >= 60 && !L.simulasiProfesi(x)); };
   L.cekLencana = function () {
     const s = UKP.store.get(); const baru = [];
     const beri = (id, nama) => { if (!s.lencana[id]) { s.lencana[id] = { nama, pada: Date.now() }; baru.push(nama); } };
     const r = H.rangkaian(); if (r >= 7) beri('hadir7', '7 Hari Hadir'); if (r >= 30) beri('hadir30', '30 Hari Hadir');
     if (s.sesi.length >= 1) beri('sesi1', 'Sesi Pertama'); if (s.sesi.length >= 25) beri('sesi25', '25 Sesi');
-    const lulus = s.simulasi.filter(x => x.selesai && x.skor >= 60).length; if (lulus >= 1) beri('lulus1', 'Memenuhi Batas 60'); if (lulus >= 2) beri('lulus2', 'Dua Kali Lulus');
+    // v10.4.0: simulasi Ujian Profesi tidak dihitung (batas lulus resminya belum diketahui, angka 60 hanya patokan)
+    const lulus = L.simulasiLulus(s).length; if (lulus >= 1) beri('lulus1', 'Memenuhi Batas 60'); if (lulus >= 2) beri('lulus2', 'Dua Kali Lulus');
     if (s.simulasi.some(x => x.selesai && x.format === 'UKP' && !x.terbagi && !x.tanpaWaktu)) beri('stamina', 'Stamina Komprehensif');
     if (s.jawaban.length >= 200) beri('soal200', '200 Soal');
     if (baru.length) UKP.store.save();
@@ -2093,6 +2111,24 @@
     return { id: u.id, nama: u.nama, ukuran: butuhTotal, penuh, bagian, total, butuhTotal, kurang: total < butuhTotal, menitPenuh: Math.max(1, Math.round(butuhTotal * perSoal)), menit: Math.max(1, Math.round(total * perSoal)) };
   };
   FK.jalur = function (id) { return typeof id === 'string' && id ? FK.semua().find(j => j.id === id) || null : null; };
+  // v10.4.0 jalur profesi tempat satu topik berada (null bila topik itu bukan bagian Ujian Profesi)
+  FK.jalurTopik = function (topik) { return typeof topik === 'string' && topik ? FK.daftar('profesi').find(j => j.topik.includes(topik)) || null : null; };
+  const topikDari = x => (typeof x === 'string' ? (K.soal(x) || {}).topik : x && (x.topik || (K.soal(x.id) || {}).topik)) || '';
+  // semua soal (id, atau objek bertopik) berasal dari jalur profesi; daftar kosong = bukan
+  FK.semuaProfesi = function (daftar) { return Array.isArray(daftar) && daftar.length > 0 && daftar.every(x => !!FK.jalurTopik(topikDari(x))); };
+  // bagian Ujian Profesi dari daftar soal menurut topiknya, dalam urutan muncul pertama: [{ jalur, judul, idx: [posisi di daftar] }].
+  // Soal di luar jalur profesi dilewati. Dipakai layar ujian dan hasil ujian tim yang tidak menyimpan susunan bagian
+  FK.bagianDari = function (daftar) {
+    const out = []; const peta = new Map();
+    (Array.isArray(daftar) ? daftar : []).forEach((x, i) => {
+      const j = FK.jalurTopik(topikDari(x)); if (!j) return;
+      if (!peta.has(j.id)) { const b = { jalur: j.id, judul: j.judul, idx: [] }; peta.set(j.id, b); out.push(b); }
+      peta.get(j.id).idx.push(i);
+    });
+    return out;
+  };
+  // detik per soal menurut perkiraan waktu Ujian Profesi (120 menit untuk 100 soal = 72 detik); 0 bila data ujian tidak ada
+  FK.detikPerSoal = function () { const u = FK.ujian(); return u && u.n > 0 ? Math.max(1, Math.round(u.menit * 60 / u.n)) : 0; };
   FK.label = function (id) { const j = FK.jalur(id); return j ? 'Fokus: ' + j.judul : ''; };
   // semua soal topik jalur, lintas tingkat (jalur ini bisa dibuka profil tingkat mana pun), tanpa id ganda
   FK.soal = function (id) {
