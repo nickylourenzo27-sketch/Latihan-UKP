@@ -1340,7 +1340,7 @@
       const isi = [];
       if (!r || !tersedia()) {
         isi.push(h('div', { class: 'card-head' }, h('div', { class: 'card-head-teks' }, h('span', { class: 'eyebrow' }, 'Tim'), h('h2', { class: 'card-title', id: 'kartu-room-j' }, 'Latihan bersama tim'))),
-          h('button', { type: 'button', class: 'btn btn-primary btn-lg btn-block room-utama', onclick: () => UKP.go('latih', { atur: 1 }) }, UKP.icon('play', null, true), 'Mulai latihan bersama'),
+          h('button', { type: 'button', class: 'btn btn-primary btn-lg btn-block room-utama', onclick: () => UKP.go('latih', { atur: 1, bersama: 1 }) }, UKP.icon('play', null, true), 'Mulai latihan bersama'),
           h('p', { class: 'meta' }, 'Room online hanya tersedia di ', h('a', { href: SITUS_TIM, target: '_blank', rel: 'noopener' }, 'website tim'), '.'),
           tautanKecil([UKP.link('Ujian tim', 'ujiantim'), UKP.link('Riwayat tim', 'tim')]));
       } else if (!i) {
@@ -1353,7 +1353,7 @@
           h('button', { type: 'button', class: 'btn btn-primary btn-lg btn-block room-utama', onclick: () => UI.dialogBuat() }, UKP.icon('tim', null, true), 'Buat room tim'),
           h('details', { class: 'lipat tempel-room' }, h('summary', null, 'Sudah punya tautan? Tempel di sini'),
             h('div', { class: 'field' }, h('label', { class: 'visually-hidden', for: iid }, 'Tautan room'), h('div', { class: 'isian-baris' }, inp, h('button', { type: 'button', class: 'btn', onclick: buka }, 'Buka')), galat)),
-          tautanKecil([UKP.link('Latihan satu layar', 'latih', { atur: 1 }), UKP.link('Ujian tim', 'ujiantim'), UKP.link('Riwayat tim', 'tim')]));
+          tautanKecil([UKP.link('Latihan satu layar', 'latih', { atur: 1, bersama: 1 }), UKP.link('Ujian tim', 'ujiantim'), UKP.link('Riwayat tim', 'tim')]));
       } else {
         const tuan = i.peran === 'tuan'; const a = st && st.aktivitas;
         const namaR = (st && st.room && st.room.nama) || i.namaRoom || 'Room tim';
@@ -1480,7 +1480,7 @@
       const alasan = r ? aman(() => r.tersedia().alasan, '') : '';
       return { node: h('div', { class: 'stack' }, kop('Room tim', { lead: alasanAwam(alasan) }),
         h('section', { class: 'card stack-sm' }, h('p', null, 'Latihan bersama tetap bisa dipakai di satu layar: semua orang menjawab, Anda mengetuk jawaban tiap orang.'),
-          h('div', { class: 'btn-row' }, h('button', { type: 'button', class: 'btn btn-primary', onclick: () => UKP.go('latih', { atur: 1 }) }, UKP.icon('play', null, true), 'Mulai latihan bersama'), UKP.link('Ujian tim dengan kode jawaban', 'ujiantim', null, 'btn'), UKP.views.bank ? UKP.link('Bank soal', 'bank', null, 'btn btn-ghost') : null),  // v9.5
+          h('div', { class: 'btn-row' }, h('button', { type: 'button', class: 'btn btn-primary', onclick: () => UKP.go('latih', { atur: 1, bersama: 1 }) }, UKP.icon('play', null, true), 'Mulai latihan bersama'), UKP.link('Ujian tim dengan kode jawaban', 'ujiantim', null, 'btn'), UKP.views.bank ? UKP.link('Bank soal', 'bank', null, 'btn btn-ghost') : null),  // v9.5
           /claude/i.test(String(alasan)) ? h('p', { class: 'meta' }, 'Website tim: ', h('a', { href: SITUS_TIM, target: '_blank', rel: 'noopener' }, SITUS_TIM.replace(/^https:\/\//, ''))) : null)) };
     }
     function isianTautan(label) {
@@ -1515,7 +1515,7 @@
           h('h2', { class: 'card-title' }, 'Memimpin latihan?'),
           h('button', { type: 'button', class: 'btn btn-primary btn-lg btn-block room-utama', onclick: () => UI.dialogBuat() }, UKP.icon('tim', null, true), 'Buat room tim'),
           h('p', { class: 'meta' }, 'Sekali saja. Tautannya dibagikan ke grup WA.')),
-        h('p', { class: 'small' }, UKP.link('Latihan bersama satu layar', 'latih', { atur: 1 }), UKP.views.bank ? [' · ', UKP.link('Bank soal', 'bank')] : null)) };  // v9.5
+        h('p', { class: 'small' }, UKP.link('Latihan bersama satu layar', 'latih', { atur: 1, bersama: 1 }), UKP.views.bank ? [' · ', UKP.link('Bank soal', 'bank')] : null)) };  // v9.5
     }
     function layarMemulihkan() {
       return { node: h('div', { class: 'stack' }, kop('Menghubungkan ke room…'),

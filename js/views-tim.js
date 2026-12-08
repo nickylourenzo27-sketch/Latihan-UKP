@@ -372,7 +372,7 @@
   }
   function bagianLokalInti(opsi) {
     const daftar = pesertaLokal();
-    const atur = () => UKP.go('latih', { atur: 1 });
+    const atur = () => UKP.go('latih', { atur: 1, bersama: 1 });
     const sesiNode = daftarSesiNode();
     if (!daftar.length) {
       if (opsi && opsi.ringkas) return sesiNode ? UKP.c.sect({ judul: 'Latihan bersama di perangkat ini', isi: sesiNode }) : null;
@@ -498,7 +498,7 @@
       h('p', { class: 'small' }, 'Di website ini tidak ada akun atau server: hasil tiap orang tersimpan di perangkatnya sendiri. Kumpulkan hasil tim dengan salah satu cara berikut.'),
       UKP.c.langkahBerikut([
         { judul: 'Ujian tim', meta: 'Pemimpin membagikan tautan ujian; tiap anggota mengerjakan di HP lalu mengirim kode jawaban.', aksi: { teks: 'Buka', view: 'ujiantim' } },
-        { judul: 'Latihan bersama di satu layar', meta: 'Jawaban tiap orang dicatat di papan pada perangkat pemimpin.', aksi: { teks: 'Atur', view: 'latih', params: { atur: 1 } } },
+        { judul: 'Latihan bersama di satu layar', meta: 'Jawaban tiap orang dicatat di papan pada perangkat pemimpin.', aksi: { teks: 'Atur', view: 'latih', params: { atur: 1, bersama: 1 } } },
         { judul: 'Kode hasil', meta: 'Anggota menyalin kode hasil di halaman ini (Bagikan hasil Anda), pemimpin menempelnya lewat Tempel kode hasil.' },
       ], { label: 'Cara mengumpulkan hasil tim' }));
     return h('div', { class: 'stack-sm' },

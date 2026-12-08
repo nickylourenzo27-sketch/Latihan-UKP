@@ -2012,7 +2012,7 @@
             h('td', { class: 'angka' }, x.p == null ? '–' : x.p + '%')))));
         const kalimat = nSoal ? nSoal + (ulangRun ? ' soal diulang' : ' soal') + ' · bersama ' + peserta.length + ' orang' + (idx < daftar.length ? ' (berhenti di soal ' + (idx + 1) + ' dari ' + daftar.length + ')' : '') + ' · ' + menit + ' mnt.' : 'Belum ada soal yang dijawab.';
         const bukaSoal = r => UKP.dialog({ judul: 'Soal ' + r.soal.id, isi: () => h('div', { class: 'stack' }, UKP.c.soal(r.soal, { hanyaBaca: true, denganUmpan: true, fokus: false, jawabanAwal: '-', detik: r.detik || 0, konteks: 'ulas', tanpaTutor: true })) });
-        const latihLagi = () => UKP.go('latih', Object.assign({}, f, { mulai: true, lanjut: null, sesi: null }));
+        const latihLagi = () => UKP.go('latih', Object.assign({}, f, { mulai: true, bersama: 1, lanjut: null, sesi: null })); // v10.4.0: tetap latihan bersama
         // v9.6.5: kepala berpita lewat UKP.c.kop, sama dengan Latihan selesai (h1 dan teksnya tetap)
         area.append(UKP.c.kop({ judul: ulangRun ? 'Putaran ulang bersama selesai' : 'Latihan bersama selesai', pita: true }),
           h('div', { class: 'card sorot ringkasan-latih ringkasan-bersama' }, h('div', { class: 'stack-sm' }, h('p', { class: 'eyebrow' }, 'Ringkasan'), h('p', null, kalimat)),
@@ -2163,7 +2163,9 @@
     }
     let tUmum = null; // jeda pengumuman jumlah cocok
     // v9.7.3: navigasi di dalam aplikasi melepas tampilan: titik lanjut latihan sendiri dihapus (muat ulang tidak melepas tampilan)
-    const hasil = () => ({ node: page, unmount: () => { dilepas = true; if (aktifOtomatis) { aktifOtomatis = false; try { const bO = L.siapBersama(UKP.store.get()).bersama; if (bO.aktif) { bO.aktif = false; UKP.store.save(); } } catch (e) {} } if (titikSendiriAktif || titikSendiriDiabaikan) { titikSendiriAktif = false; titikSendiriDiabaikan = false; tulisTitikSendiri(null); } if (gulirManual) { gulirManual = false; try { root.history.scrollRestoration = 'auto'; } catch (e) {} } if (padaLepas) { try { padaLepas(); } catch (e) {} } if (padaLepasRoom) { try { padaLepasRoom(); } catch (e) {} } if (lepasJalan) { try { lepasJalan(); } catch (e) {} lepasJalan = null; } hentikanTempo(); hentikanSesi(); clearTimeout(tUmum); modeFokus(false); } });
+    const padamOtomatis = () => { if (aktifOtomatis) { aktifOtomatis = false; try { const bO = L.siapBersama(UKP.store.get()).bersama; if (bO.aktif) { bO.aktif = false; UKP.store.save(); } } catch (e) {} } };
+    // v10.4.0: muat ulang atau menutup tab tidak melewati unmount, jadi penyalaan otomatis juga dipadamkan saat halaman disembunyikan (pendengarnya dipasang hanya ketika penyalaan otomatis terjadi)
+    const hasil = () => ({ node: page, unmount: () => { dilepas = true; padamOtomatis(); try { root.removeEventListener('pagehide', padamOtomatis); } catch (e) {} if (titikSendiriAktif || titikSendiriDiabaikan) { titikSendiriAktif = false; titikSendiriDiabaikan = false; tulisTitikSendiri(null); } if (gulirManual) { gulirManual = false; try { root.history.scrollRestoration = 'auto'; } catch (e) {} } if (padaLepas) { try { padaLepas(); } catch (e) {} } if (padaLepasRoom) { try { padaLepasRoom(); } catch (e) {} } if (lepasJalan) { try { lepasJalan(); } catch (e) {} lepasJalan = null; } hentikanTempo(); hentikanSesi(); clearTimeout(tUmum); modeFokus(false); } });
     // G4: layar evaluasi latihan bersama menulis rute { evaluasi: <id> }. Muat ulang, atau kembali ke entri itu, membuka evaluasi sesi
     // yang sudah selesai di halaman yang sudah ada untuk rekaman sesi (#tim/sesi:<id>), sama dengan tombol Lihat hasil lengkap
     if (typeof params.evaluasi === 'string' && !params.lanjut && !params.mulai && !params.ids) {
@@ -2467,7 +2469,7 @@
     // halaman ini (ketuk, ubah, ketik) menjadikannya pilihan pengguna
     if (modeLatih === 'bersama' && atur && !(sBer.aktif && sBer.peserta.length)) {
       const sudah = !!sBer.aktif; atur.aturAktif(true); labelSeg();
-      if (!sudah) { aktifOtomatis = true; ['click', 'change', 'input'].forEach(nm => page.addEventListener(nm, () => { aktifOtomatis = false; }, true)); }
+      if (!sudah) { aktifOtomatis = true; try { root.addEventListener('pagehide', padamOtomatis); } catch (e) {} ['click', 'change', 'input'].forEach(nm => page.addEventListener(nm, () => { aktifOtomatis = false; }, true)); }
     }
     if (modeLatih === 'sendiri' && sBer.aktif && atur) atur.aturAktif(false);
     perbaruiTombol(nCocok);
